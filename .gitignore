@@ -1,1 +1,4 @@
 .worktrees/
+.agents/
+.DS_Store
+

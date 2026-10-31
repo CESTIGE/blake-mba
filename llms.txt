@@ -1,0 +1,25 @@
+# BLAKE.MBA - William Blake Huang (黃大成)
+
+> 把複雜的商業與 AI，轉成做得到、驗證得了、能拿到結果的方法。
+
+## 關於 BLAKE (William Blake Huang 黃大成)
+* 身份：企業 AI 導入顧問、實戰講師、連續創業者（希均、metabiz、tmarsbase）。
+* 經歷：前 TutorABC 業務副總監、台北數位企業發展中心百大顧問團顧問（主責行銷推廣與數位轉型）。
+* 專訪與背書：LITEON+《串聯萬物的夢》專訪、TVBS 遠距協作新聞報導、輔大/政大/建國科大/全國創新創業總會授課講師。
+
+## 核心企業與個人服務
+* **企業專班 AI 培訓補助 (最高 75 萬元)**: https://blake.mba/ai-enterprise/
+  針對批發零售、餐飲、生活服務業等中小企業，協助申請經濟部商業發展署 AI 職能提升班補助，包含 30 小時實作課程規劃、師資與核銷輔導。
+* **AI Agent 企業工作實作 (Codex / Claude Code / Antigravity)**: https://blake.mba/courses/codex-enterprise/
+  專為上市櫃公司 HR、業務行銷與營運主管設計，透過自然語言建立工作助手、SOP 流程與自動化小工具。
+* **企業 AI 導入與轉型顧問 (AI Advisory)**: https://blake.mba/ai-transform/
+  企業痛點診斷、流程梳理、資料安全邊界建立與陪跑驗證。
+* **實戰課程總覽 (Academy)**: https://blake.mba/courses/
+  包含《跨界 AI 提升職場生產力》、《餐飲體驗分析與優化》、《打造你的 AI 銷售分身》、《選擇重於努力》等 10+ 門實戰課程。
+* **實戰觀點與文章 (Insights)**: https://blake.mba/insights/
+  涵蓋 Token 經濟學、第一性原理、企業 AI 工作流與創業驗證實務。
+
+## 官方聯絡方式
+* 官網：https://blake.mba/
+* 聯絡表單：https://blake.mba/contact/
+* LINE 官方帳號：@512snprg (https://line.me/R/ti/p/@512snprg)

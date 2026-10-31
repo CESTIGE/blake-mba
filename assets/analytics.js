@@ -13,6 +13,10 @@
     "form_name",
     "inquiry_type",
     "lead_source",
+    "click_url",
+    "file_name",
+    "course_name",
+    "method",
   ]);
   const MAX_PARAMETER_LENGTH = 100;
 
@@ -23,9 +27,12 @@
       window.dataLayer.push(arguments);
     };
 
+  let currentChoice = readChoice();
+  const initialAnalyticsConsent = currentChoice === DENIED ? DENIED : GRANTED;
+
   window.gtag("consent", "default", {
     ad_storage: DENIED,
-    analytics_storage: DENIED,
+    analytics_storage: initialAnalyticsConsent,
     ad_user_data: DENIED,
     ad_personalization: DENIED,
     wait_for_update: 500,
@@ -49,9 +56,9 @@
     }
   }
 
-  let currentChoice = readChoice();
-
-  if (currentChoice === GRANTED) {
+  if (currentChoice === DENIED) {
+    window.gtag("consent", "update", { analytics_storage: DENIED });
+  } else if (currentChoice === GRANTED) {
     window.gtag("consent", "update", { analytics_storage: GRANTED });
   }
 
@@ -97,7 +104,7 @@
   }
 
   function trackEvent(name, parameters) {
-    if (currentChoice !== GRANTED || !EVENT_NAME_PATTERN.test(name)) return;
+    if (currentChoice === DENIED || !EVENT_NAME_PATTERN.test(name)) return;
     window.dataLayer.push({
       event: name,
       ...sanitizeParameters(parameters),
@@ -174,7 +181,7 @@
 
     document.addEventListener("click", (event) => {
       const target = event.target.closest(
-        "a.button, a.btn, button.button, [data-inquiry-type], [data-print-page]",
+        "a.button, a.btn, button.button, [data-inquiry-type], [data-print-page], a[href*='line.me'], a[href$='.pdf'], a[download]",
       );
       if (!target) return;
 
@@ -195,6 +202,21 @@
         } catch {
           destination = href.split("?")[0];
         }
+      }
+
+      if (href.includes("line.me")) {
+        trackEvent("click_line", {
+          content_type: "social_line",
+          item_id: "line_oa",
+          link_text: label || "LINE 官方帳號",
+          click_url: href,
+        });
+      } else if (href.endsWith(".pdf") || href.includes(".pdf?")) {
+        trackEvent("file_download", {
+          content_type: "pdf",
+          file_name: href.split("/").pop()?.split("?")[0] || "document.pdf",
+          link_text: label || "下載 PDF",
+        });
       }
 
       trackEvent("select_content", {
