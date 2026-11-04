@@ -1,5 +1,15 @@
 [
   {
+    "org": "羅東就業中心",
+    "title": "打造你的智慧助理",
+    "date": "2026/11/03",
+    "image": "/assets/teaching-organizations/wda.png",
+    "kind": "單位 Logo",
+    "note": "聯成電腦－羅東認證中心",
+    "courseId": 26,
+    "cardType": "course"
+  },
+  {
     "org": "基隆就業中心",
     "title": "AI 創新與產業連結",
     "date": "2025/01/21、2025/08/14、2025/11/06、2026/06/15",
