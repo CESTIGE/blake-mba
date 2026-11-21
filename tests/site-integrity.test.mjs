@@ -217,10 +217,14 @@ test("the homepage opinion leads to the enterprise course and its preset inquiry
 
   assert.match(homeHero, /href="\/articles\/token-economy-ai-pricing\/"/);
   assert.match(homeHero, /href="\/contact\/"/);
-  assert.match(articleActions, /href="\/courses\/codex-enterprise\/#formats"/);
+  assert.match(articleActions, /href="\/courses\/codex-enterprise\/#department-workshop"/);
+  assert.ok(article.indexOf(articleActions) < article.indexOf('class="related-section"'));
   assert.match(courseHero, /class="ae-button ae-button-primary" href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent#contact-form"/);
   const formats = course.match(/<section[^>]+id="formats"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-  assert.match(formats, /href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent#contact-form"/);
+  assert.match(formats, /id="department-workshop"/);
+  assert.match(formats, /href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent&amp;format=department-workshop#contact-form"/);
+  assert.match(contact, /data-department-workshop-note hidden/);
+  assert.match(contact, /日期和人數可以之後再談/);
   assert.match(contact, /id="contact-form"/);
   assert.match(contact, /<option>企業內訓<\/option>/);
 });

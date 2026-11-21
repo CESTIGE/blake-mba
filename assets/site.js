@@ -169,9 +169,42 @@ if (courseParams.get("course") === "ai-agent") {
     ? routeNames[courseParams.get("track")]
     : "業務行銷／營運／HR";
   const sourceField = document.querySelector('[name="名單來源"]');
-  const challengeField = document.querySelector('#challenge');
-  if (sourceField) sourceField.value = `AI Agent 企業工作實作課程頁｜${routeName}`;
-  if (challengeField) challengeField.placeholder = `想安排的路線：${routeName}。請提供參訓人數、希望改善的工作、預計時數及時間。`;
+  const challengeField = document.querySelector("#challenge");
+  const workshopNote = document.querySelector("[data-department-workshop-note]");
+
+  if (
+    courseParams.get("format") === "department-workshop" &&
+    workshopNote && inquirySelect && sourceField && challengeField
+  ) {
+    const form = inquirySelect.form;
+    const companyField = form.elements.namedItem("公司／單位");
+    const companyRequired = form.querySelector("[data-company-required]");
+    const defaultSource = sourceField.value;
+    const defaultPlaceholder = challengeField.placeholder;
+
+    const syncWorkshopInquiry = () => {
+      const isWorkshop = inquirySelect.value === "企業內訓";
+      workshopNote.hidden = !isWorkshop;
+      companyRequired.hidden = !isWorkshop;
+      companyField.required = isWorkshop;
+      sourceField.value = isWorkshop
+        ? "AI Agent 企業工作實作課程頁｜6 小時部門實作班"
+        : defaultSource;
+      challengeField.placeholder = isWorkshop
+        ? "例如：希望把每月的營運報表整理成同事能重跑的流程。"
+        : defaultPlaceholder;
+      if (isWorkshop) challengeField.setAttribute("aria-describedby", workshopNote.id);
+      else challengeField.removeAttribute("aria-describedby");
+    };
+    syncWorkshopInquiry();
+    inquirySelect.addEventListener("change", syncWorkshopInquiry);
+    form.addEventListener("reset", () => queueMicrotask(syncWorkshopInquiry));
+  } else {
+    if (sourceField) sourceField.value = `AI Agent 企業工作實作課程頁｜${routeName}`;
+    if (challengeField) {
+      challengeField.placeholder = `想安排的路線：${routeName}。請提供參訓人數、希望改善的工作、預計時數及時間。`;
+    }
+  }
 }
 
 document.querySelectorAll("[data-inquiry-type]").forEach((trigger) => {

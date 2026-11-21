@@ -426,9 +426,24 @@ body[data-page="contact"] .button.primary:hover {
 }
 
 .form-status.is-success {
-  color: #174b3e;
-  background: rgba(168, 217, 207, 0.32);
-  border-color: rgba(23, 75, 62, 0.17);
+  color: #123e31;
+  background: #e8f5ee;
+  border-color: #abd4c3;
+  font-size: 16px;
+}
+
+.department-workshop-note {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #173762;
+  background: #edf4ff;
+}
+
+.department-workshop-note p {
+  margin: 5px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
 .form-status.is-error {
