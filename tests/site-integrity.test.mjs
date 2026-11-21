@@ -217,7 +217,7 @@ test("the homepage opinion leads to the enterprise course and its preset inquiry
 
   assert.match(homeHero, /href="\/articles\/token-economy-ai-pricing\/"/);
   assert.match(homeHero, /href="\/contact\/"/);
-  assert.match(articleActions, /href="\/courses\/codex-enterprise\/#department-workshop"/);
+  assert.match(articleActions, /href="\/courses\/codex-enterprise\/\?from=token-economy#department-workshop"/);
   assert.ok(article.indexOf(articleActions) < article.indexOf('class="related-section"'));
   assert.match(courseHero, /class="ae-button ae-button-primary" href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent#contact-form"/);
   const formats = course.match(/<section[^>]+id="formats"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";

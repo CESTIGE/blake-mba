@@ -181,6 +181,9 @@ if (courseParams.get("course") === "ai-agent") {
     const companyRequired = form.querySelector("[data-company-required]");
     const defaultSource = sourceField.value;
     const defaultPlaceholder = challengeField.placeholder;
+    const workshopSource = courseParams.get("from") === "token-economy"
+      ? "Token 不是報價單 → 6 小時部門實作班"
+      : "AI Agent 企業工作實作課程頁｜6 小時部門實作班";
 
     const syncWorkshopInquiry = () => {
       const isWorkshop = inquirySelect.value === "企業內訓";
@@ -188,7 +191,7 @@ if (courseParams.get("course") === "ai-agent") {
       companyRequired.hidden = !isWorkshop;
       companyField.required = isWorkshop;
       sourceField.value = isWorkshop
-        ? "AI Agent 企業工作實作課程頁｜6 小時部門實作班"
+        ? workshopSource
         : defaultSource;
       challengeField.placeholder = isWorkshop
         ? "例如：希望把每月的營運報表整理成同事能重跑的流程。"
@@ -202,7 +205,7 @@ if (courseParams.get("course") === "ai-agent") {
   } else {
     if (sourceField) sourceField.value = `AI Agent 企業工作實作課程頁｜${routeName}`;
     if (challengeField) {
-      challengeField.placeholder = `想安排的路線：${routeName}。請提供參訓人數、希望改善的工作、預計時數及時間。`;
+      challengeField.placeholder = `想安排的路線：${routeName}。請說明團隊想改善的一項工作。日期和人數可以之後再談。`;
     }
   }
 }
