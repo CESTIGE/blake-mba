@@ -205,3 +205,22 @@ test("mobile deck controls keep full touch regions and the consent banner clears
   assert.match(deck, /\.page-deck-button\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s);
   assert.match(analytics, /\.has-page-deck \.analytics-consent\s*\{[^}]*bottom:\s*calc\(/s);
 });
+
+test("the homepage opinion leads to the enterprise course and its preset inquiry form", () => {
+  const home = read("index.html");
+  const article = read("articles/token-economy-ai-pricing/index.html");
+  const course = read("courses/codex-enterprise/index.html");
+  const contact = read("contact/index.html");
+  const homeHero = home.match(/<div class="hero-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const articleActions = article.match(/<div class="cta-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const courseHero = course.match(/<div class="ae-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+
+  assert.match(homeHero, /href="\/articles\/token-economy-ai-pricing\/"/);
+  assert.match(homeHero, /href="\/contact\/"/);
+  assert.match(articleActions, /href="\/courses\/codex-enterprise\/#formats"/);
+  assert.match(courseHero, /class="ae-button ae-button-primary" href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent#contact-form"/);
+  const formats = course.match(/<section[^>]+id="formats"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(formats, /href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent#contact-form"/);
+  assert.match(contact, /id="contact-form"/);
+  assert.match(contact, /<option>企業內訓<\/option>/);
+});
