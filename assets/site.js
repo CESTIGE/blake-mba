@@ -210,6 +210,20 @@ if (courseParams.get("course") === "ai-agent") {
   }
 }
 
+// Attribute the advisory entry route, independently of the visitor's final need.
+// Course routes retain their existing attribution and change/reset behavior.
+if (
+  courseParams.get("inquiry") === "ai-advisory" &&
+  courseParams.get("course") !== "ai-agent"
+) {
+  const sourceField = inquirySelect?.form?.querySelector('[name="名單來源"]');
+  if (sourceField) {
+    // Preserve this fixed source after a successful submission resets the form.
+    sourceField.defaultValue = "BLAKE AI 顧問頁";
+    sourceField.value = "BLAKE AI 顧問頁";
+  }
+}
+
 document.querySelectorAll("[data-inquiry-type]").forEach((trigger) => {
   trigger.addEventListener("click", () => {
     const inquiryType = trigger.dataset.inquiryType;
