@@ -233,7 +233,6 @@ function initializeContactForm(contactForm) {
   const formInquirySelect = contactForm.querySelector("[data-inquiry-select]");
   const submitButton = contactForm.querySelector('[type="submit"]');
   const submitText = submitButton?.querySelector("[data-submit-text]");
-  const contactFrame = contactForm.querySelector("[data-contact-frame]");
   const requestIdField = contactForm.querySelector("[data-request-id]");
   const defaultSubmitText = submitText?.textContent || "送出需求";
   const successMessage =
@@ -266,23 +265,14 @@ function initializeContactForm(contactForm) {
     }
   };
 
-  window.addEventListener("message", (event) => {
-    const message = event.data;
-    const isGoogleScriptOrigin =
-      /^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)*googleusercontent\.com)$/i.test(
-        event.origin,
-      );
-
+  const acceptReceipt = (message) => {
     if (
-      !pendingRequestId ||
-      !contactFrame ||
-      event.source !== contactFrame.contentWindow ||
-      !isGoogleScriptOrigin ||
       !message ||
       message.source !== "blake-google-contact" ||
-      message.requestId !== pendingRequestId
+      message.requestId !== pendingRequestId ||
+      typeof message.success !== "boolean"
     ) {
-      return;
+      throw new Error("Invalid contact receipt");
     }
 
     if (message.success) {
@@ -312,10 +302,9 @@ function initializeContactForm(contactForm) {
       );
     }
 
-    finishSubmission();
-  });
+  };
 
-  contactForm.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const endpoint = contactForm.dataset.appsScriptEndpoint?.trim();
 
@@ -324,7 +313,6 @@ function initializeContactForm(contactForm) {
       !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/i.test(
         endpoint,
       ) ||
-      !contactFrame ||
       !requestIdField
     ) {
       setContactStatus(
@@ -353,17 +341,30 @@ function initializeContactForm(contactForm) {
 
     setContactStatus("正在安全送出你的需求，請稍候…", "loading");
 
-    submissionTimeout = window.setTimeout(() => {
+    const controller = new AbortController();
+    submissionTimeout = window.setTimeout(() => controller.abort(), 30000);
+
+    try {
+      // URL-encoded POST keeps this a CORS simple request. Read Google's JSON
+      // redirect response rather than embedding an X-Frame-Options-blocked page.
+      const body = new URLSearchParams(new FormData(contactForm));
+      body.set("blake_response", "json");
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body,
+        credentials: "omit",
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("Contact request failed");
+      acceptReceipt(await response.json());
+    } catch {
       setContactStatus(
-        "送出等候時間較長，你填寫的內容仍保留在頁面上，請稍後再試。",
+        "目前無法確認送出結果，資料可能已送達。你填寫的內容仍保留，請先聯絡我確認，避免重複送出。",
         "error",
       );
+    } finally {
       finishSubmission();
-    }, 30000);
-
-    contactForm.action = endpoint;
-    contactForm.target = contactFrame.name;
-    HTMLFormElement.prototype.submit.call(contactForm);
+    }
   });
 }
 
