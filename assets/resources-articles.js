@@ -1,21 +1,7 @@
+import { articleCard, formatDate, publishedArticles } from './insights-archive.js';
+
 const taxonomy = ['AI 職涯定位', '選擇重於努力', 'OGSM 人生策略', 'AI 工作流', '創業實戰'];
 const state = { articles: [], filter: 'all', year: 'all', sort: 'newest' };
-
-const formatDate = (value) => value.replaceAll('-', '.');
-
-const articleCard = (article, index) => `
-  <article class="article-card" data-category="${article.category}">
-    <a class="article-image" href="${article.url}" aria-label="閱讀：${article.title}">
-      <img src="${article.image}" alt="${article.alt}" loading="lazy">
-      <span>${String(index + 1).padStart(2, '0')}</span>
-    </a>
-    <div class="article-copy">
-      <p><span>${article.category}</span><time datetime="${article.date}">${formatDate(article.date)}</time><small>${article.readingTime}</small></p>
-      <h3><a href="${article.url}">${article.title}</a></h3>
-      <p>${article.excerpt}</p>
-      <a class="read-link" href="${article.url}">閱讀完整文章 ↗</a>
-    </div>
-  </article>`;
 
 function renderArticles() {
   const grid = document.querySelector('[data-article-grid]');
@@ -74,17 +60,16 @@ async function initArticles() {
   try {
     const response = await fetch('/content/articles.json');
     if (!response.ok) throw new Error('Article data unavailable');
-    state.articles = (await response.json())
-      .filter((article) => article.status === 'published')
-      .sort((a, b) => b.date.localeCompare(a.date));
+    state.articles = publishedArticles(await response.json());
     document.querySelector('[data-article-count]').textContent = String(state.articles.length).padStart(2, '0');
     document.querySelector('[data-category-count]').textContent = String(taxonomy.length).padStart(2, '0');
     renderFeatured();
     renderFilters();
     renderArchiveControls();
     renderArticles();
-  } catch (error) {
-    document.querySelector('[data-article-grid]').innerHTML = '<p class="load-error">文章資料暫時無法載入，請稍後重新整理，或直接開啟單篇文章。</p>';
+    document.querySelector('[data-archive-toolbar]').hidden = false;
+  } catch {
+    document.querySelector('[data-load-error]').hidden = false;
   }
 }
 
