@@ -149,6 +149,7 @@ if (inquirySelect) {
   const inquiryPresetValues = {
     "ai-advisory": "AI 應用或創業顧問",
     "enterprise-training": "企業內訓",
+    "enterprise-ai-change": "企業內訓",
   };
   const inquiryValue = inquiryPresetValues[inquiryPreset];
 
@@ -210,17 +211,19 @@ if (courseParams.get("course") === "ai-agent") {
   }
 }
 
-// Attribute the advisory entry route, independently of the visitor's final need.
-// Course routes retain their existing attribution and change/reset behavior.
-if (
-  courseParams.get("inquiry") === "ai-advisory" &&
-  courseParams.get("course") !== "ai-agent"
-) {
+// Fixed inquiry sources follow the entry route independently of the selected need.
+// AI Agent course routes retain their existing attribution.
+const fixedInquirySource = new Map([
+  ["ai-advisory", "BLAKE AI 顧問頁"],
+  ["enterprise-ai-change", "AI 變革推動實戰班課程頁"],
+]).get(courseParams.get("inquiry"));
+
+if (fixedInquirySource && courseParams.get("course") !== "ai-agent") {
   const sourceField = inquirySelect?.form?.querySelector('[name="名單來源"]');
   if (sourceField) {
     // Preserve this fixed source after a successful submission resets the form.
-    sourceField.defaultValue = "BLAKE AI 顧問頁";
-    sourceField.value = "BLAKE AI 顧問頁";
+    sourceField.defaultValue = fixedInquirySource;
+    sourceField.value = fixedInquirySource;
   }
 }
 
