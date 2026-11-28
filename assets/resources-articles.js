@@ -13,6 +13,12 @@ function renderArticles() {
   grid.innerHTML = visible.map(articleCard).join('');
   empty.hidden = visible.length > 0;
 }
+// A history traversal can rebuild the page while Chrome restores the form values.
+function saveArchiveControls() {
+  const { filter, year, sort } = state;
+  history.replaceState({ ...history.state, insightsArchive: { filter, year, sort } }, '');
+}
+
 function renderFilters() {
   const filters = document.querySelector('[data-filters]');
   filters.insertAdjacentHTML('beforeend', taxonomy.map((category) => {
@@ -20,10 +26,16 @@ function renderFilters() {
     return `<button type="button" data-filter="${category}" aria-pressed="false">${category}<small>${count}</small></button>`;
   }
   ).join(''));
+  filters.querySelectorAll('button[data-filter]').forEach((button) => {
+    const active = button.dataset.filter === state.filter;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
   filters.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-filter]');
     if (!button) return;
     state.filter = button.dataset.filter;
+    saveArchiveControls();
     filters.querySelectorAll('button').forEach((item) => {
       const active = item === button;
       item.classList.toggle('active', active);
@@ -38,8 +50,18 @@ function renderArchiveControls() {
   const sortSelect = document.querySelector('[data-sort]');
   const years = [...new Set(state.articles.map((article) => article.date.slice(0, 4)))].sort().reverse();
   yearSelect.insertAdjacentHTML('beforeend', years.map((year) => `<option value="${year}">${year} 年</option>`).join(''));
-  yearSelect.addEventListener('change', () => { state.year = yearSelect.value; renderArticles(); });
-  sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; renderArticles(); });
+  yearSelect.value = state.year;
+  sortSelect.value = state.sort;
+  yearSelect.addEventListener('change', () => {
+    state.year = yearSelect.value;
+    saveArchiveControls();
+    renderArticles();
+  });
+  sortSelect.addEventListener('change', () => {
+    state.sort = sortSelect.value;
+    saveArchiveControls();
+    renderArticles();
+  });
 }
 
 function renderFeatured() {
@@ -63,6 +85,12 @@ async function initArticles() {
     state.articles = publishedArticles(await response.json());
     document.querySelector('[data-article-count]').textContent = String(state.articles.length).padStart(2, '0');
     document.querySelector('[data-category-count]').textContent = String(taxonomy.length).padStart(2, '0');
+    const saved = history.state?.insightsArchive;
+    if (saved) {
+      state.filter = taxonomy.includes(saved.filter) ? saved.filter : 'all';
+      state.year = state.articles.some((article) => article.date.slice(0, 4) === saved.year) ? saved.year : 'all';
+      state.sort = saved.sort === 'oldest' ? 'oldest' : 'newest';
+    }
     renderFeatured();
     renderFilters();
     renderArchiveControls();
