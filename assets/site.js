@@ -97,6 +97,13 @@ if (navToggle && nav) {
       navToggle.setAttribute("aria-expanded", "false");
     }
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !document.body.classList.contains("nav-open")) return;
+    document.body.classList.remove("nav-open");
+    navToggle.setAttribute("aria-expanded", "false");
+    if (nav.contains(document.activeElement)) navToggle.focus();
+  });
 }
 
 const currentPage = document.body.dataset.navPage || document.body.dataset.page;
