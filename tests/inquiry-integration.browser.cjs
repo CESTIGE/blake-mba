@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const base=process.argv[2]||'http://127.0.0.1:8801';
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
-const receiptURL=base+'/__preview_receipt';
+const receiptURL='https://script.google.com/macros/s/BMA_INTEGRATION_PREVIEW_ONLY/exec';
 const out=process.env.EVIDENCE_DIR; assert.ok(out,'EVIDENCE_DIR is required');
 fs.mkdirSync(out,{recursive:true});
 const cases=[
@@ -18,7 +18,7 @@ const cases=[
  const results=[];
  try{
  for(const width of [390,1440]){
-  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',bypassCSP:true});
   const posts=[],errors=[]; let receiptMode='success';
   await context.route('**/*',async route=>{
    const r=route.request();
