@@ -4,12 +4,14 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const base=process.argv[2]||'http://127.0.0.1:8801';
 assert.match(base,/^http:\/\/127\.0\.0\.1:\d+$/);
+const receiptURL=base+'/__preview_receipt';
 const out=process.env.EVIDENCE_DIR; assert.ok(out,'EVIDENCE_DIR is required');
 fs.mkdirSync(out,{recursive:true});
 const cases=[
  {id:'006',path:'/courses/ai-action-proposal/',label:'洽詢 AI 行動提案工作坊',query:'ai-action-proposal',need:'企業內訓',source:'AI 行動提案工作坊課程頁',entries:1},
  {id:'008',path:'/articles/execution-driven-team-building/',label:'邀請演講／工作坊',query:'execution-driven-team-building',need:'演講、工作坊與活動合作',source:'執行力驅動的團隊建構文章',entries:1},
  {id:'009',path:'/courses/enterprise-ai-change/',label:'預約企業 AI 落地診斷',query:'enterprise-ai-change',need:'企業內訓',source:'AI 變革推動實戰班課程頁',entries:2},
+ {id:'010',path:'/ai-enterprise/',label:'填寫聯絡表單，找 Blake 討論',query:'ai-enterprise-subsidy',need:'企業內訓',source:'AI 企業培訓補助頁',entries:2},
 ];
 (async()=>{
  const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
@@ -20,7 +22,7 @@ const cases=[
   const posts=[],errors=[]; let receiptMode='success';
   await context.route('**/*',async route=>{
    const r=route.request();
-   if(r.method()==='POST'&&r.url().startsWith('https://script.google.com/macros/s/BMA006008009_PREVIEW_ONLY/exec')){
+   if(r.method()==='POST'&&r.url()===receiptURL){
     const body=Object.fromEntries(new URLSearchParams(r.postData()));
     posts.push({body,receiptMode,url:r.url()});
     if(receiptMode==='network') return route.abort('failed');
@@ -94,6 +96,8 @@ const cases=[
    ['/contact/?inquiry=enterprise-training&course=ai-agent&format=department-workshop&from=token-economy',null,null,'企業內訓','Token 不是報價單 → 6 小時部門實作班'],
    ['/contact/?inquiry=unknown&source=EVIL&from=EVIL',null,null,'企業內訓',general],
    ['/contact/?inquiry=__proto__',null,null,'企業內訓',general],
+   ['/contact/?inquiry=ai-enterprise-subsidy&course=ai-agent&track=hr',null,null,'企業內訓','AI Agent 企業工作實作課程頁｜HR'],
+   ['/contact/?inquiry=ai-enterprise-subsidy&course=ai-agent&format=department-workshop&from=token-economy',null,null,'企業內訓','Token 不是報價單 → 6 小時部門實作班'],
    ...cases.map(c=>[`/contact/?inquiry=${c.query}&source=EVIL&from=EVIL`,null,null,c.need,c.source]),
   ]){
    await open(path);
