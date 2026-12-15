@@ -30,7 +30,7 @@ test("home search and social titles explain the brand's AI value", () => {
 });
 
 test("home hero offers a direct journey to the AI practice course", () => {
-  assertContextualLink("index.html", "/courses/ai/", "AI 實戰課程");
+  assertContextualLink("index.html", "/courses/ai/", "看課程");
 });
 
 test("editorial articles offer direct contextual journeys to relevant courses", () => {

@@ -16,9 +16,9 @@ export function targetPage(target, key, count, shiftKey = false) {
   return Math.max(0, Math.min(count - 1, target + delta));
 }
 
-export function slideKey(event, desktop) {
+export function slideKey(event, desktop, dialogOpen = false) {
   const { key, target } = event;
-  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+  if (dialogOpen || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
       target?.isContentEditable || target?.closest?.("input, textarea, select")) return null;
   if (!desktop && key !== "PageDown" && key !== "PageUp") return null;
   if ((key === " " || key === "Enter") && target?.closest?.("a, button")) return null;
@@ -107,13 +107,29 @@ async function toggleFullscreen() {
   }
 }
 
+function setupEntrances(reduced) {
+  if (reduced.matches || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= 0.4) entry.target.classList.add("in-view");
+      else if (!entry.isIntersecting) entry.target.classList.remove("in-view");
+    }
+  }, { threshold: [0, 0.4] });
+  for (const element of document.querySelectorAll("[data-animate]")) {
+    element.classList.add("watching");
+    observer.observe(element);
+  }
+}
+
 function setupSlides() {
   const pages = [...document.querySelectorAll("main > section[data-page-title]")];
   const header = document.querySelector("[data-header]");
   const desktop = matchMedia("(min-width: 901px) and (min-height: 480px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const cards = [...document.querySelectorAll("[data-truth-card]")];
+  const records = document.getElementById("records-dialog");
   const stopInterview = setupInterview();
+  setupEntrances(reduced);
   const root = document.documentElement;
   root.classList.add("home-slides");
   history.scrollRestoration = "manual";
@@ -142,7 +158,7 @@ function setupSlides() {
 
   function select(index) {
     target = index;
-    if (pages[index].id !== "roles") stopInterview();
+    if (pages[index].id !== "companies") stopInterview();
     updateNavigation(index);
     const hash = "#" + pages[index].id;
     if (location.hash !== hash && (index || location.hash)) {
@@ -167,7 +183,7 @@ function setupSlides() {
   }));
 
   window.addEventListener("keydown", event => {
-    const key = slideKey(event, desktop.matches);
+    const key = slideKey(event, desktop.matches, records.open);
     if (!key) return;
     const reveal = /^[1-4]$/.test(key) && pages[visiblePage()].id === "identity-challenge";
     const fullscreen = key.toLowerCase() === "f";

@@ -165,7 +165,7 @@ test("changed frontend assets use current cache keys", () => {
       assert.equal(match[1], "?v=20261215home1", page);
     }
     for (const match of html.matchAll(/\/assets\/(?:home-slides|teaching-explorer)\.(?:css|js)([^"']*)/g)) {
-      assert.equal(match[1], "?v=20261215slides1", page);
+      assert.equal(match[1], "?v=20261215slides2", page);
     }
   }
   assert.match(read("assets/teaching-explorer.js"), /fetch\('\/assets\/teaching-explorer-data\.json\?v=20261215home1'\)/);
@@ -246,7 +246,7 @@ test("mobile deck controls keep full touch regions", () => {
   assert.match(deck, /\.page-deck-button\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s);
 });
 
-test("the homepage opinion leads to the enterprise course and its preset inquiry form", () => {
+test("homepage actions lead to contact and courses, and the opinion article retains the preset enterprise inquiry journey", () => {
   const home = read("index.html");
   const article = read("articles/token-economy-ai-pricing/index.html");
   const course = read("courses/codex-enterprise/index.html");
@@ -255,8 +255,8 @@ test("the homepage opinion leads to the enterprise course and its preset inquiry
   const articleActions = article.match(/<div class="cta-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
   const courseHero = course.match(/<div class="ae-actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
 
-  assert.match(homeHero, /href="\/articles\/token-economy-ai-pricing\/"/);
-  assert.match(homeHero, /href="\/contact\/"/);
+  assert.match(homeHero, /href="\/courses\/ai\/">看課程<\/a>/);
+  assert.match(homeHero, /href="\/contact\/">找我合作<\/a>/);
   assert.match(articleActions, /href="\/courses\/codex-enterprise\/\?from=token-economy#department-workshop"/);
   assert.ok(article.indexOf(articleActions) < article.indexOf('class="related-section"'));
   assert.match(courseHero, /class="ae-button ae-button-primary" href="\/contact\/\?inquiry=enterprise-training&amp;course=ai-agent#contact-form"/);

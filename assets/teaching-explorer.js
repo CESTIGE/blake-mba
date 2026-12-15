@@ -210,7 +210,22 @@ function setupExplorer(root) {
     .catch(error => console.warn("無法載入授課日期", error));
 }
 
+export function setupRecordsDialog(dialog, trigger, initialize = setupExplorer) {
+  if (!dialog?.showModal || !trigger) return;
+  let initialized = false;
+  trigger.hidden = false;
+  trigger.nextElementSibling.hidden = true;
+  trigger.addEventListener("click", () => {
+    dialog.showModal();
+    // The stage needs a visible layout. Its ResizeObserver handles subsequent opens.
+    if (initialized) return;
+    initialize(dialog.querySelector(".te-explorer"));
+    initialized = true;
+  });
+  dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
+}
+
 if (typeof document !== "undefined") {
-  const root = document.querySelector(".te-explorer");
-  if (root) setupExplorer(root);
+  const dialog = document.getElementById("records-dialog");
+  setupRecordsDialog(dialog, document.querySelector('[aria-controls="records-dialog"]'));
 }
