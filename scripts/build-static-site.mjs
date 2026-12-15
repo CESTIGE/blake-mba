@@ -13,7 +13,7 @@ if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(end
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 
-const archive = execFileSync('git', ['archive', 'HEAD'], { maxBuffer: 100 * 1024 * 1024 });
+const archive = execFileSync('git', ['archive', 'HEAD'], { maxBuffer: 512 * 1024 * 1024 });
 execFileSync('tar', ['-x', '-C', output], { input: archive });
 
 const surveyPath = path.join(output, 'survey/index.html');
