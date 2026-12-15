@@ -25,6 +25,51 @@ export function slideKey(event, desktop, dialogOpen = false) {
   return key;
 }
 
+function scrollsIndependently(target) {
+  for (let node = target; node?.parentElement && node !== document.body; node = node.parentElement) {
+    if (node.scrollHeight > node.clientHeight && /^(auto|scroll|overlay)$/.test(getComputedStyle(node).overflowY)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function createWheelHandler(desktop, dialog, step, interrupt) {
+  let lastTime = -Infinity;
+  let previous = 0;
+  let peak = 0;
+  let distance = 0;
+  let locked = false;
+
+  return event => {
+    if (dialog.open || event.ctrlKey || event.defaultPrevented || !event.deltaY) return;
+    if (!desktop.matches) return interrupt();
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || scrollsIndependently(event.target)) return;
+    event.preventDefault();
+
+    const { deltaMode, deltaY, timeStamp } = event;
+    const elapsed = timeStamp - lastTime;
+    const size = Math.abs(deltaY);
+    const lastSize = Math.abs(previous);
+    // Repeated pixel ticks count only when the previous gesture was a single event.
+    // A trackpad can still be accelerating when it crosses the threshold.
+    const tick = deltaMode === 1 || deltaMode === 2 ||
+      (elapsed >= 32 && deltaY === previous && distance === lastSize && Number.isInteger(size) && size >= 40);
+    const renewed = lastSize <= peak / 2 && size >= Math.max(16, lastSize * 2);
+    if (elapsed >= 140 || deltaY * previous < 0 || tick || (locked && renewed)) {
+      distance = peak = 0;
+      locked = false;
+    }
+    lastTime = timeStamp;
+    previous = deltaY;
+    peak = Math.max(peak, size);
+    distance += size;
+    if (locked || (!tick && distance < 40)) return;
+    locked = true;
+    step(deltaY > 0 ? "PageDown" : "PageUp");
+  };
+}
+
 const number = index => String(index + 1).padStart(2, "0");
 
 function createNavigation(pages, desktop, goTo, step) {
@@ -107,18 +152,35 @@ async function toggleFullscreen() {
   }
 }
 
-function setupEntrances(reduced) {
-  if (reduced.matches || !("IntersectionObserver" in window)) return;
-  const observer = new IntersectionObserver(entries => {
+export function setupEntrances(desktop, reduced, Observer = globalThis.IntersectionObserver) {
+  if (!Observer) return () => {};
+  let current;
+  let timer;
+  const observer = new Observer(entries => {
     for (const entry of entries) {
-      if (entry.intersectionRatio >= 0.4) entry.target.classList.add("in-view");
-      else if (!entry.isIntersecting) entry.target.classList.remove("in-view");
+      if (entry.target === current && entry.intersectionRatio >= 0.4) current.classList.add("in-view");
     }
-  }, { threshold: [0, 0.4] });
-  for (const element of document.querySelectorAll("[data-animate]")) {
-    element.classList.add("watching");
-    observer.observe(element);
+  }, { threshold: 0.4 });
+
+  function finish() {
+    clearTimeout(timer);
+    observer.disconnect();
+    current?.classList.remove("watching", "in-view");
+    current = null;
   }
+  desktop.addEventListener("change", finish);
+  reduced.addEventListener("change", finish);
+
+  return page => {
+    finish();
+    if (!desktop.matches || reduced.matches) return;
+    current = page.querySelector("[data-animate]");
+    if (!current) return;
+    current.classList.add("watching");
+    // Start the deadline at page selection even if the observer never fires.
+    timer = setTimeout(finish, 1200);
+    observer.observe(current);
+  };
 }
 
 function setupSlides() {
@@ -129,7 +191,7 @@ function setupSlides() {
   const cards = [...document.querySelectorAll("[data-truth-card]")];
   const records = document.getElementById("records-dialog");
   const stopInterview = setupInterview();
-  setupEntrances(reduced);
+  const enter = setupEntrances(desktop, reduced);
   const root = document.documentElement;
   root.classList.add("home-slides");
   history.scrollRestoration = "manual";
@@ -157,6 +219,7 @@ function setupSlides() {
   }
 
   function select(index) {
+    if (index !== target) enter(pages[index]);
     target = index;
     if (pages[index].id !== "companies") stopInterview();
     updateNavigation(index);
@@ -205,7 +268,7 @@ function setupSlides() {
   // Manual scrolling takes over immediately. Intermediate scroll events from
   // scrollTo must never change the destination of the next button/key press.
   function interrupt() { pending = false; }
-  window.addEventListener("wheel", interrupt, { passive: true });
+  window.addEventListener("wheel", createWheelHandler(desktop, records, step, interrupt), { passive: false });
   window.addEventListener("touchstart", event => {
     if (!event.target.closest(".page-deck-nav")) interrupt();
   }, { passive: true });

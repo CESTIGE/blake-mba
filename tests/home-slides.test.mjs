@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import test from "node:test";
-import { slideKey, targetPage } from "../assets/home-slides.js";
+import { createWheelHandler, setupEntrances, slideKey, targetPage } from "../assets/home-slides.js";
 import { setupRecordsDialog, tilePose, tileSize } from "../assets/teaching-explorer.js";
 import { attribute, projectRoot, read } from "./helpers/site-files.mjs";
 
@@ -45,7 +45,7 @@ test("home has exactly eleven titled slides in order, with legacy anchors inside
 test("the eleven headings match the script and retired chapters and photos are gone", () => {
   assert.deepEqual([...html.matchAll(/<h[12]\b[^>]*>(.*?)<\/h[12]>/g)].map(m => plain(m[1])), [
     "黃大成 Blake", "哪一件事最不像我？", "從第一線業務，做到業務副總監", "技術客服",
-    "合作過的單位，和採訪過我的媒體", "行銷和系統，我兩邊都做過", "做了三年多，未如期上線。",
+    "合作過的單位，和採訪過我的媒體", "行銷和系統，我兩邊都做過", "做了三年多，沒能如期上線。",
     "四十幾萬名會員", "你現在看的這份簡報，是我用 AI 做的。", "4 門課，每門 26 小時",
     "你最想請 AI幫你做哪件事？",
   ]);
@@ -78,7 +78,7 @@ test("four unnumbered reveals keep their keyboard order, photos and answers", ()
 test("home uses its own controller and keeps all image metadata and the click-to-play poster", () => {
   assert.doesNotMatch(html, /paged-sections\.(js|css)|who-is-blake\.js|<iframe\b/);
   for (const asset of ["home-slides.js", "home-slides.css", "teaching-explorer.js", "teaching-explorer.css"]) {
-    assert.ok(html.includes("/assets/" + asset + "?v=20261215slides2"));
+    assert.ok(html.includes("/assets/" + asset + "?v=20261215slides3"));
   }
   assert.match(sections[4][2], /src="\/assets\/tvbs-remote-work-blake-interview.jpg"/);
   assert.match(read("assets/home-slides.js"), /youtube-nocookie\.com\/embed\/hqGf97QMnPY/);
@@ -105,17 +105,167 @@ test("desktop snap and controller share the presentation breakpoint and design s
   assert.doesNotMatch(css, /scroll-behavior: smooth|scroll-snap-type: y proximity/);
 });
 
+test("compact layouts hide navigation and reserve a full row only for revealed cards", () => {
+  const css = read("assets/home-slides.css");
+  const compact = [...css.matchAll(/@media not all and \(min-width: 901px\) and \(min-height: 480px\) \{([\s\S]*?)\n\}/g)]
+    .map(match => match[1]).join("\n");
+  assert.match(compact, /\.page-deck-nav\s*\{\s*display: none/);
+  assert.match(compact, /\.guess-grid\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.guess-card\s*\{[^}]*min-height: 150px/);
+  assert.match(compact, /\[aria-expanded="false"\] \.guess-answer\s*\{ display: none/);
+  assert.match(compact, /\[aria-expanded="true"\]\s*\{ grid-column: 1 \/ -1/);
+  assert.match(content.top, /<span>全國創新創業總會<\/span>/);
+  assert.match(content["case-result"], /<span>一個多月<\/span>/);
+});
+
+test("desktop card halves, message, teaching photo and survey follow the slide grid", () => {
+  const css = read("assets/home-slides.css");
+  const desktop = css.match(/@media \(min-width: 901px\) and \(min-height: 480px\) \{([\s\S]*?)\n\}/)[1];
+  assert.match(css, /\.guess-grid\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(desktop, /\.guess-answer\s*\{\s*grid-template-columns: 50% minmax\(0, 1fr\)/);
+  assert.match(desktop, /\.build-layout\s*\{[^}]*calc\(560 \* var\(--u\)\)/);
+  assert.match(desktop, /\.message blockquote\s*\{ font-size: calc\(38 \* var\(--u\)\)/);
+  assert.match(desktop, /\.class-photo\s*\{ inset: 0 0 0 auto; width: 50%/);
+  assert.match(css, /\.class-copy ul\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(desktop, /\.class-copy ul\s*\{ font-size: calc\(32 \* var\(--u\)\)/);
+  assert.match(desktop, /\.slide-content\s*\{ width: var\(--content\)/);
+  assert.doesNotMatch(desktop, /\.survey-layout\s*\{[^}]*\bwidth:/);
+});
+
 test("only the flow, result and AI slides animate and motion requires both JS and user preference", () => {
   assert.deepEqual(Object.keys(content).filter(id => content[id].includes("data-animate")),
     ["marketing-tech", "case-result", "built-with-ai"]);
   assert.match(content["marketing-tech"], /aria-label="廣告 → 網站 → 會員 ← 門市"/);
   for (const id of ["case", "case-result"]) assert.match(content[id], /class="slide-content case-layout"/);
   const css = read("assets/home-slides.css");
-  const motion = css.match(/@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)[1];
+  const motion = css.match(/@media \(min-width: 901px\) and \(min-height: 480px\) and \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)[1];
   assert.match(motion, /\.member-flow\.in-view i\s*\{[^}]*700ms/);
   assert.match(motion, /#result-title \.in-view::after\s*\{[^}]*500ms/);
   assert.match(motion, /\.build-layout\.in-view > div\s*\{[^}]*transition-delay: 500ms/);
   assert.doesNotMatch(css.replace(motion, ""), /scaleX\(0\)|\.watching/);
+});
+
+test("entrances always finish after 1.2s, even without an observer callback, and never hide mobile content", t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const desktop = Object.assign(new EventTarget(), { matches: true });
+  const reduced = Object.assign(new EventTarget(), { matches: false });
+  const classes = new Set();
+  const element = { classList: {
+    add: name => classes.add(name),
+    remove: (...names) => names.forEach(name => classes.delete(name)),
+  } };
+  const page = { querySelector: () => element };
+  let notify;
+  const enter = setupEntrances(desktop, reduced, class {
+    constructor(callback) { notify = callback; }
+    observe(target) { assert.equal(target, element); }
+    disconnect() {}
+  });
+  enter(page);
+  t.mock.timers.tick(1199);
+  assert.deepEqual([...classes], ["watching"]);
+  t.mock.timers.tick(1);
+  assert.equal(classes.size, 0);
+  enter(page);
+  notify([{ target: element, intersectionRatio: 0.5 }]);
+  assert.ok(classes.has("in-view"));
+  desktop.matches = false;
+  desktop.dispatchEvent(new Event("change"));
+  assert.equal(classes.size, 0);
+  enter(page);
+  assert.equal(classes.size, 0);
+  desktop.matches = reduced.matches = true;
+  enter(page);
+  assert.equal(classes.size, 0);
+});
+
+function wheelHarness() {
+  const desktop = { matches: true };
+  const dialog = { open: false };
+  const steps = [];
+  const handle = createWheelHandler(desktop, dialog, key => steps.push(key), () => {});
+  function wheel(deltaY, timeStamp, options = {}) {
+    let prevented = false;
+    handle({ deltaY, deltaX: 0, deltaMode: 0, timeStamp, ...options, preventDefault() { prevented = true; } });
+    return prevented;
+  }
+  return { desktop, dialog, steps, wheel };
+}
+
+test("one mouse notch moves one slide, including 300px, successive ticks and line/page events", () => {
+  const { steps, wheel } = wheelHarness();
+  assert.match(read("assets/home-slides.js"), /addEventListener\("wheel", [^\n]*passive: false/);
+  assert.equal(wheel(300, 0), true);
+  assert.deepEqual(steps, ["PageDown"]);
+  wheel(300, 60);
+  wheel(300, 120);
+  wheel(-3, 150, { deltaMode: 1 });
+  wheel(-3, 180, { deltaMode: 1 });
+  wheel(-1, 200, { deltaMode: 2 });
+  assert.deepEqual(steps, ["PageDown", "PageDown", "PageDown", "PageUp", "PageUp", "PageUp"]);
+});
+
+test("trackpad deltas accumulate, then acceleration and a long inertial tail stay on the requested slide", () => {
+  const { steps, wheel } = wheelHarness();
+  assert.equal(wheel(16, 0), true);
+  wheel(22, 16);
+  assert.deepEqual(steps, []);
+  for (const [i, delta] of [25, 60, 112, 85, 56, 44, 44, 35, 22, 12, 8, 4, 2, 1].entries()) {
+    assert.equal(wheel(delta, 32 + i * 32), true);
+    assert.deepEqual(steps, ["PageDown"]);
+  }
+  wheel(22, 32 + 13 * 32 + 140);
+  wheel(18, 32 + 13 * 32 + 156);
+  assert.deepEqual(steps, ["PageDown", "PageDown"]);
+});
+
+test("140ms of quiet resets both an incomplete gesture and a locked slide", () => {
+  const { steps, wheel } = wheelHarness();
+  wheel(25, 0);
+  wheel(30, 140);
+  assert.deepEqual(steps, []);
+  wheel(12, 155);
+  wheel(15, 294);
+  assert.deepEqual(steps, ["PageDown"]);
+  wheel(20, 434);
+  wheel(22, 450);
+  assert.deepEqual(steps, ["PageDown", "PageDown"]);
+});
+
+test("a fresh push after decay or a reversal can turn before idle, without inheriting prior deltas", () => {
+  const { steps, wheel } = wheelHarness();
+  [60, 40, 20, 6, 25, 22].forEach((delta, i) => wheel(delta, i * 16));
+  assert.deepEqual(steps, ["PageDown", "PageDown"]);
+  wheel(-20, 96);
+  assert.equal(steps.length, 2);
+  wheel(-25, 112);
+  wheel(-12, 128);
+  wheel(-8, 144);
+  assert.deepEqual(steps, ["PageDown", "PageDown", "PageUp"]);
+});
+
+test("dialog, zoom, nested scrolling and natural document flow keep native wheel events", t => {
+  const { desktop, dialog, steps, wheel } = wheelHarness();
+  dialog.open = true;
+  assert.equal(wheel(300, 0), false);
+  dialog.open = false;
+  assert.equal(wheel(300, 10, { ctrlKey: true }), false);
+  assert.equal(wheel(300, 20, { defaultPrevented: true }), false);
+  assert.equal(wheel(10, 30, { deltaX: 100 }), false);
+  desktop.matches = false;
+  assert.equal(wheel(300, 40), false);
+  desktop.matches = true;
+  const body = {};
+  globalThis.document = { body };
+  globalThis.getComputedStyle = node => node.style;
+  t.after(() => { delete globalThis.document; delete globalThis.getComputedStyle; });
+  const panel = { parentElement: body, scrollHeight: 600, clientHeight: 200, style: { overflowY: "auto" } };
+  const target = { parentElement: panel };
+  assert.equal(wheel(300, 50, { target }), false);
+  assert.deepEqual(steps, []);
+  panel.style.overflowY = "hidden";
+  assert.equal(wheel(300, 60, { target }), true);
+  assert.deepEqual(steps, ["PageDown"]);
 });
 
 test("rapid advances and reversals accumulate from the requested target, bounded at both ends", () => {

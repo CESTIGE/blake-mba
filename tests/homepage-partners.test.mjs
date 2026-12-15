@@ -10,10 +10,11 @@ const plain = source => source.replace(/<[^>]+>/g, "").trim();
 test("the partnership slide replaces the old company and media cards with four text groups", () => {
   assert.doesNotMatch(section, /<article|company-grid|company-card|media-layout|seedream|tmarsbase|logo\.png/);
   assert.equal(section.match(/<img\b/g).length, 1);
-  assert.deepEqual([...section.matchAll(/<dt>(.+?)<\/dt>\s*<dd>(.+?)<\/dd>/g)].map(([, term, names]) => [term, plain(names)]), [
-    ["企業", "UV100・詠欣・南投縣汽車商業同業公會"],
-    ["大學", "政治大學・輔仁大學・臺北商業大學・林口社區大學"],
-    ["公部門與協會", "全國創新創業總會・基隆、羅東、金門就業中心・南光扶輪社"],
+  assert.doesNotMatch(section, /・/);
+  assert.deepEqual([...section.matchAll(/<dt>(.+?)<\/dt>\s*<dd\b[^>]*>(.+?)<\/dd>/g)].map(([, term, names]) => [term, plain(names)]), [
+    ["企業", "UV100 詠欣 南投縣汽車商業同業公會"],
+    ["大學", "政治大學 輔仁大學 臺北商業大學 林口社區大學"],
+    ["公部門與協會", "全國創新創業總會 基隆、羅東、金門就業中心 南光扶輪社"],
     ["顧問", "臺北數位企業發展中心 百大顧問團"],
   ]);
 });
