@@ -183,9 +183,9 @@ test("enterprise AI workshop routes consultation through the existing enterprise
   const consultationLinks = [...html.matchAll(/<a\b[^>]*>/gi)]
     .map((match) => attribute(match[0], "href"))
     .filter(
-      (href) => href === "/contact/?inquiry=enterprise-training#contact-form",
+      (href) => href === "/contact/?inquiry=enterprise-ai-change#contact-form",
     );
-  assert.ok(consultationLinks.length >= 2);
+  assert.equal(consultationLinks.length, 2);
   assert.doesNotMatch(html, /<form\b/i);
 });
 

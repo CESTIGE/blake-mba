@@ -1,21 +1,7 @@
+import { articleCard, formatDate, publishedArticles } from './insights-archive.js';
+
 const taxonomy = ['AI 職涯定位', '選擇重於努力', 'OGSM 人生策略', 'AI 工作流', '創業實戰'];
 const state = { articles: [], filter: 'all', year: 'all', sort: 'newest' };
-
-const formatDate = (value) => value.replaceAll('-', '.');
-
-const articleCard = (article, index) => `
-  <article class="article-card" data-category="${article.category}">
-    <a class="article-image" href="${article.url}" aria-label="閱讀：${article.title}">
-      <img src="${article.image}" alt="${article.alt}" loading="lazy">
-      <span>${String(index + 1).padStart(2, '0')}</span>
-    </a>
-    <div class="article-copy">
-      <p><span>${article.category}</span><time datetime="${article.date}">${formatDate(article.date)}</time><small>${article.readingTime}</small></p>
-      <h3><a href="${article.url}">${article.title}</a></h3>
-      <p>${article.excerpt}</p>
-      <a class="read-link" href="${article.url}">閱讀完整文章 ↗</a>
-    </div>
-  </article>`;
 
 function renderArticles() {
   const grid = document.querySelector('[data-article-grid]');
@@ -27,6 +13,12 @@ function renderArticles() {
   grid.innerHTML = visible.map(articleCard).join('');
   empty.hidden = visible.length > 0;
 }
+// A history traversal can rebuild the page while Chrome restores the form values.
+function saveArchiveControls() {
+  const { filter, year, sort } = state;
+  history.replaceState({ ...history.state, insightsArchive: { filter, year, sort } }, '');
+}
+
 function renderFilters() {
   const filters = document.querySelector('[data-filters]');
   filters.insertAdjacentHTML('beforeend', taxonomy.map((category) => {
@@ -34,10 +26,16 @@ function renderFilters() {
     return `<button type="button" data-filter="${category}" aria-pressed="false">${category}<small>${count}</small></button>`;
   }
   ).join(''));
+  filters.querySelectorAll('button[data-filter]').forEach((button) => {
+    const active = button.dataset.filter === state.filter;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
   filters.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-filter]');
     if (!button) return;
     state.filter = button.dataset.filter;
+    saveArchiveControls();
     filters.querySelectorAll('button').forEach((item) => {
       const active = item === button;
       item.classList.toggle('active', active);
@@ -52,8 +50,18 @@ function renderArchiveControls() {
   const sortSelect = document.querySelector('[data-sort]');
   const years = [...new Set(state.articles.map((article) => article.date.slice(0, 4)))].sort().reverse();
   yearSelect.insertAdjacentHTML('beforeend', years.map((year) => `<option value="${year}">${year} 年</option>`).join(''));
-  yearSelect.addEventListener('change', () => { state.year = yearSelect.value; renderArticles(); });
-  sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; renderArticles(); });
+  yearSelect.value = state.year;
+  sortSelect.value = state.sort;
+  yearSelect.addEventListener('change', () => {
+    state.year = yearSelect.value;
+    saveArchiveControls();
+    renderArticles();
+  });
+  sortSelect.addEventListener('change', () => {
+    state.sort = sortSelect.value;
+    saveArchiveControls();
+    renderArticles();
+  });
 }
 
 function renderFeatured() {
@@ -74,17 +82,22 @@ async function initArticles() {
   try {
     const response = await fetch('/content/articles.json');
     if (!response.ok) throw new Error('Article data unavailable');
-    state.articles = (await response.json())
-      .filter((article) => article.status === 'published')
-      .sort((a, b) => b.date.localeCompare(a.date));
+    state.articles = publishedArticles(await response.json());
     document.querySelector('[data-article-count]').textContent = String(state.articles.length).padStart(2, '0');
     document.querySelector('[data-category-count]').textContent = String(taxonomy.length).padStart(2, '0');
+    const saved = history.state?.insightsArchive;
+    if (saved) {
+      state.filter = taxonomy.includes(saved.filter) ? saved.filter : 'all';
+      state.year = state.articles.some((article) => article.date.slice(0, 4) === saved.year) ? saved.year : 'all';
+      state.sort = saved.sort === 'oldest' ? 'oldest' : 'newest';
+    }
     renderFeatured();
     renderFilters();
     renderArchiveControls();
     renderArticles();
-  } catch (error) {
-    document.querySelector('[data-article-grid]').innerHTML = '<p class="load-error">文章資料暫時無法載入，請稍後重新整理，或直接開啟單篇文章。</p>';
+    document.querySelector('[data-archive-toolbar]').hidden = false;
+  } catch {
+    document.querySelector('[data-load-error]').hidden = false;
   }
 }
 

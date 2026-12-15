@@ -14,8 +14,8 @@
   <meta property="og:image" content="https://blake.mba/assets/og-articles.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://blake.mba/assets/og-articles.png">
-  <link rel="stylesheet" href="/assets/resources-editorial.css?v=20260818insights1">
-  <script src="/assets/resources-articles.js?v=20260818insights1" defer></script>
+  <link rel="stylesheet" href="/assets/resources-editorial.css?v=20261202notice1">
+  <script type="module" src="/assets/resources-articles.js?v=20261128insights-history"></script>
 </head>
 <body data-page="insights">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -60,7 +60,7 @@
         <div><p class="eyebrow">01 · ARTICLE ARCHIVE</p><h2>文章不是動態牆，<br>是持續累積的方法庫。</h2></div>
         <p>依主題找到現在最需要解決的問題。AI 工作流、免費資源與新書方法，接下來都會整理成文章收錄在這裡。</p>
       </header>
-      <div class="archive-toolbar">
+      <div class="archive-toolbar" data-archive-toolbar hidden>
         <div class="filter-bar" aria-label="文章分類" data-filters>
           <button class="active" type="button" data-filter="all" aria-pressed="true">全部文章</button>
         </div>
@@ -69,8 +69,10 @@
           <label>排序<select data-sort aria-label="文章排序"><option value="newest">最新優先</option><option value="oldest">最舊優先</option></select></label>
         </div>
       </div>
+      <p class="load-error" data-load-error role="status" hidden>分類與排序暫時無法使用，下方文章仍可直接點開閱讀；你可以稍後重新整理再試。</p>
+      <noscript><p>請啟用 JavaScript 使用分類篩選，或直接開啟下方的單篇文章。</p></noscript>
       <div class="article-grid" data-article-grid>
-        <noscript><p>請啟用 JavaScript 使用分類篩選，或直接開啟下方的單篇文章。</p></noscript>
+        <!-- insights-article-cards -->
       </div>
       <p class="empty-state" data-empty hidden>這個主題目前還沒有文章；新文章發布後會自動出現在這裡。</p>
     </section>

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { articleCard, publishedArticles } from '../assets/insights-archive.js';
 
 const output = path.resolve(process.argv[2] || '_site');
 const endpoint = process.env.SURVEY_ENDPOINT || '';
@@ -25,6 +26,16 @@ fs.writeFileSync(
   surveyPath,
   surveySource.replace(marker, `data-survey-endpoint="${endpoint}"`),
 );
+
+const insightsPath = path.join(output, 'insights/index.html');
+const insightsSource = fs.readFileSync(insightsPath, 'utf8');
+const archiveMarker = '<!-- insights-article-cards -->';
+if (!insightsSource.includes(archiveMarker)) {
+  throw new Error('Insights article cards marker was not found.');
+}
+const articleData = JSON.parse(fs.readFileSync(path.join(output, 'content/articles.json'), 'utf8'));
+const cards = publishedArticles(articleData).map(articleCard).join('');
+fs.writeFileSync(insightsPath, insightsSource.replace(archiveMarker, () => cards));
 
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 execFileSync(process.execPath, ['scripts/page-publication.mjs', output], {
