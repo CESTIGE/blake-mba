@@ -25,11 +25,10 @@
       content="從第一線業務、管理職到軟體創業與 AI 導入，認識 BLAKE 做過的事與公開紀錄。"
     />
     <link rel="stylesheet" href="/assets/who-is-blake.css?v=20261215home1" />
-      <link rel="stylesheet" href="/assets/paged-sections.css?v=20260819deck2">
       <meta property="og:image" content="https://blake.mba/og-who-is-blake.png">
       <meta name="twitter:image" content="https://blake.mba/og-who-is-blake.png">
-    <link rel="stylesheet" href="/assets/home-additions-20260917.css?v=15">
-<link rel="stylesheet" href="/assets/teaching-explorer.css?v=6">
+    <link rel="stylesheet" href="/assets/teaching-explorer.css?v=20261215slides1">
+    <link rel="stylesheet" href="/assets/home-slides.css?v=20261215slides1">
 </head>
   <body data-page="home">
     <a class="skip-link" href="#main">跳至主要內容</a>
@@ -62,28 +61,18 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow"><span>BLAKE</span> · 黃大成</p>
+      <section id="top" data-page-title="我是 Blake" aria-labelledby="hero-title">
+        <div class="slide-content intro-layout">
+          <div>
+            <p class="intro-name"><span>BLAKE</span> · 黃大成</p>
             <h1 id="hero-title">企業用 AI，<br>先把<em>一件工作</em>做成。</h1>
-            <p class="hero-statement">
-              我是 Blake。這裡寫我在創業、管理和教 AI 時，怎麼做判斷、怎麼把方法做出來。
-            </p>
-            <p class="hero-intro">
-              從第一線業務到團隊管理和軟體創業，我把用過的方法整理成<a href="/courses/ai/">AI 實戰課程</a>。
-            </p>
+            <p class="intro-lead">我是 Blake。做過業務、帶過團隊、三次創業，現在幫企業把 AI 用進工作。</p>
+            <p class="intro-course">用過的方法，我整理成<a href="/courses/ai/">AI 實戰課程</a>。</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="/contact/">
-                找我合作
-              </a>
-              <a class="button button-ghost" href="/articles/token-economy-ai-pricing/">
-                讀觀點：企業該怎麼算 AI 的價值
-              </a>
+              <a class="button button-primary" href="/contact/">找我合作</a>
+              <a class="button button-ghost" href="/articles/token-economy-ai-pricing/">讀觀點：企業該怎麼算 AI 的價值</a>
             </div>
-
           </div>
-
           <div class="hero-visual" aria-label="BLAKE 人物照片">
             <div class="portrait-frame">
               <img
@@ -95,7 +84,6 @@
                 fetchpriority="high"
                 alt="William Blake Huang 黃大成穿著藍色西裝，站在辦公空間中"
               />
-              <div class="portrait-index" aria-hidden="true">01</div>
               <div class="portrait-caption">
                 <span>WILLIAM BLAKE HUANG</span>
                 <strong>創業者 · 顧問 · 實戰講師</strong>
@@ -108,633 +96,293 @@
             </div>
           </div>
         </div>
-
       </section>
 
-      <section
-        class="section challenge-section"
-        id="identity-challenge"
-        aria-labelledby="challenge-title"
-      >
-        <div class="section-heading split-heading">
-          <div>
-            <p class="eyebrow">00 · FIRST IMPRESSION</p>
-            <h2 id="challenge-title">哪一個，<br />最不像 BLAKE？</h2>
+      <section id="identity-challenge" data-page-title="猜猜看" aria-labelledby="challenge-title">
+        <div class="slide-content">
+          <h2 id="challenge-title">哪一件事最不像我？</h2>
+          <p class="guess-hint">點一張卡片看照片</p>
+          <div class="guess-grid">
+            <button type="button" class="guess-card" data-truth-card aria-expanded="false">
+              <span class="guess-question"><span>1</span><strong>從業務做到業務副總監</strong></span>
+              <span class="guess-answer">
+                <img src="/assets/who-is-blake/proof-tutorabc.png" width="564" height="564" loading="lazy" decoding="async" alt="BLAKE 在 TutorABC 品牌牆前的任職照片" />
+                <span>真的。我在 TutorABC 從第一線業務做到管理職。</span>
+              </span>
+            </button>
+            <button type="button" class="guess-card" data-truth-card aria-expanded="false">
+              <span class="guess-question"><span>2</span><strong>創過三次業</strong></span>
+              <span class="guess-answer">
+                <img src="/assets/who-is-blake/proof-founder-team-web.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="BLAKE 與 metabiz 團隊在 LITEON+ 品牌牆前的合照" />
+                <span>真的。這是 metabiz 團隊在 LITEON+ 的合照。</span>
+              </span>
+            </button>
+            <button type="button" class="guess-card" data-truth-card aria-expanded="false">
+              <span class="guess-question"><span>3</span><strong>到學校和企業教 AI</strong></span>
+              <span class="guess-answer">
+                <img src="/assets/who-is-blake/proof-teaching.png" width="691" height="496" loading="lazy" decoding="async" alt="BLAKE 在教室前方講授 AI 課程的現場照片" />
+                <span>真的。我會到課堂上帶大家實作 AI。</span>
+              </span>
+            </button>
+            <button type="button" class="guess-card" data-truth-card aria-expanded="false">
+              <span class="guess-question"><span>4</span><strong>有八塊腹肌</strong></span>
+              <span class="guess-answer">
+                <img src="/assets/who-is-blake/proof-eight-pack.png" width="414" height="414" loading="lazy" decoding="async" alt="BLAKE 赤裸上身、手拿橘色衝浪板站在海邊的過往生活照" />
+                <span>也是真的。這是我以前去衝浪的照片。</span>
+              </span>
+            </button>
           </div>
         </div>
-
-        <div class="truth-grid">
-          <button
-            class="truth-card"
-            type="button"
-            aria-expanded="false"
-            data-truth-card
-            data-answer="這是真的。照片記錄 BLAKE 在 TutorABC 擔任管理職時的職涯階段。"
-          >
-            <span class="truth-number">01</span>
-            <span class="truth-kicker">SALES LEADER</span>
-            <strong>從第一線業務，走到業務副總監</strong>
-            <span class="truth-prompt">點開看照片證明 <span aria-hidden="true">↘</span></span>
-            <span class="truth-reveal">
-              <span class="truth-proof">
-                <img
-                  src="/assets/who-is-blake/proof-tutorabc.png"
-                  width="564"
-                  height="564"
-                  loading="lazy"
-                  decoding="async"
-                  alt="BLAKE 在 TutorABC 品牌牆前的任職照片"
-                />
-                <span>TutorABC 任職時期</span>
-              </span>
-              <span class="truth-proof-copy">
-                <b>這是真的。</b>
-                在 TutorABC 的歷程，讓我學會把個人成交經驗，轉成團隊能理解與執行的方法。
-              </span>
-            </span>
-          </button>
-          <button
-            class="truth-card truth-card-featured"
-            type="button"
-            aria-expanded="false"
-            data-truth-card
-            data-answer="這是真的。這是 BLAKE 與 metabiz 團隊在 LITEON+ 的合照。"
-          >
-            <span class="truth-number">02</span>
-            <span class="truth-kicker">SERIAL ENTREPRENEUR</span>
-            <strong>創辦公司，把問題一步步做成產品</strong>
-            <span class="truth-prompt">點開看照片證明 <span aria-hidden="true">↘</span></span>
-            <span class="truth-reveal">
-              <span class="truth-proof">
-                <img
-                  src="/assets/who-is-blake/proof-founder-team-web.jpg"
-                  width="1280"
-                  height="960"
-                  loading="lazy"
-                  decoding="async"
-                  alt="BLAKE 與 metabiz 團隊在 LITEON+ 品牌牆前的合照"
-                />
-                <span>metabiz 團隊 · LITEON+</span>
-              </span>
-              <span class="truth-proof-copy">
-                <b>這是真的。</b>
-                從希均到 metabiz、tmarsbase，我持續把市場問題轉成商業、軟體與教育服務。
-              </span>
-            </span>
-          </button>
-          <button
-            class="truth-card"
-            type="button"
-            aria-expanded="false"
-            data-truth-card
-            data-answer="這是真的。照片記錄 BLAKE 受邀到課堂分享 AI 實作方法。"
-          >
-            <span class="truth-number">03</span>
-            <span class="truth-kicker">PRACTICE EDUCATOR</span>
-            <strong>把創業、管理與 AI，帶進教學現場</strong>
-            <span class="truth-prompt">點開看照片證明 <span aria-hidden="true">↘</span></span>
-            <span class="truth-reveal">
-              <span class="truth-proof">
-                <img
-                  src="/assets/who-is-blake/proof-teaching.png"
-                  width="691"
-                  height="496"
-                  loading="lazy"
-                  decoding="async"
-                  alt="BLAKE 在教室前方講授 AI 課程的現場照片"
-                />
-                <span>受邀講授 AI 課程</span>
-              </span>
-              <span class="truth-proof-copy">
-                <b>這是真的。</b>
-                我開始教課，是想把親自做過、跌過跤也驗證過的方法，交到更多人手上。
-              </span>
-            </span>
-          </button>
-          <button
-            class="truth-card truth-card-personal"
-            type="button"
-            aria-expanded="false"
-            data-truth-card
-            data-answer="這也是真的。這是 BLAKE 過往帶著衝浪板到海邊的本人生活照。"
-          >
-            <span class="truth-number">04</span>
-            <span class="truth-kicker">PERSONAL SIDE</span>
-            <strong>我有八塊腹肌</strong>
-            <span class="truth-prompt">點開看照片證明 <span aria-hidden="true">↘</span></span>
-            <span class="truth-reveal">
-              <span class="truth-proof">
-                <img
-                  src="/assets/who-is-blake/proof-eight-pack.png"
-                  width="414"
-                  height="414"
-                  loading="lazy"
-                  decoding="async"
-                  alt="BLAKE 赤裸上身、手拿橘色衝浪板站在海邊的過往生活照"
-                />
-                <span>BLAKE 過往衝浪生活照</span>
-              </span>
-              <span class="truth-proof-copy">
-                <b>這也是真的。</b>
-                除了工作與創業，這張照片是我喜歡挑戰自己的另一面。
-              </span>
-            </span>
-          </button>
-        </div>
-
-        <p class="truth-answer" data-truth-answer aria-live="polite">
-          選一張卡片，點開查看照片。
-        </p>
       </section>
 
-      <section class="section story-section" id="story" aria-labelledby="story-title">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="eyebrow">01 · THE JOURNEY</p>
-            <h2 id="story-title">從第一線成交，<br />到把經驗做成產品。</h2>
-          </div>
-          <p>
-            BLAKE 的方法不是從書桌上開始，而是從創業、成交、帶人、產品與企業現場，
-            一次次把失敗和成果拆成可以重複使用的步驟。
-          </p>
-        </div>
-
-        <div class="story-layout">
-          <div class="timeline">
-            <article class="timeline-item">
-              <span class="timeline-year">2015<br />以前</span>
-              <div>
-                <p class="timeline-tag">FIRST VENTURE</p>
-                <h3>創辦希均股份有限公司</h3>
-                <p>累積第一段創業、商務開發與市場實戰經驗。</p>
-              </div>
+      <section id="story" data-page-title="我的經歷" aria-labelledby="story-title">
+        <div class="slide-content">
+          <h2 id="story-title">創業、做業務、再創業</h2>
+          <div class="milestones">
+            <article>
+              <strong>2015 以前</strong>
+              <h3>創辦希均</h3>
+              <p>做網站與數位專案，第一次創業。</p>
             </article>
-            <article class="timeline-item">
-              <span class="timeline-year">2015<br />—21</span>
-              <div>
-                <p class="timeline-tag">FROM SALES TO LEADERSHIP</p>
-                <h3>TutorABC 業務副總監</h3>
-                <p>從第一線業務走向管理職，把個人成交轉化為團隊可執行的方法。</p>
-              </div>
+            <article>
+              <strong>2015–2021</strong>
+              <h3>TutorABC 業務副總監</h3>
+              <p>從第一線業務做起，後來帶團隊。</p>
             </article>
-            <article class="timeline-item">
-              <span class="timeline-year">2022<br />至今</span>
-              <div>
-                <p class="timeline-tag">SOFTWARE &amp; AI</p>
-                <h3>共同創辦 metabiz</h3>
-                <p>投入零售數據、軟體產品、企業流程與 AI 應用。</p>
-              </div>
+            <article>
+              <strong>2022 至今</strong>
+              <h3>共同創辦 metabiz</h3>
+              <p>做零售數據、軟體產品與 AI 應用。</p>
             </article>
-            <article class="timeline-item is-future">
-              <span class="timeline-year">2026</span>
-              <div>
-                <p class="timeline-tag">NEXT CHAPTER</p>
-                <h3>tmarsbase 創火星基地創辦人</h3>
-                <p>把商業、管理與 AI 實作方法，轉化為教育與顧問服務。</p>
-              </div>
+            <article>
+              <strong>2026</strong>
+              <h3>創辦 tmarsbase 創火星基地</h3>
+              <p>教企業和個人把 AI 用在工作上。</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section
-        class="section companies-section"
-        id="companies"
-        aria-labelledby="companies-title"
-      >
-        <div class="section-heading split-heading">
-          <div>
-            <p class="eyebrow light">02 · THREE SPECIALISTS</p>
-            <h2 id="companies-title">三家公司各自專精，<br />共同完成企業導入。</h2>
-          </div>
-          <p>
-            不是同一條成立時間軸，而是三個可獨立出手、
-            也能協同交付的能力模組。
-          </p>
-        </div>
-
-        <div class="company-grid">
-          <article class="company-card company-card-seedream">
-            <div class="company-card-top">
-              <span class="company-index">01</span>
-              <span class="company-type">FOUNDED</span>
-            </div>
-            <a
-              class="company-logo-frame"
-              href="https://seedream.work/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="前往 See Dream 希均股份有限公司官網"
-            >
-              <span class="seedream-official-brand" aria-label="See Dream">
-                <span class="seedream-official-mark" aria-hidden="true"><i></i><i></i></span>
-                <span class="seedream-official-name">See Dream</span>
-              </span>
-            </a>
-            <h3>希均股份有限公司</h3>
-            <strong>16 年數位入口底蘊</strong>
-            <p class="company-specialties" aria-label="希均專長">
-              <span>網站設計</span><span>跨境電商</span><span>會員與內容</span>
-            </p>
-            <p class="company-value">把品牌、流程與客戶旅程，變成真正可用的數位入口。</p>
-            <p class="company-highlights">16 年網站與數位專案經驗</p>
-          </article>
-
-          <article class="company-card company-card-orange">
-            <div class="company-card-top">
-              <span class="company-index">02</span>
-              <span class="company-type">CO-FOUNDED</span>
-            </div>
-            <a
-              class="company-logo-frame"
-              href="https://metabiz.tw/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="前往 metabiz 用益網路科技官網"
-            >
-              <img
-                src="/assets/who-is-blake/metabiz-logo.png"
-                width="528"
-                height="122"
-                loading="lazy"
-                decoding="async"
-                alt="metabiz 用益網路科技 Logo"
-              />
-            </a>
-            <h3>metabiz 用益網路科技</h3>
-            <strong>AI 研發與資料系統</strong>
-            <p class="company-specialties" aria-label="metabiz 專長">
-              <span>AI 資料平台</span><span>系統整合</span><span>客製化開發</span>
-            </p>
-            <p class="company-value">串接資料與 SaaS、補足系統缺口，逐步走向 AI 原生。</p>
-            <p class="company-highlights">LITEON+｜NVIDIA Inception｜TCloud｜雲豹獎｜逾千萬元種子輪</p>
-          </article>
-
-          <article class="company-card company-card-light company-card-tmarsbase">
-            <div class="company-card-top">
-              <span class="company-index">03</span>
-              <span class="company-type">FOUNDED</span>
-            </div>
-            <div class="company-logo-frame company-logo-frame-tmarsbase">
-              <img
-                src="/assets/who-is-blake/tmarsbase-logo.png"
-                width="528"
-                height="556"
-                loading="lazy"
-                decoding="async"
-                alt="tmarsbase 創火星基地 Logo"
-              />
-            </div>
-            <h3>tmarsbase 創火星基地</h3>
-            <strong>AI 顧問與人才培育</strong>
-            <p class="company-specialties" aria-label="tmarsbase 專長">
-              <span>需求盤點</span><span>企業包班</span><span>導入治理</span><span>教練陪跑</span>
-            </p>
-            <p class="company-tmarsbase-promise">把做過的事，變成能傳承的方法。</p>
-            <p class="company-value">
-              把商業、管理與 AI 經驗轉化為教育與顧問服務，讓主管與員工會用、敢用、持續用。
-            </p>
-            <div class="company-tmarsbase-pillars" aria-label="tmarsbase 的三項經驗基礎">
-              <span><b>商業實戰</b><small>市場與創業驗證</small></span>
-              <span><b>管理方法</b><small>團隊可複用系統</small></span>
-              <span><b>AI 落地</b><small>真實工作流程</small></span>
-            </div>
-            <p class="company-highlights">
-              執行致勝 × 所學傳承<br />新創總會合作｜輔大｜政大｜林口社大
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section roles-section" id="roles" aria-labelledby="roles-title">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="eyebrow">03 · ROLES &amp; RESPONSIBILITIES</p>
-            <h2 id="roles-title">頭銜不是重點，<br />重點是我負責過什麼。</h2>
-          </div>
-          <p>
-            這裡收錄 BLAKE 的企業顧問職責，
-            以及 LITEON+ 對職涯與創業歷程的官方人物專訪。
-          </p>
-        </div>
-
-        <div class="role-grid">
-          <a
-            class="role-card role-card-advisor"
-            href="https://dbc.gov.taipei/Consultant?categoryId=0&amp;page=5"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="role-number">01</span>
-            <p class="role-kicker">PUBLIC ADVISORY</p>
-            <h3>百大顧問團顧問</h3>
-            <strong class="role-purpose">協助企業釐清數位轉型與行銷問題</strong>
-            <p class="role-description">
-              在臺北數位企業發展中心的專業顧問團中，以行銷推廣為顧問專長，
-              協助企業先看清問題，再找到能實際執行的數位改善方向。
-            </p>
-            <span class="role-source">
-              <small>臺北數位企業發展中心官方名錄</small>
-              查看顧問資料 <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-
-          <a
-            class="role-card role-card-interview"
-            href="https://www.liteonplus.com/zh-tw/news-stories/connecting-the-dreams-of-all-things"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="閱讀 LITEON+ 對 BLAKE 與 metabiz 的官方人物專訪《串聯萬物的夢》"
-          >
-            <span class="role-number">02</span>
-            <div class="role-interview-layout">
-              <div class="role-interview-copy">
-                <p class="role-kicker">LITEON+ FEATURE STORY</p>
-                <h3>《串聯萬物的夢》人物專訪</h3>
-                <strong class="role-purpose">
-                  從 TutorABC 的管理養成，走到 metabiz 的第三次創業
-                </strong>
-                <p class="role-description">
-                  LITEON+ 官方專訪記錄 BLAKE 如何從第一線業務走向管理職，
-                  補足團隊規模化的能力；再與創業夥伴會合，把商業與技術經驗帶進 metabiz。
-                </p>
-                <span class="role-interview-tags" aria-label="專訪重點">
-                  <span>職涯進階</span>
-                  <span>團隊管理</span>
-                  <span>創業歷程</span>
+      <section id="companies" data-page-title="三家公司" aria-labelledby="companies-title">
+        <div class="slide-content">
+          <h2 id="companies-title">我參與創辦的三家公司</h2>
+          <div class="company-grid">
+            <article class="company-card">
+              <a class="company-logo-frame" href="https://seedream.work/" target="_blank" rel="noreferrer" aria-label="前往 See Dream 希均股份有限公司官網">
+                <span class="seedream-official-brand">
+                  <span class="seedream-official-mark" aria-hidden="true"><i></i><i></i></span>
+                  <span class="seedream-official-name">See Dream</span>
                 </span>
+              </a>
+              <h3>希均股份有限公司 See Dream</h3>
+              <strong>創辦人</strong>
+              <p>做網站、跨境電商和會員系統。</p>
+              <small>16 年網站與數位專案經驗</small>
+            </article>
+            <article class="company-card company-card-orange">
+              <a class="company-logo-frame" href="https://metabiz.tw/" target="_blank" rel="noreferrer" aria-label="前往 metabiz 用益網路科技官網">
+                <img src="/assets/who-is-blake/metabiz-logo.png" width="528" height="122" loading="lazy" alt="metabiz 用益網路科技 Logo">
+              </a>
+              <h3>metabiz 用益網路科技</h3>
+              <strong>共同創辦人</strong>
+              <p>做 AI 資料平台、系統整合和客製開發。</p>
+              <small>LITEON+｜NVIDIA Inception｜TCloud｜雲豹獎｜逾千萬元種子輪</small>
+            </article>
+            <article class="company-card company-card-light company-card-tmarsbase">
+              <div class="company-logo-frame">
+                <img src="/assets/who-is-blake/tmarsbase-logo.png" width="528" height="556" loading="lazy" alt="tmarsbase 創火星基地 Logo">
               </div>
-              <span class="role-interview-mark" aria-hidden="true">
-                <strong>LITEON+</strong>
-                <small>OFFICIAL INTERVIEW</small>
-                <span>從工作中補足能力，<br />再回到創業現場。</span>
-              </span>
-            </div>
-            <span class="role-source">
-              <small>LITEON+ 官方人物專訪</small>
-              閱讀完整專訪 <span aria-hidden="true">↗</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <section class="section tvbs-section" id="tvbs" aria-labelledby="tvbs-title">
-        <div class="tvbs-section-heading">
-          <p class="eyebrow light">04 · TVBS INTERVIEW</p>
-          <h2 id="tvbs-title">管理不是看著人，而是看懂問題。</h2>
-        </div>
-        <div class="tvbs-layout">
-          <div class="tvbs-copy">
-            <p>
-              2024 年 TVBS 以遠距工作與效率為題採訪 BLAKE。
-              訪談中，他分享如何以數據理解夥伴遇到的問題，並用共同圖像協助分散各地的團隊溝通。
-            </p>
-            <div class="tvbs-points" aria-label="訪談重點">
-              <span>遠距團隊協作</span>
-              <span>數據不是監視工具</span>
-              <span>MindMap 建立共同圖像</span>
-            </div>
-            <a
-              class="tvbs-source-link"
-              href="https://news.tvbs.com.tw/life/2618880"
-              target="_blank"
-              rel="noreferrer"
-            >閱讀 TVBS 完整報導與文字紀錄 ↗</a>
-          </div>
-
-          <div class="tvbs-video-card">
-            <div class="tvbs-video-heading">
-              <span>TVBS NEWS · 2024.09.14</span>
-              <strong>在哪都能上班！遠距工作＋提早下班</strong>
-            </div>
-            <div class="video-frame">
-              <iframe
-                src="https://www.youtube.com/embed/hqGf97QMnPY"
-                title="Blake 黃大成受訪｜遠距工作與工作效率"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-              ></iframe>
-            </div>
-            <p>
-              Blake 黃大成受訪｜遠距工作與工作效率。
-              <a
-                href="https://www.youtube.com/watch?v=hqGf97QMnPY"
-                target="_blank"
-                rel="noreferrer"
-              >前往 YouTube 觀看完整影片 ↗</a>
-            </p>
+              <h3>tmarsbase 創火星基地</h3>
+              <strong>創辦人</strong>
+              <p>做企業 AI 顧問、包班和教練陪跑。</p>
+              <small>新創總會合作｜輔大｜政大｜林口社大</small>
+            </article>
           </div>
         </div>
       </section>
 
-      <section class="section teaching-section" id="teaching" aria-labelledby="teaching-title">
-        <div class="teaching-grid">
-          <div class="teaching-photo-stack">
-            <figure class="event-photo">
-              <img
-                src="/assets/who-is-blake/blake-event.jpg"
-                width="675"
-                height="900"
-                loading="lazy"
-                decoding="async"
-                alt="BLAKE 穿著 metabiz 上衣，配戴活動識別證的現場自拍"
-              />
-              <figcaption>BLAKE 在創業活動現場</figcaption>
-            </figure>
-            <div class="teaching-card">
-              <span>WHY I SHARE</span>
-              <strong>把走過的彎路，<br />整理成別人能用的方法。</strong>
-            </div>
-          </div>
-          <div class="teaching-copy">
-            <p class="eyebrow">05 · WHY I SHARE</p>
-            <h2 id="teaching-title">因為親自做過，<br />所以更重視方法能否落地。</h2>
-            <p>
-              從創業、業務現場到管理職，BLAKE 看過很多人不是不努力，
-              而是把力氣放在還沒有釐清的問題上。
-            </p>
-            <p>
-              AI 讓工具變得更快，但真正困難的仍然是怎麼選方向、怎麼驗證需求，
-              以及怎麼把知識變成可以交付的成果。
-            </p>
-            <blockquote>
-              <span>“</span>
-              能被理解、被練習、被帶回工作現場的方法，才真正具有價值。
-            </blockquote>
+      <section id="roles" data-page-title="媒體與顧問" aria-labelledby="roles-title">
+        <div class="slide-content">
+          <h2 id="roles-title">媒體採訪與顧問工作</h2>
+          <div class="media-layout">
+            <article id="tvbs">
+              <div class="interview-player">
+                <button type="button" aria-label="播放 TVBS 採訪">
+                  <img src="/assets/tvbs-remote-work-blake-interview.jpg" width="1280" height="730" loading="lazy" alt="TVBS 採訪 Blake 談遠距工作">
+                  <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+              <h3 id="tvbs-title">TVBS 採訪</h3>
+              <p>2024 年談遠距工作與團隊管理。</p>
+              <a href="https://news.tvbs.com.tw/life/2618880" target="_blank" rel="noreferrer">閱讀完整報導 ↗</a>
+            </article>
+            <article>
+              <h3>LITEON+ 人物專訪</h3>
+              <p>《串聯萬物的夢》，從 TutorABC 談到第三次創業。</p>
+              <a href="https://www.liteonplus.com/zh-tw/news-stories/connecting-the-dreams-of-all-things" target="_blank" rel="noreferrer">閱讀專訪 ↗</a>
+            </article>
+            <article>
+              <h3>百大顧問團顧問</h3>
+              <p>在臺北數位企業發展中心，協助企業做數位轉型與行銷。</p>
+              <a href="https://dbc.gov.taipei/Consultant?categoryId=0&amp;page=5" target="_blank" rel="noreferrer">查看顧問資料 ↗</a>
+            </article>
           </div>
         </div>
       </section>
 
-<section class="section" id="teaching-records" aria-labelledby="te-title" data-page-title="授課與交流足跡"><div id="proof"></div><div id="teaching-credentials"></div><p class="eyebrow">06 · TEACHING &amp; EXPERIENCE</p><h2 id="te-title">走進課堂，看見交流。</h2><p class="te-intro">把經驗分享出去，也把新的啟發帶回來。每一次授課，都是一次雙向學習；學員的提問與不同產業的經驗，讓課程更貼近實際需要。</p><div class="te-explorer" data-mode="9"><div class="te-stage" aria-label="課程互動展示區"><button type="button" class="te-card te-course" data-index="0" aria-label="羅東就業中心：打造你的智慧助理"><img src="/assets/teaching-organizations/wda.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>打造你的智慧助理</strong><span>羅東就業中心</span></div></button><button type="button" class="te-card te-course" data-index="1" aria-label="基隆就業中心：AI 創新與產業連結"><img src="/assets/teaching-organizations/wda.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 創新與產業連結</strong><span>基隆就業中心</span></div></button><button type="button" class="te-card te-photo" data-index="2" aria-label="基隆就業中心：AI 創新與產業連結"><img src="/assets/teaching-gallery/keelung-ai-class.jpg" width="280" height="180" alt="課堂照片" loading="lazy"><span>基隆就業中心</span><strong>AI 創新與產業連結</strong></button><button type="button" class="te-card te-course" data-index="3" aria-label="南投縣汽車商業同業公會：打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰</strong><span>南投縣汽車商業同業公會</span></div></button><button type="button" class="te-card te-photo" data-index="4" aria-label="南投縣汽車商業同業公會：打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰"><img src="/assets/teaching-gallery/nantou-auto-ai-20260812-web.jpg" width="1600" height="1372" alt="課堂照片" loading="lazy"><span>南投縣汽車商業同業公會</span><strong>打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰</strong></button><button type="button" class="te-card te-course" data-index="5" aria-label="勞動部相關課程：AI 應用課程"><img src="/assets/teaching-organizations/wda.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 應用課程</strong><span>勞動部相關課程</span></div></button><button type="button" class="te-card te-photo" data-index="6" aria-label="勞動部相關課程：AI 應用課程"><img src="/assets/teaching-gallery/labor-ai-class.jpg" width="280" height="180" alt="課堂照片" loading="lazy"><span>勞動部相關課程</span><strong>AI 應用課程</strong></button><button type="button" class="te-card te-course" data-index="7" aria-label="新北永平高中：影片剪輯課程"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>影片剪輯課程</strong><span>新北永平高中</span></div></button><button type="button" class="te-card te-photo" data-index="8" aria-label="新北永平高中：影片剪輯課程"><img src="/assets/teaching-gallery/yongping-video-class-web.jpg" width="1200" height="1600" alt="課堂照片" loading="lazy"><span>新北永平高中</span><strong>影片剪輯課程</strong></button><button type="button" class="te-card te-course" data-index="9" aria-label="高雄高工：AI 課程"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>AI 課程</strong><span>高雄高工</span></div></button><button type="button" class="te-card te-photo" data-index="10" aria-label="高雄高工：AI 課程"><img src="/assets/teaching-gallery/kaohsiung-ai-class-web.jpg" width="1200" height="1600" alt="課堂照片" loading="lazy"><span>高雄高工</span><strong>AI 課程</strong></button><button type="button" class="te-card te-course" data-index="11" aria-label="台積電慈善基金會：速效技職培力執行計畫"><img src="/assets/teaching-organizations/tsmc.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>速效技職培力執行計畫</strong><span>台積電慈善基金會</span></div></button><button type="button" class="te-card te-course" data-index="12" aria-label="全國創新創業總會：ChatGPT 工具深度應用"><img src="/assets/teaching-organizations/niea.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>ChatGPT 工具深度應用</strong><span>全國創新創業總會</span></div></button><button type="button" class="te-card te-course" data-index="13" aria-label="全國創新創業總會：生活服務業 AI 廣告投放與精準行銷"><img src="/assets/teaching-organizations/niea.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>生活服務業 AI 廣告投放與精準行銷</strong><span>全國創新創業總會</span></div></button><button type="button" class="te-card te-course" data-index="14" aria-label="全國創新創業總會：零售業 AI 導購或購物助理－智慧商業模式轉型實務"><img src="/assets/teaching-organizations/niea.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>零售業 AI 導購或購物助理－智慧商業模式轉型實務</strong><span>全國創新創業總會</span></div></button><button type="button" class="te-card te-course" data-index="15" aria-label="全國創新創業總會：餐飲體驗分析與優化"><img src="/assets/teaching-organizations/niea.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>餐飲體驗分析與優化</strong><span>全國創新創業總會</span></div></button><button type="button" class="te-card te-course" data-index="16" aria-label="全國創新創業總會：智慧點餐與訂位服務"><img src="/assets/teaching-organizations/niea.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>智慧點餐與訂位服務</strong><span>全國創新創業總會</span></div></button><button type="button" class="te-card te-course" data-index="17" aria-label="彰化職訓課程：Google 雲端協同作業管理"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>Google 雲端協同作業管理</strong><span>彰化職訓課程</span></div></button><button type="button" class="te-card te-course" data-index="18" aria-label="彰化職訓課程：SEO 入門與實務操作"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>SEO 入門與實務操作</strong><span>彰化職訓課程</span></div></button><button type="button" class="te-card te-course" data-index="19" aria-label="彰化職訓課程：網站架設實務"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>網站架設實務</strong><span>彰化職訓課程</span></div></button><button type="button" class="te-card te-course" data-index="20" aria-label="彰化職訓課程：Google Analytics 4 網站行銷分析技巧"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>Google Analytics 4 網站行銷分析技巧</strong><span>彰化職訓課程</span></div></button><button type="button" class="te-card te-course" data-index="21" aria-label="彰化職訓課程：影音平台操作經營"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>影音平台操作經營</strong><span>彰化職訓課程</span></div></button><button type="button" class="te-card te-course" data-index="22" aria-label="輔仁大學跨領域學院：AI 創新與產業鏈結"><img src="/assets/teaching-organizations/fju.jpg" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 創新與產業鏈結</strong><span>輔仁大學跨領域學院</span></div></button><button type="button" class="te-card te-course" data-index="23" aria-label="政治大學創聯會：2026 政大創客松－創業思維課"><img src="/assets/teaching-organizations/nccu.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>2026 政大創客松－創業思維課</strong><span>政治大學創聯會</span></div></button><button type="button" class="te-card te-course" data-index="24" aria-label="國立臺北商業大學：AI 學習應用規劃"><img src="/assets/teaching-organizations/ntub-current.jpg" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 學習應用規劃</strong><span>國立臺北商業大學</span></div></button><button type="button" class="te-card te-course" data-index="25" aria-label="基隆就業中心：E職發展的個人佈局"><img src="/assets/teaching-organizations/wda.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>E職發展的個人佈局</strong><span>基隆就業中心</span></div></button><button type="button" class="te-card te-course" data-index="26" aria-label="羅東就業中心：AI 創新與產業連結"><img src="/assets/teaching-organizations/wda.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 創新與產業連結</strong><span>羅東就業中心</span></div></button><button type="button" class="te-card te-course" data-index="27" aria-label="金門就業中心：AI 創新與產業連結"><img src="/assets/teaching-organizations/wda.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 創新與產業連結</strong><span>金門就業中心</span></div></button><button type="button" class="te-card te-course" data-index="28" aria-label="林口社區大學：跨界 AI，提升職場生產力（115年秋季班）"><img src="/assets/teaching-organizations/lcc-web.png" width="800" height="800" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>跨界 AI，提升職場生產力（115年秋季班）</strong><span>林口社區大學</span></div></button><button type="button" class="te-card te-course" data-index="29" aria-label="南光扶輪社：醫療與 AI"><img src="/assets/teaching-organizations/rotary.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>醫療與 AI</strong><span>南光扶輪社</span></div></button><button type="button" class="te-card te-course" data-index="30" aria-label="詠欣有限公司：AI 多工軍火庫：從知識庫建立、多平台文案到影音生成"><img src="/assets/teaching-organizations/ysc.png" width="280" height="180" alt="單位 Logo" loading="lazy"><div class="te-course-copy"><strong>AI 多工軍火庫：從知識庫建立、多平台文案到影音生成</strong><span>詠欣有限公司</span></div></button><button type="button" class="te-card te-course" data-index="31" aria-label="希均股份有限公司：AI工作應用"><img src="/assets/visual-enterprise-training.svg" width="280" height="180" alt="課程示意圖" loading="lazy"><div class="te-course-copy"><strong>AI工作應用</strong><span>希均股份有限公司</span></div></button></div><div class="te-detail" aria-live="off"></div><div class="te-controls"><button type="button" data-action="prev" aria-label="上一門課">←</button><button type="button" data-action="play" aria-label="暫停自動展示">Ⅱ</button><button type="button" data-action="next" aria-label="下一門課">→</button><button type="button" data-action="out" aria-label="縮小">−</button><button type="button" data-action="in" aria-label="放大">＋</button><button type="button" data-action="reset">重置視角</button></div><p class="te-hint">選取圖片聚焦課程；拖曳探索，使用 ＋／− 調整遠近。</p><div class="te-modes" aria-label="展示效果"><button type="button" data-mode="6" aria-pressed="false">07 環形展架</button><button type="button" data-mode="8" aria-pressed="false">09 多排流動</button><button type="button" data-mode="9" aria-pressed="true">10 橢圓圖片牆</button></div><p class="te-mode-description"></p></div><a class="class-certificate-link" href="/assets/docs/nccu-makerthon-certificate-2026.pdf" target="_blank" rel="noreferrer">授課感謝狀｜2026 政大創客松・創業思維課 ↗</a></section>
-
-      <section
-        class="contact-section feedback-section"
-        id="class-feedback"
-        aria-labelledby="class-feedback-title"
-      >
-        <div class="contact-orbit" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="contact-content">
-          <p class="eyebrow light">07 · YOUR TURN</p>
-          <h2 id="class-feedback-title">最後，<br />我想聽你說。</h2>
-          <p>
-            花 60 秒告訴我：你今天最想學什麼課程，
-            以及目前最想解決的一個問題。
-          </p>
-          <div class="feedback-topics" aria-label="調查包含的課程主題">
-            <span>AI 工作效率</span>
-            <span>職涯探索</span>
-            <span>軟體產品與創業</span>
-            <span>商業開發</span>
-            <span>團隊管理</span>
-            <span>個人品牌</span>
-          </div>
-          <div class="contact-actions">
-            <a
-              class="button button-light"
-              href="https://blake.mba/survey/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              填寫 60 秒需求調查 <span aria-hidden="true">↗</span>
-            </a>
-            <span class="feedback-privacy">可匿名填寫 · Email 選填</span>
-          </div>
-        </div>
-
-        <aside class="feedback-qr-card" aria-label="課堂需求調查 QR Code">
-          <a
-            class="feedback-qr-image"
-            href="https://blake.mba/survey/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="掃描或點擊填寫 BLAKE 課堂需求調查"
-          >
-            <img
-              src="/assets/who-is-blake/class-feedback-qr.png"
-              width="1000"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-              alt="前往 BLAKE 課堂需求調查的 QR Code"
-            />
-          </a>
-          <div class="feedback-qr-copy">
-            <span>SCAN OR TAP</span>
-            <strong>掃描 QR Code<br />告訴我你想學什麼</strong>
-            <a
-              href="https://blake.mba/survey/"
-              target="_blank"
-              rel="noreferrer"
-            >blake.mba/survey/ ↗</a>
-          </div>
-        </aside>
-      </section>
-
-      <section class="connect-section" id="connect" aria-labelledby="connect-title">
-        <div class="connect-heading">
+      <section id="teaching" data-page-title="為什麼教課" aria-labelledby="teaching-title">
+        <div class="slide-content teaching-layout">
+          <img src="/assets/who-is-blake/blake-event.jpg" width="675" height="900" loading="lazy" alt="BLAKE 穿著 metabiz 上衣，配戴活動識別證的現場自拍">
           <div>
-            <p class="eyebrow light">08 · STAY CONNECTED</p>
-            <h2 id="connect-title">從最新動態開始，<br />繼續保持連結。</h2>
+            <h2 id="teaching-title">我為什麼開始教課</h2>
+            <p>我看過很多人很努力，卻還沒弄清楚要解決什麼問題。</p>
+            <p>AI 讓工具變快，選方向、驗證需求、做出成果，還是需要練習。</p>
+            <p>所以我把自己做過、也跌過跤的方法整理成課程，讓你上完課帶得回去。</p>
           </div>
-          <p>
-            看 BLAKE 的創業、AI 與授課現場，追蹤社群更新，
-            或直接留下你正在解決的問題。
-          </p>
         </div>
+      </section>
 
-        <div class="connect-grid" aria-label="BLAKE 社群與聯絡入口">
-          <a class="connect-card connect-card-instagram" href="/social/">
-            <span class="connect-card-index">01 · LIVE FEED</span>
-            <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
-              <rect x="9" y="9" width="46" height="46" rx="14" fill="none" stroke="currentColor" stroke-width="5" />
-              <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="5" />
-              <circle cx="47" cy="17" r="3.5" fill="currentColor" />
-            </svg>
-            <span class="connect-card-copy">
-              <small>Instagram 動態牆</small>
-              <strong>查看最新貼文</strong>
-              <span>創業、AI 與授課現場</span>
-            </span>
-            <span class="connect-card-action">開啟 IG 動態牆 <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <a
-            class="connect-card connect-card-facebook"
-            href="https://www.facebook.com/williamblakehuang/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="connect-card-index">02 · FACEBOOK</span>
-            <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
-              <path fill="currentColor" d="M37 58V35h8l1.2-9H37v-5.8c0-2.6 1.3-5.2 5.5-5.2H47V7.3c-2.2-.3-4.9-.5-7.5-.5-7.6 0-12.8 4.6-12.8 13.1V26H18v9h8.7v23H37Z" />
-            </svg>
-            <span class="connect-card-copy">
-              <small>Facebook 粉絲團</small>
-              <strong>追蹤粉絲團</strong>
-              <span>BLAKE 的最新分享</span>
-            </span>
-            <span class="connect-card-action">前往 Facebook <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <a
-            class="connect-card connect-card-line"
-            href="https://line.me/R/ti/p/@512snprg"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="connect-card-index">03 · LINE</span>
-            <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
-              <path fill="currentColor" d="M57 29.2C57 17 45.8 7 32 7S7 17 7 29.2c0 10.9 8.9 20 20.9 21.8 1 .2 2.4.7 2.8 1.7.3.9.2 2.3.1 3.2l-.5 3.1c-.2.9-.7 3.6 3.1 2 3.8-1.6 20.5-12.1 23.4-20.7.8-2.4 1.2-4.9 1.2-7.9Z" />
-              <text x="32" y="34" fill="#041018" font-size="12" font-weight="900" text-anchor="middle">LINE</text>
-            </svg>
-            <span class="connect-card-copy">
-              <small>LINE 官方帳號</small>
-              <strong>加入 LINE @512snprg</strong>
-              <span>取得課程與合作資訊</span>
-            </span>
-            <span class="connect-card-action">加入好友 <span aria-hidden="true">↗</span></span>
-          </a>
-
-          <a class="connect-card connect-card-contact" href="/contact/">
-            <span class="connect-card-index">04 · CONTACT</span>
-            <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
-              <path d="M18 8h23l10 10v38H18Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
-              <path d="M41 8v12h10M27 31h15M27 41h15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="connect-card-copy">
-              <small>聯絡表單</small>
-              <strong>填寫聯絡表單</strong>
-              <span>合作、授課與顧問需求</span>
-            </span>
-            <span class="connect-card-action">開始填寫 <span aria-hidden="true">↗</span></span>
-          </a>
+      <section id="teaching-records" data-page-title="授課足跡" aria-labelledby="te-title">
+        <div class="slide-content" id="proof">
+          <h2 id="te-title">我去過這些地方上課</h2>
+          <div class="te-explorer" data-mode="9">
+            <div class="te-stage" aria-label="課程互動展示區">
+              <button type="button" class="te-card te-course" data-index="0" aria-label="羅東就業中心：打造你的智慧助理"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>打造你的智慧助理</strong><span>羅東就業中心</span></span></button>
+              <button type="button" class="te-card te-course" data-index="1" aria-label="基隆就業中心：AI 創新與產業連結"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 創新與產業連結</strong><span>基隆就業中心</span></span></button>
+              <button type="button" class="te-card te-photo" data-index="2" aria-label="基隆就業中心：AI 創新與產業連結"><img src="/assets/teaching-gallery/keelung-ai-class.jpg" width="1170" height="652" alt="課堂照片" loading="lazy"><span>基隆就業中心</span><strong>AI 創新與產業連結</strong></button>
+              <button type="button" class="te-card te-course" data-index="3" aria-label="南投縣汽車商業同業公會：打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰</strong><span>南投縣汽車商業同業公會</span></span></button>
+              <button type="button" class="te-card te-photo" data-index="4" aria-label="南投縣汽車商業同業公會：打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰"><img src="/assets/teaching-gallery/nantou-auto-ai-20260812-web.jpg" width="1600" height="1372" alt="課堂照片" loading="lazy"><span>南投縣汽車商業同業公會</span><strong>打造你的 AI 銷售分身：汽車文案生成 × 影音行銷實戰</strong></button>
+              <button type="button" class="te-card te-course" data-index="5" aria-label="勞動部相關課程：AI 應用課程"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 應用課程</strong><span>勞動部相關課程</span></span></button>
+              <button type="button" class="te-card te-photo" data-index="6" aria-label="勞動部相關課程：AI 應用課程"><img src="/assets/teaching-gallery/labor-ai-class.jpg" width="1477" height="1108" alt="課堂照片" loading="lazy"><span>勞動部相關課程</span><strong>AI 應用課程</strong></button>
+              <button type="button" class="te-card te-course" data-index="7" aria-label="新北永平高中：影片剪輯課程"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>影片剪輯課程</strong><span>新北永平高中</span></span></button>
+              <button type="button" class="te-card te-photo" data-index="8" aria-label="新北永平高中：影片剪輯課程"><img src="/assets/teaching-gallery/yongping-video-class-web.jpg" width="1200" height="1600" alt="課堂照片" loading="lazy"><span>新北永平高中</span><strong>影片剪輯課程</strong></button>
+              <button type="button" class="te-card te-course" data-index="9" aria-label="高雄高工：AI 課程"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>AI 課程</strong><span>高雄高工</span></span></button>
+              <button type="button" class="te-card te-photo" data-index="10" aria-label="高雄高工：AI 課程"><img src="/assets/teaching-gallery/kaohsiung-ai-class-web.jpg" width="1200" height="1600" alt="課堂照片" loading="lazy"><span>高雄高工</span><strong>AI 課程</strong></button>
+              <button type="button" class="te-card te-course" data-index="11" aria-label="台積電慈善基金會：速效技職培力執行計畫"><img src="/assets/teaching-organizations/tsmc.png" width="240" height="80" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>速效技職培力執行計畫</strong><span>台積電慈善基金會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="12" aria-label="全國創新創業總會：ChatGPT 工具深度應用"><img src="/assets/teaching-organizations/niea.png" width="389" height="189" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>ChatGPT 工具深度應用</strong><span>全國創新創業總會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="13" aria-label="全國創新創業總會：生活服務業 AI 廣告投放與精準行銷"><img src="/assets/teaching-organizations/niea.png" width="389" height="189" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>生活服務業 AI 廣告投放與精準行銷</strong><span>全國創新創業總會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="14" aria-label="全國創新創業總會：零售業 AI 導購或購物助理－智慧商業模式轉型實務"><img src="/assets/teaching-organizations/niea.png" width="389" height="189" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>零售業 AI 導購或購物助理－智慧商業模式轉型實務</strong><span>全國創新創業總會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="15" aria-label="全國創新創業總會：餐飲體驗分析與優化"><img src="/assets/teaching-organizations/niea.png" width="389" height="189" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>餐飲體驗分析與優化</strong><span>全國創新創業總會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="16" aria-label="全國創新創業總會：智慧點餐與訂位服務"><img src="/assets/teaching-organizations/niea.png" width="389" height="189" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>智慧點餐與訂位服務</strong><span>全國創新創業總會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="17" aria-label="彰化職訓課程：Google 雲端協同作業管理"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>Google 雲端協同作業管理</strong><span>彰化職訓課程</span></span></button>
+              <button type="button" class="te-card te-course" data-index="18" aria-label="彰化職訓課程：SEO 入門與實務操作"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>SEO 入門與實務操作</strong><span>彰化職訓課程</span></span></button>
+              <button type="button" class="te-card te-course" data-index="19" aria-label="彰化職訓課程：網站架設實務"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>網站架設實務</strong><span>彰化職訓課程</span></span></button>
+              <button type="button" class="te-card te-course" data-index="20" aria-label="彰化職訓課程：Google Analytics 4 網站行銷分析技巧"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>Google Analytics 4 網站行銷分析技巧</strong><span>彰化職訓課程</span></span></button>
+              <button type="button" class="te-card te-course" data-index="21" aria-label="彰化職訓課程：影音平台操作經營"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>影音平台操作經營</strong><span>彰化職訓課程</span></span></button>
+              <button type="button" class="te-card te-course" data-index="22" aria-label="輔仁大學跨領域學院：AI 創新與產業鏈結"><img src="/assets/teaching-organizations/fju.jpg" width="300" height="331" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 創新與產業鏈結</strong><span>輔仁大學跨領域學院</span></span></button>
+              <button type="button" class="te-card te-course" data-index="23" aria-label="政治大學創聯會：2026 政大創客松－創業思維課"><img src="/assets/teaching-organizations/nccu.png" width="248" height="65" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>2026 政大創客松－創業思維課</strong><span>政治大學創聯會</span></span></button>
+              <button type="button" class="te-card te-course" data-index="24" aria-label="國立臺北商業大學：AI 學習應用規劃"><img src="/assets/teaching-organizations/ntub-current.jpg" width="2126" height="2126" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 學習應用規劃</strong><span>國立臺北商業大學</span></span></button>
+              <button type="button" class="te-card te-course" data-index="25" aria-label="基隆就業中心：E職發展的個人佈局"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>E職發展的個人佈局</strong><span>基隆就業中心</span></span></button>
+              <button type="button" class="te-card te-course" data-index="26" aria-label="羅東就業中心：AI 創新與產業連結"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 創新與產業連結</strong><span>羅東就業中心</span></span></button>
+              <button type="button" class="te-card te-course" data-index="27" aria-label="金門就業中心：AI 創新與產業連結"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 創新與產業連結</strong><span>金門就業中心</span></span></button>
+              <button type="button" class="te-card te-course" data-index="28" aria-label="林口社區大學：跨界 AI，提升職場生產力（115年秋季班）"><img src="/assets/teaching-organizations/lcc-web.png" width="800" height="800" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>跨界 AI，提升職場生產力（115年秋季班）</strong><span>林口社區大學</span></span></button>
+              <button type="button" class="te-card te-course" data-index="29" aria-label="南光扶輪社：醫療與 AI"><img src="/assets/teaching-organizations/rotary.png" width="600" height="226" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>醫療與 AI</strong><span>南光扶輪社</span></span></button>
+              <button type="button" class="te-card te-course" data-index="30" aria-label="詠欣有限公司：AI 多工軍火庫：從知識庫建立、多平台文案到影音生成"><img src="/assets/teaching-organizations/ysc.png" width="300" height="70" alt="單位 Logo" loading="lazy"><span class="te-course-copy"><strong>AI 多工軍火庫：從知識庫建立、多平台文案到影音生成</strong><span>詠欣有限公司</span></span></button>
+              <button type="button" class="te-card te-course" data-index="31" aria-label="希均股份有限公司：AI工作應用"><img src="/assets/visual-enterprise-training.svg" width="1200" height="760" alt="課程示意圖" loading="lazy"><span class="te-course-copy"><strong>AI工作應用</strong><span>希均股份有限公司</span></span></button>
+            </div>
+            <div class="te-detail" aria-live="off"></div>
+            <div class="te-toolbar">
+              <div class="te-controls">
+                <button type="button" data-action="prev" aria-label="上一門課">←</button>
+                <button type="button" data-action="play" aria-label="暫停自動展示">Ⅱ</button>
+                <button type="button" data-action="next" aria-label="下一門課">→</button>
+                <button type="button" data-action="out" aria-label="縮小">−</button>
+                <button type="button" data-action="in" aria-label="放大">＋</button>
+                <button type="button" data-action="reset">重置視角</button>
+              </div>
+              <div class="te-modes" aria-label="展示效果">
+                <button type="button" data-mode="6" aria-pressed="false">環形展架</button>
+                <button type="button" data-mode="8" aria-pressed="false">多排流動</button>
+                <button type="button" data-mode="9" aria-pressed="true">橢圓圖片牆</button>
+              </div>
+            </div>
+          </div>
+          <div class="records-links" id="teaching-credentials">
+            <p class="te-hint">拖曳可以轉動，點圖片看課程。</p>
+            <a class="class-certificate-link" href="/assets/docs/nccu-makerthon-certificate-2026.pdf" target="_blank" rel="noreferrer">授課感謝狀｜2026 政大創客松・創業思維課 ↗</a>
+          </div>
         </div>
+      </section>
+
+      <section id="class-feedback" data-page-title="想聽你說" aria-labelledby="class-feedback-title">
+        <div class="slide-content survey-layout">
+          <div>
+            <h2 id="class-feedback-title">換你說：你最想解決什麼問題？</h2>
+            <p>掃 QR Code 填 60 秒問卷，可以匿名。</p>
+            <div class="feedback-topics" aria-label="調查包含的課程主題">
+              <span>AI 工作效率</span>
+              <span>職涯探索</span>
+              <span>軟體產品與創業</span>
+              <span>商業開發</span>
+              <span>團隊管理</span>
+              <span>個人品牌</span>
+            </div>
+            <a class="button button-light" href="https://blake.mba/survey/" target="_blank" rel="noreferrer">填寫問卷 ↗</a>
+          </div>
+          <aside class="survey-code" aria-label="課堂需求調查 QR Code">
+            <a href="https://blake.mba/survey/" target="_blank" rel="noreferrer">
+              <img src="/assets/who-is-blake/class-feedback-qr.png" width="1000" height="1000" loading="lazy" alt="前往 BLAKE 課堂需求調查的 QR Code">
+            </a>
+            <a href="https://blake.mba/survey/" target="_blank" rel="noreferrer">blake.mba/survey/</a>
+          </aside>
+        </div>
+      </section>
+
+      <section id="connect" data-page-title="保持聯絡" aria-labelledby="connect-title">
+        <div class="slide-content">
+          <h2 id="connect-title">下課後，怎麼找到我</h2>
+          <div class="connect-grid" aria-label="BLAKE 社群與聯絡入口">
+            <a class="connect-card connect-card-line" href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">
+              <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
+                <path fill="currentColor" d="M57 29.2C57 17 45.8 7 32 7S7 17 7 29.2c0 10.9 8.9 20 20.9 21.8 1 .2 2.4.7 2.8 1.7.3.9.2 2.3.1 3.2l-.5 3.1c-.2.9-.7 3.6 3.1 2 3.8-1.6 20.5-12.1 23.4-20.7.8-2.4 1.2-4.9 1.2-7.9Z" />
+                <text x="32" y="34" fill="#041018" font-size="12" font-weight="900" text-anchor="middle">LINE</text>
+              </svg>
+              <strong>LINE 官方帳號</strong>
+              <span>@512snprg<br>問課程、聊合作</span>
+            </a>
+            <a class="connect-card connect-card-contact" href="/contact/">
+              <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
+                <path d="M18 8h23l10 10v38H18Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" />
+                <path d="M41 8v12h10M27 31h15M27 41h15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <strong>聯絡表單</strong>
+              <span>授課、顧問與合作需求</span>
+            </a>
+            <a class="connect-card connect-card-facebook" href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">
+              <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
+                <path fill="currentColor" d="M37 58V35h8l1.2-9H37v-5.8c0-2.6 1.3-5.2 5.5-5.2H47V7.3c-2.2-.3-4.9-.5-7.5-.5-7.6 0-12.8 4.6-12.8 13.1V26H18v9h8.7v23H37Z" />
+              </svg>
+              <strong>Facebook</strong>
+              <span>看最新分享</span>
+            </a>
+            <a class="connect-card connect-card-instagram" href="/social/">
+              <svg class="connect-card-icon" aria-hidden="true" viewBox="0 0 64 64">
+                <rect x="9" y="9" width="46" height="46" rx="14" fill="none" stroke="currentColor" stroke-width="5" />
+                <circle cx="32" cy="32" r="11" fill="none" stroke="currentColor" stroke-width="5" />
+                <circle cx="47" cy="17" r="3.5" fill="currentColor" />
+              </svg>
+              <strong>Instagram</strong>
+              <span>看上課現場</span>
+            </a>
+          </div>
+        </div>
+        <footer class="site-footer">
+          <div>
+            <strong>WILLIAM BLAKE HUANG</strong>
+            <span>黃大成 · BLAKE</span>
+          </div>
+          <nav class="footer-nav" aria-label="頁尾導覽">
+            <a href="/">認識我</a>
+            <a href="/courses/">選課程</a>
+            <a href="/insights/">看觀點</a>
+            <a href="/ai-transform/">找顧問</a>
+            <a href="/contact/">聊更多</a>
+          </nav>
+          <a class="back-to-top" href="#top">回到頁首 ↑</a>
+        </footer>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div>
-        <strong>WILLIAM BLAKE HUANG</strong>
-        <span>黃大成 · BLAKE</span>
-      </div>
-      <nav class="footer-nav" aria-label="頁尾導覽">
-        <a href="/">認識我</a>
-        <a href="/courses/">選課程</a>
-        <a href="/insights/">看觀點</a>
-        <a href="/ai-transform/">找顧問</a>
-        <a href="/contact/">聊更多</a>
-      </nav>
-      <a class="back-to-top" href="#top">回到頁首 ↑</a>
-    </footer>
-
-    <script src="/assets/who-is-blake.js?v=20260728v1"></script>
-      <script src="/assets/paged-sections.js?v=20260801deck1" defer></script>
-  <script src="/assets/teaching-explorer.js?v=20261215home1" defer></script>
-</body>
+    <script type="module" src="/assets/home-slides.js?v=20261215slides1"></script>
+    <script type="module" src="/assets/teaching-explorer.js?v=20261215slides1"></script>
+  </body>
 </html>

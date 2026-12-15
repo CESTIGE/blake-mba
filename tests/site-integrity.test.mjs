@@ -161,8 +161,11 @@ test("changed frontend assets use current cache keys", () => {
     for (const match of html.matchAll(/\/assets\/(?:analytics\.js|(?:courses-editorial|enterprise-ai-change)\.css)([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215nobanner1", page);
     }
-    for (const match of html.matchAll(/\/assets\/(?:who-is-blake\.css|teaching-explorer\.js)([^"']*)/g)) {
+    for (const match of html.matchAll(/\/assets\/who-is-blake\.css([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215home1", page);
+    }
+    for (const match of html.matchAll(/\/assets\/(?:home-slides|teaching-explorer)\.(?:css|js)([^"']*)/g)) {
+      assert.equal(match[1], "?v=20261215slides1", page);
     }
   }
   assert.match(read("assets/teaching-explorer.js"), /fetch\('\/assets\/teaching-explorer-data\.json\?v=20261215home1'\)/);
