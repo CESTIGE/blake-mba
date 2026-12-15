@@ -37,7 +37,7 @@ test("updated pages reference fresh CSS cache keys", () => {
   );
   assert.match(
     read("index.html"),
-    /\/assets\/who-is-blake\.css\?v=20261215nobanner1/,
+    /\/assets\/who-is-blake\.css\?v=20261215home1/,
   );
 });
 

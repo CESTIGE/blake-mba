@@ -623,6 +623,7 @@ img {
 
 .hero-visual {
   position: relative;
+  min-width: 0;
 }
 
 .portrait-frame {
@@ -651,7 +652,7 @@ img {
   height: min(66vh, 670px);
   min-height: 520px;
   object-fit: cover;
-  object-position: 52% center;
+  object-position: center top;
 }
 
 .portrait-index {
@@ -3148,7 +3149,6 @@ a.credential-card:focus-visible {
     height: auto;
     min-height: 0;
     aspect-ratio: 4 / 5;
-    object-position: 52% 42%;
   }
 
   .orbit-note {

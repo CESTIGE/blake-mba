@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { attribute, htmlFiles, read, tagWithAttribute } from "./helpers/site-files.mjs";
+import { statSync } from "node:fs";
+import { join } from "node:path";
+import { attribute, htmlFiles, projectRoot, read, tagWithAttribute } from "./helpers/site-files.mjs";
 
 const endpointPattern = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/;
 const formPages = [
@@ -156,10 +158,14 @@ test("changed frontend assets use current cache keys", () => {
   for (const page of htmlFiles()) {
     const html = read(page);
     assert.doesNotMatch(html, /analytics-consent|analytics-settings|analytics\.css|僅使用必要功能/, page);
-    for (const match of html.matchAll(/\/assets\/(?:analytics\.js|(?:courses-editorial|enterprise-ai-change|who-is-blake)\.css)([^"']*)/g)) {
+    for (const match of html.matchAll(/\/assets\/(?:analytics\.js|(?:courses-editorial|enterprise-ai-change)\.css)([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215nobanner1", page);
     }
+    for (const match of html.matchAll(/\/assets\/(?:who-is-blake\.css|teaching-explorer\.js)([^"']*)/g)) {
+      assert.equal(match[1], "?v=20261215home1", page);
+    }
   }
+  assert.match(read("assets/teaching-explorer.js"), /fetch\('\/assets\/teaching-explorer-data\.json\?v=20261215home1'\)/);
   assert.match(
     read("ai-transform/index.html"),
     /\/assets\/ai-transform\.css\?v=20260905workshop1/,
@@ -187,6 +193,36 @@ test("every home page class feedback action opens the independent survey", () =>
     "https://blake.mba/survey/",
     "https://blake.mba/survey/",
   ]);
+});
+
+test("local images referenced by HTML and the teaching explorer exist", () => {
+  const missing = [];
+  function check(page, source) {
+    // The TMarsBase template and its generated pages share a separate web root.
+    const base = page.replace(/^sites\/tmarsbase\/(?:dist|scripts)\//, "");
+    const host = base === page ? "blake.mba" : "tmarsbase.tw";
+    // Teaching explorer links are resolved in the homepage, not in assets/.
+    const url = new URL(source, "https://" + host + "/" + (page.endsWith(".json") ? "" : base));
+    const domain = url.hostname.replace(/^www\./, "");
+    if (!["blake.mba", "tmarsbase.tw"].includes(domain)) return;
+    const root = domain === "tmarsbase.tw" ? "sites/tmarsbase/dist" : "";
+    const path = join(projectRoot, root, decodeURIComponent(url.pathname));
+    if (!statSync(path, { throwIfNoEntry: false })?.isFile()) missing.push(page + " → " + source);
+  }
+
+  for (const page of htmlFiles()) {
+    const html = read(page);
+    // Includes src, image links, Open Graph, inline JSON and CSS url().
+    for (const [, source] of html.matchAll(/(?:["']|url\()([^"'<>\s]+?\.(?:avif|gif|ico|jpe?g|png|svg|webp)(?:[?#][^"'<>\s]*)?)["')]/gi)) {
+      check(page, source);
+    }
+    for (const [, list] of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
+      for (const item of list.split(",")) check(page, item.trim().split(/\s+/)[0]);
+    }
+  }
+  const data = "assets/teaching-explorer-data.json";
+  for (const { image } of JSON.parse(read(data))) check(data, image);
+  assert.deepEqual(missing, []);
 });
 
 test("local raster content images declare intrinsic dimensions", () => {

@@ -115,7 +115,7 @@ test("validateFeed reserves local assets for fixtures and recursively validates 
       ...fixture.items[2],
       children: [{
         ...liveItem.children[0],
-        mediaUrl: "/assets/who-is-blake/proof-founder-team.png",
+        mediaUrl: "/assets/who-is-blake/proof-founder-team-web.jpg",
       }],
     }],
   };
