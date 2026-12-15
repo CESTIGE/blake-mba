@@ -2,23 +2,23 @@ import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import test from "node:test";
 import { createWheelHandler, setupEntrances, slideKey, targetPage } from "../assets/home-slides.js";
-import { setupRecordsDialog, tilePose, tileSize } from "../assets/teaching-explorer.js";
+import { frontIndex, tilePose, tileSize, wallSlots } from "../assets/teaching-explorer.js";
 import { attribute, projectRoot, read } from "./helpers/site-files.mjs";
 
 const html = read("index.html");
 const sections = [...html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)];
 const slides = [
-  ["top", "黃大成 Blake"],
+  ["top", "我是 Blake"],
   ["identity-challenge", "猜猜看"],
-  ["story", "TutorABC"],
-  ["turning-point", "技術客服"],
-  ["companies", "合作與採訪"],
-  ["marketing-tech", "行銷與系統"],
-  ["case", "卡住的案子"],
-  ["case-result", "四十幾萬名會員"],
-  ["built-with-ai", "這份簡報"],
-  ["teaching", "授課"],
-  ["class-feedback", "換你說"],
+  ["story", "我的經歷"],
+  ["companies", "三家公司"],
+  ["marketing-tech", "行銷與技術"],
+  ["stage", "Meet Taipei"],
+  ["roles", "媒體與顧問"],
+  ["teaching", "授課經驗"],
+  ["teaching-records", "授課足跡"],
+  ["class-feedback", "想聽你說"],
+  ["connect", "保持聯絡"],
 ];
 const content = Object.fromEntries(sections.map(([, tag, body]) => [attribute(tag, "id"), body]));
 const plain = source => source.replace(/<[^>]+>/g, "").trim();
@@ -33,32 +33,45 @@ test("home has exactly eleven titled slides in order, with legacy anchors inside
     assert.ok(content.includes('id="' + attribute(tag, "aria-labelledby") + '"'));
   }
   for (const [owner, anchors] of Object.entries({
-    companies: ["roles", "tvbs"],
-    teaching: ["teaching-records", "proof", "teaching-credentials"],
-    "class-feedback": ["connect"],
+    roles: ["tvbs"],
+    "teaching-records": ["proof", "teaching-credentials"],
   })) {
-    for (const id of anchors) assert.ok(content[owner].split("<dialog")[0].includes('id="' + id + '"'), id);
+    for (const id of anchors) assert.ok(content[owner].includes('id="' + id + '"'), id);
   }
   assert.doesNotMatch(html, /\d\d · [A-Z]|class="eyebrow|truth-kicker|te-intro|te-mode-description/);
 });
 
 test("the eleven headings match the script and retired chapters and photos are gone", () => {
   assert.deepEqual([...html.matchAll(/<h[12]\b[^>]*>(.*?)<\/h[12]>/g)].map(m => plain(m[1])), [
-    "黃大成 Blake", "哪一件事最不像我？", "從第一線業務，做到業務副總監", "技術客服",
-    "合作過的單位，和採訪過我的媒體", "行銷和系統，我兩邊都做過", "做了三年多，沒能如期上線。",
-    "四十幾萬名會員", "你現在看的這份簡報，是我用 AI 做的。", "4 門課，每門 26 小時",
-    "你最想請 AI幫你做哪件事？",
+    "企業用 AI，先把一件工作做成。", "哪一個，最不像 BLAKE？", "從第一線成交，到把經驗做成產品。",
+    "我創辦與共同創辦的三家公司", "從廣告投放，到會員系統", "新創如何擁抱AI 產業化新浪潮",
+    "媒體專訪與企業顧問", "走進課堂，分享實戰經驗", "走進課堂，看見交流。",
+    "最後，我想聽你說。", "從最新動態開始，繼續保持連結。",
   ]);
-  assert.doesNotMatch(html, /執行致勝|創業、做業務、再創業|我參與創辦的三家公司|媒體採訪與顧問工作|我為什麼開始教課|下課後，怎麼找到我|blake-full-body|gamma-blake-photo-2/);
-  for (const source of [html, read("assets/home-slides.css"), read("assets/who-is-blake.css")]) {
-    assert.doesNotMatch(source, /portrait-caption|orbit-note|milestones|timeline-item|company-card|media-layout|teaching-layout|connect-card|feedback-topics/);
+  for (const source of [html, read("assets/home-slides.css"), read("assets/home-slides.js")]) {
+    assert.doesNotMatch(source, /turning-point|case-layout|case-result|built-with-ai|build-layout|records-dialog|proof-tutorabc|course-photos/);
   }
-  assert.doesNotMatch(content["turning-point"], /<img\b/);
-  assert.match(content.story, /proof-tutorabc\.png/);
-  const award = content.story.match(/src="([^"]+award-2018-detail\.jpg)"/)[1];
+  assert.doesNotMatch(plain(html), /年薪|技術客服|三年多|這份簡報|26 小時|4 門課/);
+  const award = content["identity-challenge"].match(/src="([^"]+award-2018-detail\.jpg)"/)[1];
   const size = statSync(projectRoot + award).size;
   assert.ok(size > 0 && size <= 300000);
-  assert.match(content.teaching, /src="\/assets\/course-photos\/blake-26\.webp"/);
+});
+
+test("the opening restores the highlighted promise, portrait seal and six credits", () => {
+  assert.match(content.top, /黃大成 Blake[\s\S]*企業用 AI，<br>先把<em>一件工作<\/em>做成。/);
+  assert.match(plain(content.top), /帶過逾百人的業務團隊，和夥伴三次創業，做過數位行銷、會員系統和企業顧問。\s+現在教企業把 AI 用進工作。/);
+  assert.match(content.top, /href="\/contact\/">找我合作[\s\S]*href="\/courses\/ai\/">看課程/);
+  assert.match(plain(content.top), /執行致勝\s+所學傳承\s+合作、授課與採訪\s+UV100・台積電慈善基金會・政治大學・輔仁大學・全國創新創業總會・TVBS/);
+});
+
+test("career stations keep dates, organizations, headline results and explanations together", () => {
+  assert.deepEqual([...content.story.matchAll(/<li>([\s\S]*?)<\/li>/g)]
+    .map(([, item]) => plain(item).split(/\n\s*/)), [
+    ["2015 以前", "希均", "第一次創業", "從零開始找客戶、做網站和電商。"],
+    ["2015–2021", "TutorABC", "逾百人團隊", "從第一線業務做到業務副總監，帶出超過 10 位主管。"],
+    ["2022 至今", "metabiz 用益網路科技", "近 200 個品牌", "共同創辦，團隊幫品牌接起會員、電商和門市資料。"],
+    ["2026", "tmarsbase 創火星基地", "教企業用 AI", "把商業、管理和 AI 經驗做成課程與顧問服務。"],
+  ]);
 });
 
 test("four unnumbered reveals keep their keyboard order, photos and answers", () => {
@@ -66,21 +79,37 @@ test("four unnumbered reveals keep their keyboard order, photos and answers", ()
   assert.deepEqual(cards.map(([, card]) => [
     plain(card.match(/<strong\b[^>]*>(.*?)<\/strong>/)[1]),
     attribute(card, "src").split("/").at(-1),
-    plain(card.split("</strong>")[1]),
+    card.split("</strong>")[1].split("<br>").map(plain),
   ]), [
-    ["上過電視新聞", "tvbs-remote-work-blake-interview.jpg", "真的。TVBS 來採訪遠距工作。"],
-    ["跟同一位夥伴創業三次", "proof-founder-team-web.jpg", "真的。第三次創業的公司，2026 年完成逾千萬元種子輪。"],
-    ["到高中教剪影片", "yongping-video-class-web.jpg", "真的。這是新北永平高中的課堂。"],
-    ["有八塊腹肌", "proof-eight-pack.png", "以前真的有。這是我去衝浪的照片。"],
+    ["從第一線業務，走到業務副總監", "tutorgroup-accountability-award-2018-detail.jpg", ["真的。2018 年拿到", "iTutorGroup", "Accountability Award。"]],
+    ["創辦公司，把問題一步步做成產品", "proof-founder-team-web.jpg", ["真的。", "這是 metabiz 團隊", "在 LITEON+ 的合照。"]],
+    ["把創業、管理與 AI，帶進教學現場", "nantou-auto-ai-20260812-web.jpg", ["真的。2026 年 8 月，", "在南投教汽車業者。"]],
+    ["我有八塊腹肌", "proof-eight-pack.png", ["也是真的。", "這是以前去衝浪的照片。"]],
   ]);
+});
+
+test("desktop milestones have room between columns", () => {
+  const css = read("assets/home-slides.css");
+  assert.match(css, /\.milestones\s*\{[^}]*--column-gap: calc\(40 \* var\(--u\)\);[^}]*gap: var\(--column-gap\)/);
+  assert.match(css, /\.milestones strong\s*\{[^}]*white-space: nowrap/);
+  assert.match(css, /\.milestones strong\s*\{ font-size: calc\(50 \* var\(--u\)\)/);
+});
+
+test("reveals keep full-height cover photos and the same fixed lines on phones and desktop", () => {
+  const css = read("assets/home-slides.css");
+  assert.match(css, /\.guess-card\s*\{[^}]*container-type: inline-size/);
+  assert.match(css, /\.guess-answer\s*\{[^}]*grid-template-columns: 46% minmax\(0, 1fr\)[^}]*height: 41cqw[^}]*white-space: nowrap/);
+  assert.match(css, /\.guess-answer > img, \.guess-answer \.nantou\s*\{ width: 100%; height: 100%;/);
+  assert.match(css, /\.guess-answer > img\s*\{[^}]*object-fit: cover; object-position: center bottom/);
+  assert.doesNotMatch(css, /\.guess-card:first-child|\.guess-answer[^{}]*\{[^}]*object-fit: contain/);
 });
 
 test("home uses its own controller and keeps all image metadata and the click-to-play poster", () => {
   assert.doesNotMatch(html, /paged-sections\.(js|css)|who-is-blake\.js|<iframe\b/);
   for (const asset of ["home-slides.js", "home-slides.css", "teaching-explorer.js", "teaching-explorer.css"]) {
-    assert.ok(html.includes("/assets/" + asset + "?v=20261215slides3"));
+    assert.ok(html.includes("/assets/" + asset + "?v=20261215slides6"));
   }
-  assert.match(sections[4][2], /src="\/assets\/tvbs-remote-work-blake-interview.jpg"/);
+  assert.match(content.roles, /src="\/assets\/tvbs-remote-work-blake-interview.jpg"/);
   assert.match(read("assets/home-slides.js"), /youtube-nocookie\.com\/embed\/hqGf97QMnPY/);
   assert.equal(html.match(/data-truth-card/g).length, 4);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
@@ -110,38 +139,58 @@ test("compact layouts hide navigation and reserve a full row only for revealed c
   const compact = [...css.matchAll(/@media not all and \(min-width: 901px\) and \(min-height: 480px\) \{([\s\S]*?)\n\}/g)]
     .map(match => match[1]).join("\n");
   assert.match(compact, /\.page-deck-nav\s*\{\s*display: none/);
-  assert.match(compact, /\.guess-grid\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(min-width: 540px\)\s*\{\s*\.guess-grid\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /\.guess-card\s*\{[^}]*min-height: 150px/);
   assert.match(compact, /\[aria-expanded="false"\] \.guess-answer\s*\{ display: none/);
   assert.match(compact, /\[aria-expanded="true"\]\s*\{ grid-column: 1 \/ -1/);
   assert.match(content.top, /<span>全國創新創業總會<\/span>/);
-  assert.match(content["case-result"], /<span>一個多月<\/span>/);
+  assert.match(compact, /#stage\s*\{ padding-top: 0/);
 });
 
-test("desktop card halves, message, teaching photo and survey follow the slide grid", () => {
+test("classroom collage, all six teaching engagements and the online course are present", () => {
+  assert.deepEqual([...content.teaching.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)]
+    .map(([, figure]) => [attribute(figure, "src"), plain(figure)]), [
+    ["/assets/teaching-gallery/keelung-ai-class.jpg", "基隆就業中心"],
+    ["/assets/teaching-gallery/nantou-auto-ai-20260812-web.jpg", "南投縣汽車商業同業公會"],
+    ["/assets/teaching-gallery/labor-ai-class.jpg", "勞動部相關課程"],
+  ]);
+  assert.deepEqual([...content.teaching.matchAll(/<dt>(.*?)<\/dt>\s*<dd>(.*?)<\/dd>/g)]
+    .map(([, org, title]) => [plain(org), title]), [
+    ["e 等公務園+", "數據治理共識（線上課程）"],
+    ["台積電慈善基金會", "速效技職培力執行計畫"],
+    ["全國創新創業總會", "ChatGPT、AI 行銷與零售"],
+    ["政治大學創聯會", "創客松・創業思維課"],
+    ["輔仁大學跨領域學院", "AI 創新與產業鏈結"],
+    ["基隆、羅東、金門就業中心", "AI 創新與產業連結"],
+  ]);
+  assert.match(content.teaching, /href="https:\/\/elearn.hrd.gov.tw\/info\/10046618"[^>]*>e 等公務園\+/);
+  for (const id of ["identity-challenge", "teaching"]) assert.match(content[id], /class="nantou"/);
+  assert.match(read("assets/home-slides.css"), /\.nantou img\s*\{[^}]*height: 116%;[^}]*object-position: right/);
+});
+
+test("desktop reveals share a type size and height, and the teaching collage and QR stay in their columns", () => {
   const css = read("assets/home-slides.css");
   const desktop = css.match(/@media \(min-width: 901px\) and \(min-height: 480px\) \{([\s\S]*?)\n\}/)[1];
-  assert.match(css, /\.guess-grid\s*\{\s*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(desktop, /\.guess-answer\s*\{\s*grid-template-columns: 50% minmax\(0, 1fr\)/);
-  assert.match(desktop, /\.build-layout\s*\{[^}]*calc\(560 \* var\(--u\)\)/);
-  assert.match(desktop, /\.message blockquote\s*\{ font-size: calc\(38 \* var\(--u\)\)/);
-  assert.match(desktop, /\.class-photo\s*\{ inset: 0 0 0 auto; width: 50%/);
-  assert.match(css, /\.class-copy ul\s*\{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
-  assert.match(desktop, /\.class-copy ul\s*\{ font-size: calc\(32 \* var\(--u\)\)/);
+  assert.match(desktop, /\.guess-answer\s*\{[^}]*height: calc\(242 \* var\(--u\)\)[^}]*font-size: calc\(26 \* var\(--u\)\)/);
+  assert.match(desktop, /\.teaching-layout\s*\{[^}]*58fr[^}]*42fr/);
+  assert.match(desktop, /\.survey-layout\s*\{[^}]*calc\(420 \* var\(--u\)\)/);
   assert.match(desktop, /\.slide-content\s*\{ width: var\(--content\)/);
   assert.doesNotMatch(desktop, /\.survey-layout\s*\{[^}]*\bwidth:/);
 });
 
-test("only the flow, result and AI slides animate and motion requires both JS and user preference", () => {
-  assert.deepEqual(Object.keys(content).filter(id => content[id].includes("data-animate")),
-    ["marketing-tech", "case-result", "built-with-ai"]);
-  assert.match(content["marketing-tech"], /aria-label="廣告 → 網站 → 會員 ← 門市"/);
-  for (const id of ["case", "case-result"]) assert.match(content[id], /class="slide-content case-layout"/);
+test("only the member flow has an entrance, limited to desktop without reduced motion", () => {
+  assert.deepEqual(Object.keys(content).filter(id => content[id].includes("data-animate")), ["marketing-tech"]);
+  const flow = content["marketing-tech"];
+  assert.match(flow, /aria-label="廣告 → 網站 → 會員 ← 門市"/);
+  assert.deepEqual([...flow.matchAll(/<strong>(.+?)<\/strong>\s*<h3>(.+?)<\/h3>\s*<p>(.+?)<\/p>/g)]
+    .map(([, lead, heading, copy]) => [lead, heading, plain(copy)]), [
+    ["GA4・GTM", "行銷追蹤", "用 GA4 和 GTM 追蹤廣告與網站行為，幫客戶調整網站和投放。"],
+    ["資料中台", "UV100 數位轉型顧問", "參與資料中台與會員系統整合，協調商務和技術，教主管使用。"],
+    ["四十幾萬名會員", "連鎖美髮品牌", "我做需求訪談和流程盤點。團隊一個多月做出 LINE 版雛形，後來接進會員平台。"],
+  ]);
   const css = read("assets/home-slides.css");
   const motion = css.match(/@media \(min-width: 901px\) and \(min-height: 480px\) and \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)[1];
   assert.match(motion, /\.member-flow\.in-view i\s*\{[^}]*700ms/);
-  assert.match(motion, /#result-title \.in-view::after\s*\{[^}]*500ms/);
-  assert.match(motion, /\.build-layout\.in-view > div\s*\{[^}]*transition-delay: 500ms/);
   assert.doesNotMatch(css.replace(motion, ""), /scaleX\(0\)|\.watching/);
 });
 
@@ -181,15 +230,14 @@ test("entrances always finish after 1.2s, even without an observer callback, and
 
 function wheelHarness() {
   const desktop = { matches: true };
-  const dialog = { open: false };
   const steps = [];
-  const handle = createWheelHandler(desktop, dialog, key => steps.push(key), () => {});
+  const handle = createWheelHandler(desktop, key => steps.push(key), () => {});
   function wheel(deltaY, timeStamp, options = {}) {
     let prevented = false;
     handle({ deltaY, deltaX: 0, deltaMode: 0, timeStamp, ...options, preventDefault() { prevented = true; } });
     return prevented;
   }
-  return { desktop, dialog, steps, wheel };
+  return { desktop, steps, wheel };
 }
 
 test("one mouse notch moves one slide, including 300px, successive ticks and line/page events", () => {
@@ -244,11 +292,8 @@ test("a fresh push after decay or a reversal can turn before idle, without inher
   assert.deepEqual(steps, ["PageDown", "PageDown", "PageUp"]);
 });
 
-test("dialog, zoom, nested scrolling and natural document flow keep native wheel events", t => {
-  const { desktop, dialog, steps, wheel } = wheelHarness();
-  dialog.open = true;
-  assert.equal(wheel(300, 0), false);
-  dialog.open = false;
+test("zoom, nested scrolling and natural document flow keep native wheel events", t => {
+  const { desktop, steps, wheel } = wheelHarness();
   assert.equal(wheel(300, 10, { ctrlKey: true }), false);
   assert.equal(wheel(300, 20, { defaultPrevented: true }), false);
   assert.equal(wheel(10, 30, { deltaX: 100 }), false);
@@ -301,56 +346,26 @@ test("keys respect editable and interactive focus, modifiers and natural scrolli
   }
 });
 
-test("the closed native dialog includes a close action, all controls, certificate and working HTML fallback", () => {
-  const [intro, dialog] = content.teaching.split("<dialog");
-  assert.match(intro, /<button[^>]*aria-controls="records-dialog"[^>]*hidden>看全部授課紀錄<\/button>/);
-  assert.match(intro, /href="\/courses\/#teaching-history">看全部授課紀錄<\/a>/);
-  assert.match(read("courses/index.html"), /id="teaching-history"[\s\S]*<details class="history-disclosure"/);
-  assert.match(dialog, /^ id="records-dialog"[^>]*>/);
-  assert.doesNotMatch(dialog.split(">")[0], /\bopen\b/);
-  assert.match(dialog, /<form method="dialog"><button[^>]*autofocus>關閉<\/button><\/form>/);
-  assert.match(dialog, /class="te-explorer"[\s\S]*nccu-makerthon-certificate-2026\.pdf[\s\S]*<\/dialog>/);
-  assert.deepEqual([...dialog.matchAll(/<button[^>]*data-mode="(\d+)"/g)].map(m => m[1]), ["6", "8", "9"]);
-  assert.deepEqual([...dialog.matchAll(/data-action="(\w+)"/g)].map(m => m[1]), ["prev", "play", "next", "out", "in", "reset"]);
-});
-
-test("opening initializes the visible explorer once, suppresses slide shortcuts and restores focus on close", () => {
-  const wall = {};
-  const dialog = Object.assign(new EventTarget(), {
-    open: false,
-    showModal() { this.open = true; },
-    querySelector(selector) { return selector === ".te-explorer" ? wall : null; },
-  });
-  let focuses = 0;
-  const trigger = Object.assign(new EventTarget(), {
-    hidden: true, nextElementSibling: { hidden: false }, focus() { focuses++; },
-  });
-  const starts = [];
-  setupRecordsDialog({}, trigger);
-  assert.equal(trigger.hidden, true);
-  assert.equal(trigger.nextElementSibling.hidden, false);
-  setupRecordsDialog(dialog, trigger, root => starts.push([dialog.open, root]));
-  assert.equal(trigger.hidden, false);
-  assert.equal(trigger.nextElementSibling.hidden, true);
-  assert.equal(dialog.open, false);
-  assert.deepEqual(starts, []);
-  for (let i = 1; i <= 2; i++) {
-    trigger.dispatchEvent(new Event("click"));
-    assert.equal(dialog.open, true);
-    assert.deepEqual(starts, [[true, wall]]);
-    for (const key of ["PageDown", "PageUp", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", " ", "f", "1", "Escape"]) {
-      for (const desktop of [true, false]) assert.equal(slideKey({ key }, desktop, dialog.open), null);
-    }
-    dialog.open = false;
-    dialog.dispatchEvent(new Event("close"));
-    assert.equal(focuses, i);
-    assert.equal(slideKey({ key: "PageDown" }, true, dialog.open), "PageDown");
+test("the inline wall defaults to the ellipse, with all controls and the certificate", () => {
+  const wall = content["teaching-records"];
+  assert.doesNotMatch(html, /<dialog|aria-haspopup="dialog"/);
+  assert.match(wall, /class="te-explorer" data-mode="9"/);
+  assert.match(wall, /nccu-makerthon-certificate-2026\.pdf/);
+  assert.match(wall, /class="te-stage"[\s\S]*class="te-detail"[\s\S]*class="te-toolbar"/);
+  assert.deepEqual([...wall.matchAll(/<button[^>]*data-mode="(\d+)" aria-pressed="(\w+)"/g)]
+    .map(m => m.slice(1)), [["6", "false"], ["8", "false"], ["9", "true"]]);
+  assert.deepEqual([...wall.matchAll(/data-action="(\w+)"/g)].map(m => m[1]), ["prev", "play", "next", "out", "in", "reset"]);
+  const controller = read("assets/teaching-explorer.js");
+  assert.doesNotMatch(controller, /dialog|keydown/);
+  assert.match(controller, /paused = reduced\.matches \|\| !desktop\.matches/);
+  for (const key of ["ArrowDown", "PageDown", "PageUp", "ArrowLeft", " "]) {
+    assert.equal(slideKey({ key, target: { closest: () => null } }, true), key);
   }
 });
 
 test("every wall card keeps its original course, image and record order", () => {
   const data = JSON.parse(read("assets/teaching-explorer-data.json"));
-  const cards = [...content.teaching.matchAll(/<button\b([^>]*data-index="\d+"[^>]*)>([\s\S]*?)<\/button>/g)];
+  const cards = [...content["teaching-records"].matchAll(/<button\b([^>]*data-index="\d+"[^>]*)>([\s\S]*?)<\/button>/g)];
   assert.equal(cards.length, 32);
   assert.equal(data.length, cards.length);
   cards.forEach(([, tag, content], i) => {
@@ -361,13 +376,76 @@ test("every wall card keeps its original course, image and record order", () => 
   });
 });
 
+test("photos fill their cards, logos fit inside and the centered title has its own row", () => {
+  const css = read("assets/teaching-explorer.css");
+  assert.match(css, /\.te-card img\s*\{[^}]*object-fit: contain/);
+  assert.match(css, /\.te-photo img\s*\{[^}]*object-fit: cover/);
+  assert.match(css, /\.te-detail h3\s*\{[^}]*flex: 0 0 100%; text-align: center/);
+  assert.match(css, /\.te-detail :is\(small, p\)\s*\{ white-space: nowrap/);
+  assert.match(read("assets/home-slides.css"), /\.class-certificate-link\s*\{[^}]*text-decoration-line: underline;[^}]*text-decoration-skip-ink: none/);
+});
+
+test("the wall opens on Keelung and all five photos reach the front during one stable rotation", () => {
+  const records = JSON.parse(read("assets/teaching-explorer-data.json"));
+  const slots = wallSlots(records);
+  assert.equal(new Set(slots).size, records.length);
+  const anchor = slots.indexOf(Math.floor(slots.length / 2));
+  assert.match(records[anchor].image, /keelung-ai-class\.jpg$/);
+  const stage = { width: 1200, height: 464 };
+  const tile = tileSize(stage.width, stage.height);
+  const state = { mode: 9, slots, anchor, index: anchor, zoom: 1, panX: 0, panY: 0 };
+  const photos = new Set();
+  let lastChange = 0;
+  for (let frame = 0; frame < 60 * 2 * Math.PI / 0.12; frame++) {
+    state.phase = frame / 60;
+    const poses = slots.map((_, i) => tilePose(i, slots.length, stage, tile, state));
+    const front = frontIndex(poses, state);
+    assert.ok(poses.every(pose => pose.depth <= poses[front].depth + 1e-9));
+    if (front !== state.index) {
+      assert.ok(frame - lastChange >= 60, "no transient selections");
+      lastChange = frame;
+      state.index = front;
+    }
+    if (records[front].kind === "課堂照片") photos.add(front);
+  }
+  assert.equal(photos.size, 5);
+});
+
+test("either moving layout can bring any record to the center and track the front after dragging", () => {
+  const slots = wallSlots(JSON.parse(read("assets/teaching-explorer-data.json")));
+  const stage = { width: 1200, height: 464 };
+  for (const mode of [8, 9]) {
+    const tile = tileSize(stage.width, stage.height, mode);
+    for (const anchor of slots) {
+      const state = { mode, slots, anchor, index: 0, zoom: 1, panX: 0, panY: 0, phase: 0 };
+      const layout = () => slots.map((_, i) => tilePose(i, slots.length, stage, tile, state));
+      const centered = layout();
+      assert.equal(frontIndex(centered, state), anchor);
+      assert.ok(Math.hypot(centered[anchor].x, centered[anchor].y) < 1e-6);
+      Object.assign(state, { index: anchor, panX: -424, panY: 31, phase: 6.5, zoom: 1.2 });
+      const moved = layout();
+      const front = moved[frontIndex(moved, state)];
+      assert.equal(front.opacity, 1);
+      const distance = p => Math.hypot(p.x, p.y);
+      for (const pose of moved.filter(p => p.opacity >= 0.3)) {
+        if (mode === 8) assert.ok(distance(front) <= distance(pose) + 1e-6);
+        else assert.ok(front.depth >= pose.depth - 1e-9);
+      }
+    }
+  }
+  assert.equal(frontIndex([], { mode: 6, index: 17 }), 17);
+});
+
 test("resized wall cards stay inside the stage in all three modes, including drag and maximum zoom", () => {
-  for (const [width, height] of [[256, 340], [319, 340], [659, 430], [470, 264], [794, 446], [1588, 892]]) {
+  for (const [width, height] of [
+    [256, 340], [288, 340], [319, 340], [351, 340], [659, 430], [691, 430],
+    [470, 264], [794, 446], [1588, 892], [853, 330], [1200, 464], [1600, 619],
+  ]) {
     const stage = { width, height };
-    const tile = tileSize(width, height);
-    assert.ok(tile.height < height && tile.width < width);
-    assert.ok(Math.abs(tile.width / tile.height - 170 / 176) < 1e-6);
     for (const mode of [6, 8, 9]) {
+      const tile = tileSize(width, height, mode);
+      assert.ok(tile.height < height && tile.width < width);
+      if (mode !== 8) assert.ok(Math.abs(tile.width / tile.height - 170 / 176) < 1e-6);
       for (const zoom of [0.4, 1, 2]) {
         for (let phase = 0; phase < 25; phase++) {
           const state = { mode, index: 17, zoom, phase, panX: (phase - 12) * 107, panY: height * 0.15 };
@@ -382,6 +460,20 @@ test("resized wall cards stay inside the stage in all three modes, including dra
           if (mode === 8) assert.equal(rows.size, 3);
         }
       }
+    }
+  }
+});
+
+test("the front card is at least 230 design units wide throughout a full rotation", () => {
+  const stage = { width: 1200, height: 464 };
+  assert.ok(read("assets/teaching-explorer.css").includes("--stage-height: calc(464 * var(--u))"));
+  for (const mode of [6, 8, 9]) {
+    const tile = tileSize(stage.width, stage.height, mode);
+    for (let phase = 0; phase < 54; phase += 0.25) {
+      const state = { mode, index: 0, zoom: 1, phase, panX: 0, panY: 0 };
+      const cards = Array.from({ length: 32 }, (_, i) => tilePose(i, 32, stage, tile, state));
+      const [front] = cards.filter(card => card.opacity === 1).sort((a, b) => b.depth - a.depth);
+      assert.ok(tile.width * front.scale * Math.cos(front.rotation) >= 230, mode + " phase " + phase);
     }
   }
 });

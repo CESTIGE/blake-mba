@@ -1,7 +1,6 @@
 /* Before enhancement the 32 courses remain a readable static grid. */
 .te-explorer {
   --stage-height: clamp(340px, 60vw, 430px);
-  --panel-padding: 16px;
   --control-height: 44px;
   --control-gap: 8px;
   --control-inset: 12px;
@@ -9,9 +8,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--gap);
   margin-top: var(--gap);
-  padding: var(--panel-padding);
-  background: linear-gradient(130deg, #071f2b, #17335c);
-  border-radius: var(--radius);
+  isolation: isolate;
   color: white;
 }
 
@@ -46,6 +43,8 @@
 .te-explorer.ready .te-stage {
   position: relative;
   display: block;
+  background: linear-gradient(130deg, #071f2b, #17335c);
+  border-radius: var(--radius);
   height: var(--stage-height);
   touch-action: pan-y;
   user-select: none;
@@ -53,7 +52,7 @@
 }
 
 .te-explorer.ready .te-card {
-  --t: calc(var(--tile-height) / 176);
+  --t: calc(var(--tile-width) / 230);
   position: absolute;
   top: 50%;
   left: 50%;
@@ -62,12 +61,14 @@
   padding: calc(9 * var(--t));
   gap: 0;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 46% 54%;
+  grid-template-rows: minmax(0, 1fr) auto;
   border: calc(2 * var(--t)) solid #7fa5b6;
   border-radius: calc(18 * var(--t));
   box-shadow: calc(3 * var(--t)) calc(4 * var(--t)) 0 #35596b;
-  font-size: calc(11 * var(--t));
-  line-height: 1.25;
+  font-size: calc(18 * var(--t));
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   cursor: pointer;
   will-change: transform;
 }
@@ -96,15 +97,34 @@
 .te-explorer.ready .te-course-copy span {
   margin-top: calc(4 * var(--t));
   color: #43606b;
-  font-size: calc(9 * var(--t));
+  white-space: nowrap;
 }
 
-.te-explorer.ready .te-photo {
-  grid-template-rows: 68% 32%;
-  font-size: calc(10 * var(--t));
-  align-items: center;
+.te-explorer.ready[data-mode="8"] .te-card {
+  --t: calc(var(--tile-width) / 250);
+  padding: calc(6 * var(--t));
+  line-height: 1.14;
+}
+.te-explorer.ready[data-mode="8"] .te-card::after {
+  inset: calc(2 * var(--t));
 }
 
+.te-explorer.ready .te-card.te-photo {
+  padding: 0;
+  overflow: hidden;
+}
+.te-photo img { object-fit: cover; }
+.te-explorer.ready .te-photo img { border-radius: 0; }
+.te-photo img[src*="keelung-ai"] { object-position: 26% 40%; }
+.te-photo img[src*="nantou-auto"] { object-position: right 31%; }
+.te-photo img[src*="labor-ai"] { object-position: 70% 51%; }
+.te-photo img[src*="yongping-video"] { object-position: left 68%; }
+.te-photo img[src*="kaohsiung-ai"] { object-position: 30% 70%; }
+.te-explorer.ready .te-photo strong { padding: calc(8 * var(--t)) calc(10 * var(--t)); }
+.te-explorer.ready[data-mode="8"] .te-photo strong {
+  padding-block: calc(2 * var(--t));
+  font-size: calc(16 * var(--t));
+}
 .te-explorer.ready .te-photo span { display: none; }
 .te-explorer.ready .te-card[aria-pressed="true"] {
   border-color: #ee895a;
@@ -117,20 +137,20 @@
   outline-color: var(--orange);
   opacity: 1 !important;
 }
+.te-explorer.ready:not([data-mode="6"]) .te-card[aria-pressed="false"]:focus-visible {
+  outline-color: var(--mint);
+}
 
 .te-detail {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(12 * var(--u));
-  min-height: 210px;
-  padding: var(--panel-padding);
-  border-radius: calc(18 * var(--u));
-  background: #071f2bea;
+  gap: calc(6 * var(--u));
   font-size: var(--aux);
+  line-height: 1.35;
 }
 
-.te-detail :is(small, p) { font-size: inherit; color: #c5d9df; }
+.te-detail :is(small, p) { font-size: inherit; color: #d0d9df; }
 .te-detail a { color: #ffad86; }
 .te-toolbar, .te-controls, .te-modes {
   display: flex;
@@ -161,19 +181,25 @@
 
 @media (min-width: 901px) and (min-height: 480px) {
   .te-explorer {
-    --stage-height: calc(446 * var(--u));
-    --panel-padding: calc(16 * var(--u));
-    --control-height: calc(46 * var(--u));
-    --control-gap: calc(10 * var(--u));
-    --control-inset: calc(15 * var(--u));
+    --stage-height: calc(464 * var(--u));
+    --control-height: calc(40 * var(--u));
+    --control-gap: calc(8 * var(--u));
+    --control-inset: calc(12 * var(--u));
+    gap: calc(10 * var(--u));
+    margin-top: calc(16 * var(--u));
   }
 
-  .te-explorer.ready {
-    grid-template-columns: minmax(0, 1fr) calc(354 * var(--u));
-    grid-template-rows: var(--stage-height) auto;
+  .te-detail {
+    --card-title: calc(24 * var(--u));
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    align-items: center;
+    gap: calc(4 * var(--u)) var(--gap);
+    min-height: calc(64 * var(--u));
   }
-
-  .te-detail { min-height: 0; padding: var(--gap); }
-  .te-toolbar { grid-column: 1 / -1; }
+  .te-detail small { font-weight: 700; font-size: calc(20 * var(--u)); }
+  .te-explorer .te-detail :is(small, p) { white-space: nowrap; }
+  .te-detail h3 { order: -1; flex: 0 0 100%; text-align: center; }
   .te-toolbar, .te-controls, .te-modes { flex-wrap: nowrap; }
 }

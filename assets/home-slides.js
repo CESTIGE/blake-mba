@@ -16,9 +16,9 @@ export function targetPage(target, key, count, shiftKey = false) {
   return Math.max(0, Math.min(count - 1, target + delta));
 }
 
-export function slideKey(event, desktop, dialogOpen = false) {
+export function slideKey(event, desktop) {
   const { key, target } = event;
-  if (dialogOpen || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
       target?.isContentEditable || target?.closest?.("input, textarea, select")) return null;
   if (!desktop && key !== "PageDown" && key !== "PageUp") return null;
   if ((key === " " || key === "Enter") && target?.closest?.("a, button")) return null;
@@ -34,7 +34,7 @@ function scrollsIndependently(target) {
   return false;
 }
 
-export function createWheelHandler(desktop, dialog, step, interrupt) {
+export function createWheelHandler(desktop, step, interrupt) {
   let lastTime = -Infinity;
   let previous = 0;
   let peak = 0;
@@ -42,7 +42,7 @@ export function createWheelHandler(desktop, dialog, step, interrupt) {
   let locked = false;
 
   return event => {
-    if (dialog.open || event.ctrlKey || event.defaultPrevented || !event.deltaY) return;
+    if (event.ctrlKey || event.defaultPrevented || !event.deltaY) return;
     if (!desktop.matches) return interrupt();
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || scrollsIndependently(event.target)) return;
     event.preventDefault();
@@ -189,7 +189,6 @@ function setupSlides() {
   const desktop = matchMedia("(min-width: 901px) and (min-height: 480px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const cards = [...document.querySelectorAll("[data-truth-card]")];
-  const records = document.getElementById("records-dialog");
   const stopInterview = setupInterview();
   const enter = setupEntrances(desktop, reduced);
   const root = document.documentElement;
@@ -221,7 +220,7 @@ function setupSlides() {
   function select(index) {
     if (index !== target) enter(pages[index]);
     target = index;
-    if (pages[index].id !== "companies") stopInterview();
+    if (pages[index].id !== "roles") stopInterview();
     updateNavigation(index);
     const hash = "#" + pages[index].id;
     if (location.hash !== hash && (index || location.hash)) {
@@ -246,7 +245,7 @@ function setupSlides() {
   }));
 
   window.addEventListener("keydown", event => {
-    const key = slideKey(event, desktop.matches, records.open);
+    const key = slideKey(event, desktop.matches);
     if (!key) return;
     const reveal = /^[1-4]$/.test(key) && pages[visiblePage()].id === "identity-challenge";
     const fullscreen = key.toLowerCase() === "f";
@@ -268,7 +267,7 @@ function setupSlides() {
   // Manual scrolling takes over immediately. Intermediate scroll events from
   // scrollTo must never change the destination of the next button/key press.
   function interrupt() { pending = false; }
-  window.addEventListener("wheel", createWheelHandler(desktop, records, step, interrupt), { passive: false });
+  window.addEventListener("wheel", createWheelHandler(desktop, step, interrupt), { passive: false });
   window.addEventListener("touchstart", event => {
     if (!event.target.closest(".page-deck-nav")) interrupt();
   }, { passive: true });
