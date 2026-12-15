@@ -183,6 +183,19 @@ export function setupEntrances(desktop, reduced, Observer = globalThis.Intersect
   };
 }
 
+// The continuous flow has a different lifetime from the one-shot entrances.
+export function setupDataFlow(lines, Observer = globalThis.IntersectionObserver) {
+  if (!lines || !Observer) return;
+  let visible = false;
+  const sync = () => lines.classList.toggle("flowing", visible && !document.hidden);
+  const observer = new Observer(entries => {
+    visible = entries.at(-1).isIntersecting;
+    sync();
+  });
+  observer.observe(lines);
+  document.addEventListener("visibilitychange", sync);
+}
+
 function setupSlides() {
   const pages = [...document.querySelectorAll("main > section[data-page-title]")];
   const header = document.querySelector("[data-header]");
@@ -191,6 +204,7 @@ function setupSlides() {
   const cards = [...document.querySelectorAll("[data-truth-card]")];
   const stopInterview = setupInterview();
   const enter = setupEntrances(desktop, reduced);
+  setupDataFlow(document.querySelector(".aiedp-lines"));
   const root = document.documentElement;
   root.classList.add("home-slides");
   history.scrollRestoration = "manual";

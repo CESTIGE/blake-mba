@@ -27,8 +27,8 @@
     <link rel="stylesheet" href="/assets/who-is-blake.css?v=20261215home1" />
       <meta property="og:image" content="https://blake.mba/og-who-is-blake.png">
       <meta name="twitter:image" content="https://blake.mba/og-who-is-blake.png">
-    <link rel="stylesheet" href="/assets/teaching-explorer.css?v=20261215slides6">
-    <link rel="stylesheet" href="/assets/home-slides.css?v=20261215slides6">
+    <link rel="stylesheet" href="/assets/teaching-explorer.css?v=20261215slides8">
+    <link rel="stylesheet" href="/assets/home-slides.css?v=20261215slides8">
 </head>
   <body data-page="home">
     <a class="skip-link" href="#main">跳至主要內容</a>
@@ -204,27 +204,262 @@
         </div>
       </section>
 
-      <section id="marketing-tech" data-page-title="行銷與技術" aria-labelledby="marketing-title">
+      <section id="aiedp" data-page-title="AIEDP 專利" aria-labelledby="aiedp-title">
+        <span id="marketing-tech" class="slide-anchor"></span>
         <div class="slide-content">
-          <h2 id="marketing-title"><span>從廣告投放，</span><span>到會員系統</span></h2>
-          <div class="member-flow" data-animate role="img" aria-label="廣告 → 網站 → 會員 ← 門市">
-            <span>廣告</span><i></i><span>網站</span><i></i><strong>會員</strong><i></i><span>門市</span>
+          <div class="aiedp-heading">
+            <div>
+              <p>metabiz 團隊研發</p>
+              <h2 id="aiedp-title"><span>AIEDP，</span><span>把企業資料</span><span>接成同一份</span></h2>
+            </div>
+            <a class="aiedp-patent" href="https://info.technews.tw/company/90350153-%E7%94%A8%E7%9B%8A%E7%B6%B2%E8%B7%AF%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" target="_blank" rel="noreferrer" aria-label="新型專利 M679716，查看專利登記資料">
+              <span>新型專利</span>
+              <strong>M679716</strong>
+              <span>人工智慧 EDP 企業資料交換系統</span>
+            </a>
           </div>
-          <div class="practice">
-            <div>
-              <strong>GA4・GTM</strong>
-              <h3>行銷追蹤</h3>
-              <p>用 GA4 和 GTM <span>追蹤廣告與網站行為，</span><span>幫客戶調整網站和投放。</span></p>
+
+          <div class="aiedp-map" role="img" aria-label="門市 POS、電商、LINE 官方帳號、ERP、官網、預約、CRM、Excel 與資料庫，經 AIEDP 核心交換資料、對成同一位客人並管理權限與紀錄，供 ChatGPT、Claude、Gemini 和會員、預約、門市、商城使用。">
+            <svg class="aiedp-lines" viewBox="0 0 1200 450" fill="none" stroke-width="2.5" aria-hidden="true">
+              <g stroke="#57baff">
+                <path id="in-pos" d="M166 18 C166 5 181 5 197 5 H427 C474 5 468 52 510 52"/>
+                <path id="in-shop" d="M166 128 C166 115 181 115 197 115 H427 C468 115 479 138 510 138"/>
+                <path id="in-line" d="M166 322 C166 335 181 335 197 335 H427 C468 335 479 312 510 312"/>
+                <path id="in-erp" d="M166 432 C166 445 181 445 197 445 H427 C474 445 468 398 510 398"/>
+                <path id="in-site" d="M442 60 C474 60 477 94 510 94"/>
+                <path id="in-booking" d="M442 170 C474 170 477 186 510 186"/>
+                <path id="in-crm" d="M442 280 C474 280 477 264 510 264"/>
+                <path id="in-db" d="M442 390 C474 390 477 356 510 356"/>
+              </g>
+              <g stroke="#ff9255">
+                <path id="out-chatgpt" d="M850 52 C879 52 890 66 918 66"/>
+                <path id="out-claude" d="M850 104 C879 104 890 126 918 126"/>
+                <path id="out-gemini" d="M850 156 C879 156 890 186 918 186"/>
+                <path id="out-reservation" d="M850 217 C894 217 883 270 939 270 H1112 Q1134 270 1134 282"/>
+                <path id="out-members" d="M850 278 C879 278 890 314 918 314"/>
+                <path id="out-mall" d="M850 336 C879 336 890 359 939 359 H1112 Q1134 359 1134 372"/>
+                <path id="out-store" d="M850 388 C879 388 890 404 918 404"/>
+              </g>
+              <g fill="#d6f5ff" color="#35acff">
+                <circle r="4" class="long-run" style="offset-path: url(#in-pos); animation-delay: -6s"/>
+                <circle r="4" class="long-run" style="offset-path: url(#in-shop); animation-delay: -4s"/>
+                <circle r="4" class="long-run" style="offset-path: url(#in-line); animation-delay: -2s"/>
+                <circle r="4" class="long-run" style="offset-path: url(#in-erp); animation-delay: 0s"/>
+                <circle r="4" style="offset-path: url(#in-site); animation-delay: -3s"/>
+                <circle r="4" style="offset-path: url(#in-booking); animation-delay: -1s"/>
+                <circle r="4" style="offset-path: url(#in-crm); animation-delay: -7s"/>
+                <circle r="4" style="offset-path: url(#in-db); animation-delay: -5s"/>
+              </g>
+              <g fill="#fff0cf" color="#ff772b">
+                <circle r="4" style="offset-path: url(#out-chatgpt); animation-delay: -1.5s"/>
+                <circle r="4" style="offset-path: url(#out-claude); animation-delay: -6.5s"/>
+                <circle r="4" style="offset-path: url(#out-gemini); animation-delay: -3.5s"/>
+                <circle r="4" class="long-run" style="offset-path: url(#out-reservation); animation-delay: -6s"/>
+                <circle r="4" style="offset-path: url(#out-members); animation-delay: -0.5s"/>
+                <circle r="4" class="long-run" style="offset-path: url(#out-mall); animation-delay: -2s"/>
+                <circle r="4" style="offset-path: url(#out-store); animation-delay: -5s"/>
+              </g>
+            </svg>
+
+            <div class="aiedp-sources">
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM5 10V4h11v6M16 4V2h4v5h-4M3 16h18M7 13h2m3 0h1m3 0h1"/></svg>
+                門市 POS
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+                電商<small class="wide-caption">CYBERBIZ・91APP</small>
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6 3 2 6 2 11c0 4 3 7 8 8l-1 3c5-2 13-6 13-11 0-5-4-8-10-8ZM7 11h.2m4.7 0h.2m4.7 0h.2"/></svg>
+                LINE 官方帳號
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v6H8zM2 16h7v6H2zm13 0h7v6h-7zM12 8v4m-7 4v-4h14v4"/></svg>
+                ERP<small>Odoo</small>
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+                官網
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 2v6m10-6v6M8 15l3 3 5-5"/></svg>
+                預約
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m1 3a6 6 0 0 1 5 6"/></svg>
+                CRM
+              </div>
+              <div>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="9" ry="4"/><path d="M3 6v12a9 4 0 0 0 18 0V6m-18 6a9 4 0 0 0 18 0"/></svg>
+                Excel 與資料庫
+              </div>
             </div>
-            <div>
-              <strong>資料中台</strong>
-              <h3>UV100 數位轉型顧問</h3>
-              <p><span>參與資料中台</span><span>與會員系統整合，</span><span>協調商務和技術，</span><span>教主管使用。</span></p>
+
+            <div class="aiedp-core">
+              <strong>AIEDP</strong>
+              <span>資料交換</span>
+              <span>對成同一位客人</span>
+              <span>權限與紀錄</span>
             </div>
-            <div>
-              <strong>四十幾萬名會員</strong>
-              <h3>連鎖美髮品牌</h3>
-              <p><span>我做需求訪談和流程盤點。</span><span>團隊一個多月做出</span> <span>LINE 版雛形，</span><span>後來接進會員平台。</span></p>
+
+            <div class="aiedp-outputs">
+              <div class="aiedp-tools">
+                <h3>慣用的 AI</h3>
+                <div><img src="/assets/partners/openai.svg" width="64" height="64" loading="lazy" alt="OpenAI">ChatGPT</div>
+                <div><img src="/assets/partners/claude.svg" width="64" height="64" loading="lazy" alt="Claude">Claude</div>
+                <div><img src="/assets/partners/gemini.svg" width="24" height="24" loading="lazy" alt="Gemini">Gemini</div>
+              </div>
+              <div class="aiedp-apps">
+                <h3>營運應用</h3>
+                <div>會員</div>
+                <div>預約</div>
+                <div>門市</div>
+                <div>商城</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="aiedp-stats">
+            <div><strong>近 200 個</strong>合作品牌</div>
+            <div><strong>約 200 萬名</strong>會員</div>
+            <div><strong>9 個</strong>產業</div>
+            <small>累計至 2026 年 11 月</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="partners" data-page-title="合作地圖" aria-labelledby="partners-title">
+        <div class="slide-content">
+          <div class="partners-heading">
+            <h2 id="partners-title">我和這些單位合作過</h2>
+            <p>包含公司入選的計畫、投資方，<br>和我授課的單位。</p>
+          </div>
+
+          <div class="partner-map" data-animate>
+            <svg class="partner-lines" viewBox="0 0 1200 570" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <path pathLength="1" d="M522 211 C460 182 460 145 460 109 V62 Q460 40 438 40 H31 Q8 40 8 17"/>
+              <path pathLength="1" d="M509 289 C459 296 485 340 421 340 H31 Q8 340 8 317"/>
+              <path pathLength="1" d="M600 169 V65 Q600 40 576 40 H501 Q478 40 478 17"/>
+              <path pathLength="1" d="M529 327 C474 362 478 415 478 463"/>
+              <path pathLength="1" d="M678 211 C740 182 740 145 740 109 V41 Q740 17 758 17"/>
+              <path pathLength="1" d="M691 289 C726 292 717 317 758 317"/>
+            </svg>
+            <figure class="partner-portrait">
+              <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="黃大成 Blake">
+              <figcaption>黃大成 Blake</figcaption>
+            </figure>
+
+            <div class="partner-group partners-tech">
+              <h3>AI 與科技</h3>
+              <div class="partner-cards">
+                <figure>
+                  <div class="partner-logo"><img src="/assets/partners/nvidia.png" width="293" height="70" loading="lazy" alt="NVIDIA"></div>
+                  <figcaption class="wide-caption">入選 Inception 計畫</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup partner-openai"><img src="/assets/partners/openai.svg" width="64" height="64" loading="lazy" alt="OpenAI">OpenAI</div>
+                  <figcaption class="wide-caption">加入 Partner Network</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup partner-claude"><img src="/assets/partners/claude.svg" width="64" height="64" loading="lazy" alt="Anthropic">Claude</div>
+                  <figcaption class="wide-caption">加入 Partner Network</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup partner-microsoft"><svg width="40" height="40" viewBox="0 0 21 21" aria-hidden="true"><path fill="#f25022" d="M0 0h10v10H0z"/><path fill="#7fba00" d="M11 0h10v10H11z"/><path fill="#00a4ef" d="M0 11h10v10H0z"/><path fill="#ffb900" d="M11 11h10v10H11z"/></svg>Microsoft</div>
+                  <figcaption>經銷合作</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="partner-group partners-startups">
+              <h3>新創加速器</h3>
+              <div class="partner-cards">
+                <figure>
+                  <div class="partner-logo partner-liteon"><img src="/assets/partners/liteon-plus.png" width="128" height="128" loading="lazy" alt="LITEON+"></div>
+                  <figcaption>首屆重點成員</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-garage">Garage+</div>
+                  <figcaption>入選加速器</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup partner-leopard"><img src="/assets/partners/leopard.png" width="128" height="128" loading="lazy" alt="雲豹育成">雲豹育成</div>
+                  <figcaption>第 13 屆團隊</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup"><img src="/assets/partners/tmu.png" width="128" height="128" loading="lazy" alt="北醫大加速器">臺北醫學大學</div>
+                  <figcaption>入選加速器</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="partner-group partners-brands">
+              <h3>品牌</h3>
+              <div class="partner-cards">
+                <figure>
+                  <div class="partner-logo partner-logo-inset"><img src="/assets/partners/uv100.webp" width="480" height="219" loading="lazy" alt="UV100"></div>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-happyhair">HAPPYHAIR</div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="partner-group partners-investors">
+              <h3>投資方</h3>
+              <div class="partner-cards">
+                <figure>
+                  <div class="partner-logo">國發基金</div>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup partner-mosaic"><img src="/assets/partners/mosaic.png" width="128" height="128" loading="lazy" alt="宇斻管顧">宇斻管顧</div>
+                </figure>
+              </div>
+            </div>
+
+            <div class="partner-group partners-public">
+              <h3>公協會與公部門</h3>
+              <div class="partner-cards">
+                <figure>
+                  <div class="partner-logo"><img src="/assets/teaching-organizations/niea.png" width="389" height="189" loading="lazy" alt="全國創新創業總會"></div>
+                  <figcaption>AI 課程授課</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-logo-inset"><img src="/assets/teaching-organizations/tsmc.png" width="240" height="80" loading="lazy" alt="台積電慈善基金會"></div>
+                  <figcaption>技職培力計畫</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo"><img src="/assets/teaching-organizations/wda.png" width="348" height="90" loading="lazy" alt="勞動部勞動力發展署"></div>
+                  <figcaption>就業中心授課</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-logo-inset"><img src="/assets/teaching-organizations/rotary.png" width="600" height="226" loading="lazy" alt="扶輪社"></div>
+                  <figcaption>醫療與 AI 講座</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <div class="partner-group partners-schools">
+              <h3>大學與社大</h3>
+              <div class="partner-cards">
+                <figure>
+                  <div class="partner-logo partner-logo-inset"><img src="/assets/teaching-organizations/nccu.png" width="248" height="65" loading="lazy" alt="政治大學"></div>
+                  <figcaption>創業思維課</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup"><img src="/assets/teaching-organizations/fju.jpg" width="300" height="331" loading="lazy" alt="輔仁大學">輔仁大學</div>
+                  <figcaption>AI 創新課程</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup"><img src="/assets/teaching-organizations/ntub-current.jpg" width="2126" height="2126" loading="lazy" alt="國立臺北商業大學">臺北商業大學</div>
+                  <figcaption>AI 學習應用</figcaption>
+                </figure>
+                <figure>
+                  <div class="partner-logo partner-lockup"><img src="/assets/teaching-organizations/lcc-web.png" width="800" height="800" loading="lazy" alt="林口社區大學">林口社區大學</div>
+                  <figcaption>AI 職場課程</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </div>
@@ -461,7 +696,7 @@
         </footer>
       </section>
     </main>
-    <script type="module" src="/assets/home-slides.js?v=20261215slides6"></script>
-    <script type="module" src="/assets/teaching-explorer.js?v=20261215slides6"></script>
+    <script type="module" src="/assets/home-slides.js?v=20261215slides8"></script>
+    <script type="module" src="/assets/teaching-explorer.js?v=20261215slides8"></script>
   </body>
 </html>

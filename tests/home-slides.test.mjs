@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import test from "node:test";
-import { createWheelHandler, setupEntrances, slideKey, targetPage } from "../assets/home-slides.js";
+import { createWheelHandler, setupDataFlow, setupEntrances, slideKey, targetPage } from "../assets/home-slides.js";
 import { frontIndex, tilePose, tileSize, wallSlots } from "../assets/teaching-explorer.js";
 import { attribute, projectRoot, read } from "./helpers/site-files.mjs";
 
@@ -12,7 +12,8 @@ const slides = [
   ["identity-challenge", "猜猜看"],
   ["story", "我的經歷"],
   ["companies", "三家公司"],
-  ["marketing-tech", "行銷與技術"],
+  ["aiedp", "AIEDP 專利"],
+  ["partners", "合作地圖"],
   ["stage", "Meet Taipei"],
   ["roles", "媒體與顧問"],
   ["teaching", "授課經驗"],
@@ -23,8 +24,8 @@ const slides = [
 const content = Object.fromEntries(sections.map(([, tag, body]) => [attribute(tag, "id"), body]));
 const plain = source => source.replace(/<[^>]+>/g, "").trim();
 
-test("home has exactly eleven titled slides in order, with legacy anchors inside their owners", () => {
-  assert.equal(html.match(/<section\b/g).length, 11);
+test("home has exactly twelve titled slides in order, with legacy anchors inside their owners", () => {
+  assert.equal(html.match(/<section\b/g).length, 12);
   assert.equal(html.match(/<h1\b/g).length, 1);
   assert.deepEqual(sections.map(([, tag]) => [attribute(tag, "id"), attribute(tag, "data-page-title")]), slides);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -33,6 +34,7 @@ test("home has exactly eleven titled slides in order, with legacy anchors inside
     assert.ok(content.includes('id="' + attribute(tag, "aria-labelledby") + '"'));
   }
   for (const [owner, anchors] of Object.entries({
+    aiedp: ["marketing-tech"],
     roles: ["tvbs"],
     "teaching-records": ["proof", "teaching-credentials"],
   })) {
@@ -41,10 +43,10 @@ test("home has exactly eleven titled slides in order, with legacy anchors inside
   assert.doesNotMatch(html, /\d\d · [A-Z]|class="eyebrow|truth-kicker|te-intro|te-mode-description/);
 });
 
-test("the eleven headings match the script and retired chapters and photos are gone", () => {
+test("the twelve headings match the script and retired chapters and photos are gone", () => {
   assert.deepEqual([...html.matchAll(/<h[12]\b[^>]*>(.*?)<\/h[12]>/g)].map(m => plain(m[1])), [
     "企業用 AI，先把一件工作做成。", "哪一個，最不像 BLAKE？", "從第一線成交，到把經驗做成產品。",
-    "我創辦與共同創辦的三家公司", "從廣告投放，到會員系統", "新創如何擁抱AI 產業化新浪潮",
+    "我創辦與共同創辦的三家公司", "AIEDP，把企業資料接成同一份", "我和這些單位合作過", "新創如何擁抱AI 產業化新浪潮",
     "媒體專訪與企業顧問", "走進課堂，分享實戰經驗", "走進課堂，看見交流。",
     "最後，我想聽你說。", "從最新動態開始，繼續保持連結。",
   ]);
@@ -107,7 +109,7 @@ test("reveals keep full-height cover photos and the same fixed lines on phones a
 test("home uses its own controller and keeps all image metadata and the click-to-play poster", () => {
   assert.doesNotMatch(html, /paged-sections\.(js|css)|who-is-blake\.js|<iframe\b/);
   for (const asset of ["home-slides.js", "home-slides.css", "teaching-explorer.js", "teaching-explorer.css"]) {
-    assert.ok(html.includes("/assets/" + asset + "?v=20261215slides6"));
+    assert.ok(html.includes("/assets/" + asset + "?v=20261215slides8"));
   }
   assert.match(content.roles, /src="\/assets\/tvbs-remote-work-blake-interview.jpg"/);
   assert.match(read("assets/home-slides.js"), /youtube-nocookie\.com\/embed\/hqGf97QMnPY/);
@@ -178,20 +180,114 @@ test("desktop reveals share a type size and height, and the teaching collage and
   assert.doesNotMatch(desktop, /\.survey-layout\s*\{[^}]*\bwidth:/);
 });
 
-test("only the member flow has an entrance, limited to desktop without reduced motion", () => {
-  assert.deepEqual(Object.keys(content).filter(id => content[id].includes("data-animate")), ["marketing-tech"]);
-  const flow = content["marketing-tech"];
-  assert.match(flow, /aria-label="廣告 → 網站 → 會員 ← 門市"/);
-  assert.deepEqual([...flow.matchAll(/<strong>(.+?)<\/strong>\s*<h3>(.+?)<\/h3>\s*<p>(.+?)<\/p>/g)]
-    .map(([, lead, heading, copy]) => [lead, heading, plain(copy)]), [
-    ["GA4・GTM", "行銷追蹤", "用 GA4 和 GTM 追蹤廣告與網站行為，幫客戶調整網站和投放。"],
-    ["資料中台", "UV100 數位轉型顧問", "參與資料中台與會員系統整合，協調商務和技術，教主管使用。"],
-    ["四十幾萬名會員", "連鎖美髮品牌", "我做需求訪談和流程盤點。團隊一個多月做出 LINE 版雛形，後來接進會員平台。"],
+test("AIEDP ties the patent to the stated sources, core, outputs and dated figures", () => {
+  const flow = content.aiedp;
+  const lines = plain(flow).split(/\n\s*/).filter(Boolean);
+  assert.deepEqual(lines, [
+    "metabiz 團隊研發", "AIEDP，把企業資料接成同一份",
+    "新型專利", "M679716", "人工智慧 EDP 企業資料交換系統",
+    "門市 POS", "電商CYBERBIZ・91APP", "LINE 官方帳號", "ERPOdoo", "官網", "預約", "CRM", "Excel 與資料庫",
+    "AIEDP", "資料交換", "對成同一位客人", "權限與紀錄",
+    "慣用的 AI", "ChatGPT", "Claude", "Gemini", "營運應用", "會員", "預約", "門市", "商城",
+    "近 200 個合作品牌", "約 200 萬名會員", "9 個產業", "累計至 2026 年 11 月",
   ]);
+  const patent = flow.match(/<a\b[^>]+>/)[0];
+  assert.equal(decodeURI(attribute(patent, "href")), "https://info.technews.tw/company/90350153-用益網路科技股份有限公司");
+  assert.equal(attribute(patent, "aria-label"), "新型專利 M679716，查看專利登記資料");
+  assert.match(flow, /role="img" aria-label="[^"]*門市 POS[^"]*AIEDP[^"]*ChatGPT[^"]*商城/);
+  assert.deepEqual([...flow.matchAll(/<img src="\/assets\/partners\/(.+?)"/g)].map(m => m[1]),
+    ["openai.svg", "claude.svg", "gemini.svg"]);
+});
+
+test("each of the eight inputs and seven outputs has a static route and a matching motion path", () => {
+  const svg = content.aiedp.match(/<svg class="aiedp-lines"[\s\S]*?<\/svg>/)[0];
+  const routes = [...svg.matchAll(/<path id="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(routes.filter(id => id.startsWith("in-")).length, 8);
+  assert.equal(routes.filter(id => id.startsWith("out-")).length, 7);
+  assert.deepEqual([...svg.matchAll(/offset-path: url\(#([^)]+)\)/g)].map(m => m[1]).sort(), routes.sort());
+});
+
+test("the partnership map names all 20 units, assets and relationships in mobile reading order", () => {
+  const map = content.partners;
+  assert.doesNotMatch(map, /官方|認證|策略夥伴/);
+  assert.match(map, /包含公司入選的計畫、投資方，<br>和我授課的單位。/);
+  assert.match(map, /blake-hero-20261215\.jpg[^>]*>[\s\S]*?<figcaption>黃大成 Blake<\/figcaption>/);
+  assert.equal(map.match(/<path pathLength="1"/g).length, 6);
+  const groups = map.split('<div class="partner-group ').slice(1);
+  const cards = groups.map(group => [...group.matchAll(/<figure>\s*<div class="partner-logo[^"]*">([\s\S]*?)<\/div>\s*([\s\S]*?)<\/figure>/g)]
+    .map(([, mark, caption]) => [attribute(mark, "alt") ?? plain(mark), attribute(mark, "src")?.split("/").at(-1),
+      plain(mark), plain(caption)]));
+  assert.equal(cards.flat().length, 20);
+  assert.deepEqual(groups.map(group => group.match(/<h3>(.+?)<\/h3>/)[1]),
+    ["AI 與科技", "新創加速器", "品牌", "投資方", "公協會與公部門", "大學與社大"]);
+  assert.deepEqual(cards, [
+    [
+      ["NVIDIA", "nvidia.png", "", "入選 Inception 計畫"],
+      ["OpenAI", "openai.svg", "OpenAI", "加入 Partner Network"],
+      ["Anthropic", "claude.svg", "Claude", "加入 Partner Network"],
+      ["Microsoft", undefined, "Microsoft", "經銷合作"],
+    ], [
+      ["LITEON+", "liteon-plus.png", "", "首屆重點成員"],
+      ["Garage+", undefined, "Garage+", "入選加速器"],
+      ["雲豹育成", "leopard.png", "雲豹育成", "第 13 屆團隊"],
+      ["北醫大加速器", "tmu.png", "臺北醫學大學", "入選加速器"],
+    ], [
+      ["UV100", "uv100.webp", "", ""],
+      ["HAPPYHAIR", undefined, "HAPPYHAIR", ""],
+    ], [
+      ["國發基金", undefined, "國發基金", ""],
+      ["宇斻管顧", "mosaic.png", "宇斻管顧", ""],
+    ], [
+      ["全國創新創業總會", "niea.png", "", "AI 課程授課"],
+      ["台積電慈善基金會", "tsmc.png", "", "技職培力計畫"],
+      ["勞動部勞動力發展署", "wda.png", "", "就業中心授課"],
+      ["扶輪社", "rotary.png", "", "醫療與 AI 講座"],
+    ], [
+      ["政治大學", "nccu.png", "", "創業思維課"],
+      ["輔仁大學", "fju.jpg", "輔仁大學", "AI 創新課程"],
+      ["國立臺北商業大學", "ntub-current.jpg", "臺北商業大學", "AI 學習應用"],
+      ["林口社區大學", "lcc-web.png", "林口社區大學", "AI 職場課程"],
+    ],
+  ]);
+});
+
+test("only the partnership map enters, and both animations are limited to desktop screens without reduced motion", () => {
+  assert.deepEqual(Object.keys(content).filter(id => content[id].includes("data-animate")), ["partners"]);
   const css = read("assets/home-slides.css");
-  const motion = css.match(/@media \(min-width: 901px\) and \(min-height: 480px\) and \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)[1];
-  assert.match(motion, /\.member-flow\.in-view i\s*\{[^}]*700ms/);
-  assert.doesNotMatch(css.replace(motion, ""), /scaleX\(0\)|\.watching/);
+  const motion = css.match(/@media screen and \(min-width: 901px\) and \(min-height: 480px\) and \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)[1];
+  assert.match(motion, /\.partner-map\.in-view \.partner-lines path\s*\{[^}]*650ms/);
+  assert.match(motion, /\.partner-map\.in-view \.partner-group\s*\{[^}]*480ms ease-out 240ms/);
+  assert.match(motion, /\.aiedp-lines\.flowing circle \{ animation-play-state: running/);
+  assert.match(css, /\.aiedp-lines circle \{ display: none/);
+  assert.doesNotMatch(css.replace(motion, ""), /\.watching|animation: aiedp-/);
+});
+
+test("data flow pauses off screen or in a hidden tab and resumes only while visible", t => {
+  globalThis.document = Object.assign(new EventTarget(), { hidden: false });
+  t.after(() => { delete globalThis.document; });
+  let notify;
+  let playing;
+  const lines = { classList: { toggle(name, value) {
+    assert.equal(name, "flowing");
+    playing = value;
+  } } };
+  setupDataFlow(lines, class {
+    constructor(callback) { notify = callback; }
+    observe(target) { assert.equal(target, lines); }
+  });
+  notify([{ isIntersecting: true }]);
+  assert.equal(playing, true);
+  document.hidden = true;
+  document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(playing, false);
+  notify([{ isIntersecting: false }]);
+  document.hidden = false;
+  document.dispatchEvent(new Event("visibilitychange"));
+  assert.equal(playing, false);
+  notify([{ isIntersecting: true }]);
+  assert.equal(playing, true);
+  notify([{ isIntersecting: false }]);
+  assert.equal(playing, false);
 });
 
 test("entrances always finish after 1.2s, even without an observer callback, and never hide mobile content", t => {
@@ -320,11 +416,11 @@ test("rapid advances and reversals accumulate from the requested target, bounded
     .map(key => press(key)), [1, 2, 3, 4, 3, 2, 1]);
   assert.equal(press(" ", true), 0);
   assert.equal(press("PageUp"), 0);
-  assert.equal(press("End"), 10);
-  assert.equal(press("PageDown"), 10);
+  assert.equal(press("End"), 11);
+  assert.equal(press("PageDown"), 11);
   assert.equal(press("Home"), 0);
-  assert.equal(targetPage(3, "Enter", 11), null);
-  assert.deepEqual(Array.from({ length: 10 }, () => press("PageDown")), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(targetPage(3, "Enter", slides.length), null);
+  assert.deepEqual(Array.from({ length: 11 }, () => press("PageDown")), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
 });
 
 test("keys respect editable and interactive focus, modifiers and natural scrolling mode", () => {
