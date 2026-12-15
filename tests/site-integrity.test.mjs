@@ -148,15 +148,18 @@ test("changed frontend assets use current cache keys", () => {
     if (cardPages.has(page)) continue;
     assert.match(
       read(page),
-      /<script src="\/assets\/analytics\.js\?v=2026[0-9a-z]+"><\/script>/,
+      /<script src="\/assets\/analytics\.js\?v=20261215nobanner1"><\/script>/,
       page,
     );
   }
 
-  assert.match(
-    read("assets/analytics.js"),
-    /\/assets\/analytics\.css\?v=20260820flow1/,
-  );
+  for (const page of htmlFiles()) {
+    const html = read(page);
+    assert.doesNotMatch(html, /analytics-consent|analytics-settings|analytics\.css|僅使用必要功能/, page);
+    for (const match of html.matchAll(/\/assets\/(?:analytics\.js|(?:courses-editorial|enterprise-ai-change|who-is-blake)\.css)([^"']*)/g)) {
+      assert.equal(match[1], "?v=20261215nobanner1", page);
+    }
+  }
   assert.match(
     read("ai-transform/index.html"),
     /\/assets\/ai-transform\.css\?v=20260905workshop1/,
@@ -198,12 +201,10 @@ test("local raster content images declare intrinsic dimensions", () => {
   }
 });
 
-test("mobile deck controls keep full touch regions and the consent banner clears the deck", () => {
+test("mobile deck controls keep full touch regions", () => {
   const deck = read("assets/paged-sections.css");
-  const analytics = read("assets/analytics.css");
   assert.match(deck, /\.page-deck-anchor\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s);
   assert.match(deck, /\.page-deck-button\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s);
-  assert.match(analytics, /\.has-page-deck \.analytics-consent\s*\{[^}]*bottom:\s*calc\(/s);
 });
 
 test("the homepage opinion leads to the enterprise course and its preset inquiry form", () => {

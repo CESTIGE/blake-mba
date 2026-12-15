@@ -4,95 +4,135 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-function createAnalyticsSandbox() {
-  const listeners = new Map();
-  const appendedNodes = [];
-  const dataLayer = [];
+const source = readFileSync(fileURLToPath(new URL("../assets/analytics.js", import.meta.url)), "utf8");
 
+function loadAnalytics(storedChoice = null, readyState = "complete") {
+  const listeners = new Map();
+  const created = [];
+  const headNodes = [];
+  const bodyNodes = [];
+  const writes = [];
   const document = {
-    readyState: "loading",
-    head: {
-      appendChild(node) {
-        appendedNodes.push(node);
-        return node;
-      },
-    },
-    body: {
-      append() {},
-    },
+    readyState,
+    head: { appendChild: (node) => headNodes.push(node) },
+    body: { append: (...nodes) => bodyNodes.push(...nodes) },
     addEventListener(type, handler) {
       listeners.set(type, handler);
     },
     createElement(tagName) {
-      return {
-        tagName: String(tagName).toUpperCase(),
+      const node = {
+        tagName,
         dataset: {},
-        style: {},
-        setAttribute(name, value) {
-          this[name] = value;
-        },
+        setAttribute(name, value) { this[name] = value; },
         addEventListener() {},
-        querySelector() {
-          return null;
-        },
-        focus() {},
+        append() {},
       };
+      created.push(node);
+      return node;
     },
+    querySelector() { return null; },
   };
-
   const window = {
-    dataLayer,
-    location: {
-      href: "https://blake.mba/contact/",
-      origin: "https://blake.mba",
-    },
+    dataLayer: [],
+    document,
+    location: new URL("https://blake.mba/contact/"),
     localStorage: {
       getItem(key) {
-        return key === "blake_analytics_consent_v1" ? "granted" : null;
+        return key === "blake_analytics_consent_v1" ? storedChoice : null;
       },
-      setItem() {},
+      setItem(...args) { writes.push(args); },
+      removeItem(key) { writes.push(key); },
+      clear() { writes.push("clear"); },
     },
   };
+  vm.runInNewContext(source, { window, document, localStorage: window.localStorage, URL });
+  if (readyState === "loading") {
+    document.readyState = "interactive";
+    listeners.get("DOMContentLoaded")?.();
+  }
 
-  window.window = window;
-  window.document = document;
-  window.addEventListener = () => {};
-  window.removeEventListener = () => {};
+  function click(href, textContent) {
+    const target = {
+      textContent,
+      getAttribute: (name) => name === "href" ? href : null,
+      closest: () => target,
+    };
+    listeners.get("click")({ target });
+  }
 
-  const context = vm.createContext({
-    window,
-    document,
-    localStorage: window.localStorage,
-    console,
-    Date,
-    URL,
-    setTimeout,
-    clearTimeout,
-  });
-
-  context.globalThis = window;
-  context.self = window;
-
-  return { window, document, listeners, appendedNodes, context };
+  return { window, created, headNodes, bodyNodes, writes, click };
 }
 
-test("generate_lead retains lead_source and drops personal fields", () => {
-  const { window } = createAnalyticsSandbox();
-  const source = readFileSync(fileURLToPath(new URL("../assets/analytics.js", import.meta.url)), "utf8");
+test("analytics creates only the GTM script, without a banner, settings or stylesheet", () => {
+  for (const choice of [null, "granted", "denied"]) {
+    for (const state of ["loading", "complete"]) {
+      const { created, headNodes, bodyNodes } = loadAnalytics(choice, state);
+      assert.deepEqual(created.map((node) => node.tagName), ["script"]);
+      assert.deepEqual(bodyNodes, []);
+      assert.deepEqual(headNodes, created);
+      assert.equal(headNodes[0].src, "https://www.googletagmanager.com/gtm.js?id=GTM-KLVS6KVH");
+      assert.equal(headNodes[0].async, true);
+    }
+  }
+});
 
-  vm.runInContext(source, vm.createContext({
-    ...window,
-    window,
-    document: window.document,
-    localStorage: window.localStorage,
-    console,
-    Date,
-    URL,
-    setTimeout,
-    clearTimeout,
-    globalThis: window,
-    self: window,
-  }));
+test("analytics defaults to granted unless previously denied and always denies ad storage and use", () => {
+  for (const choice of [null, "granted", "denied"]) {
+    const { window, writes } = loadAnalytics(choice);
+    const [defaults, redaction, ...rest] = window.dataLayer;
+    assert.deepEqual([defaults[0], defaults[1]], ["consent", "default"]);
+    assert.deepEqual({ ...defaults[2] }, {
+      ad_storage: "denied",
+      analytics_storage: choice ?? "granted",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500,
+    });
+    assert.deepEqual([...redaction], ["set", "ads_data_redaction", true]);
+    if (choice) {
+      const update = rest.shift();
+      assert.deepEqual([update[0], update[1], { ...update[2] }], ["consent", "update", { analytics_storage: choice }]);
+    }
+    assert.deepEqual(rest.map((entry) => entry.event), ["gtm.js"]);
+    assert.deepEqual(writes, []);
+  }
+});
+
+test("first-time visitors can record events without saving a choice", () => {
+  const { window, writes } = loadAnalytics();
+  window.blakeAnalytics.trackEvent("generate_lead", { form_name: "contact" });
+  assert.deepEqual({ ...window.dataLayer.at(-1) }, { event: "generate_lead", form_name: "contact" });
+  assert.deepEqual(writes, []);
+});
+
+test("first-time visitors record LINE, PDF and CTA clicks after DOM ready", () => {
+  const { window, click } = loadAnalytics(null, "loading");
+  const start = window.dataLayer.length;
+  click("https://line.me/R/ti/p/@512snprg", "加入 LINE");
+  click("/files/course.pdf", "下載");
+  click("/contact/?from=home", "聯絡");
+  assert.deepEqual(window.dataLayer.slice(start).map((entry) => ({ ...entry })), [
+    { event: "click_line", content_type: "social_line", item_id: "line_oa", link_text: "加入 LINE", click_url: "https://line.me/R/ti/p/@512snprg" },
+    { event: "select_content", content_type: "cta", item_id: "line.me/R/ti/p/@512snprg", link_text: "加入 LINE" },
+    { event: "file_download", content_type: "pdf", file_name: "course.pdf", link_text: "下載" },
+    { event: "select_content", content_type: "cta", item_id: "/files/course.pdf", link_text: "下載" },
+    { event: "select_content", content_type: "cta", item_id: "/contact/", link_text: "聯絡" },
+  ]);
+});
+
+test("previously denied visitors record no custom events and never write to storage", () => {
+  const { window, click, writes } = loadAnalytics("denied");
+  const start = window.dataLayer.length;
+  window.blakeAnalytics.trackEvent("generate_lead", { form_name: "contact" });
+  click("https://line.me/R/ti/p/@512snprg", "LINE");
+  click("/files/course.pdf", "PDF");
+  click("/contact/", "聯絡");
+  assert.equal(window.dataLayer.length, start);
+  assert.deepEqual(writes, []);
+});
+
+test("generate_lead retains lead_source and drops personal fields", () => {
+  const { window } = loadAnalytics("granted");
 
   window.blakeAnalytics.trackEvent("generate_lead", {
     form_name: "coaching inquiry",

@@ -122,7 +122,7 @@ test("survey page exposes the approved accessible contract", () => {
 
 test("survey page loads the analytics bootstrap before its controller", () => {
   const html = read("survey/index.html");
-  const analyticsIndex = html.indexOf('<script src="/assets/analytics.js"></script>');
+  const analyticsIndex = html.indexOf('<script src="/assets/analytics.js?v=20261215nobanner1"></script>');
   const controllerIndex = html.indexOf('<script type="module" src="/assets/survey.js?v=20260901survey1"></script>');
   assert.ok(analyticsIndex >= 0, "survey page loads the existing analytics bootstrap");
   assert.ok(controllerIndex > analyticsIndex, "analytics bootstrap loads before the survey controller");

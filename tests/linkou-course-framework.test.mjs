@@ -33,40 +33,15 @@ test("Linkou course is discoverable in the sitemap", () => {
 test("updated pages reference fresh CSS cache keys", () => {
   assert.match(
     read("courses/index.html"),
-    /\/assets\/courses-editorial\.css\?v=20260927verified1/,
+    /\/assets\/courses-editorial\.css\?v=20261215nobanner1/,
   );
   assert.match(
     read("index.html"),
-    /\/assets\/who-is-blake\.css\?v=20260902connect2/,
+    /\/assets\/who-is-blake\.css\?v=20261215nobanner1/,
   );
 });
 
-test("mobile analytics consent stays compact enough to leave the course entry visible", () => {
-  const css = read("assets/courses-editorial.css");
-  const homeCss = read("assets/who-is-blake.css");
-
-  assert.match(
-    css,
-    /@media \(max-width: 760px\)[^]*body\[data-page="courses"\] \.analytics-consent__copy p\s*\{[^}]*display:\s*none;/s,
-  );
-  assert.match(
-    css,
-    /@media \(max-width: 760px\)[^]*body\[data-page="courses"\] \.analytics-consent__copy\s*\{[^}]*display:\s*none;/s,
-  );
-  assert.match(
-    css,
-    /@media \(max-width: 760px\)[^]*body\[data-page="courses"\] \.analytics-consent__actions\s*\{[^}]*flex-direction:\s*row;/s,
-  );
-  assert.match(
-    css,
-    /@media \(max-width: 760px\)[^]*body\[data-page="courses"\] \.analytics-consent__button\s*\{[^}]*width:\s*auto;/s,
-  );
-  assert.match(
-    homeCss,
-    /@media \(max-width: 760px\)[^]*body\[data-page="home"\] \.analytics-consent__copy\s*\{[^}]*display:\s*none;/s,
-  );
-  assert.match(
-    homeCss,
-    /@media \(max-width: 760px\)[^]*body\[data-page="home"\] \.analytics-consent__actions\s*\{[^}]*flex-direction:\s*row;/s,
-  );
+test("course directory and homepage styles omit analytics controls", () => {
+  assert.doesNotMatch(read("assets/courses-editorial.css"), /\.analytics-(?:consent|settings)/);
+  assert.doesNotMatch(read("assets/who-is-blake.css"), /\.analytics-(?:consent|settings)/);
 });

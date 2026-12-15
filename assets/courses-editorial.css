@@ -1158,38 +1158,6 @@ body[data-page="startup"] :focus-visible {
 }
 
 @media (max-width: 760px) {
-  body[data-page="courses"] .analytics-consent {
-    gap: 10px;
-    padding: 12px;
-  }
-
-  body[data-page="courses"] .analytics-consent__copy {
-    display: none;
-  }
-
-  body[data-page="courses"] .analytics-consent__copy strong {
-    margin: 0;
-    font-size: 0.9rem;
-    text-align: center;
-  }
-
-  body[data-page="courses"] .analytics-consent__copy p {
-    display: none;
-  }
-
-  body[data-page="courses"] .analytics-consent__actions {
-    align-items: stretch;
-    flex-direction: row;
-  }
-
-  body[data-page="courses"] .analytics-consent__button {
-    width: auto;
-    min-width: 0;
-    flex: 1;
-    padding: 0 10px;
-    font-size: 0.76rem;
-  }
-
   body[data-page="courses"] .container,
   body[data-page="career"] .container,
   body[data-page="startup"] .container,

@@ -55,7 +55,7 @@ test("connection cards preserve accessible external-link and responsive layout b
   const section = sectionById(html, "connect");
   const css = read("assets/who-is-blake.css");
 
-  assert.match(html, /who-is-blake\.css\?v=20260902connect2/);
+  assert.match(html, /who-is-blake\.css\?v=20261215nobanner1/);
   assert.equal((section.match(/target="_blank"/g) ?? []).length, 2);
   assert.equal((section.match(/rel="noreferrer"/g) ?? []).length, 2);
   assert.match(css, /\.connect-grid\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,\s*minmax\(240px,\s*1fr\)\);/s);

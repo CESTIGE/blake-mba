@@ -9,7 +9,10 @@ fs.mkdirSync(out,{recursive:true});
  const results=[];
  try {
  for(const width of [390,1440]) {
- const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+ const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',
+  storageState:{cookies:[],origins:[{origin:'http://127.0.0.1:8763',localStorage:[
+   {name:'blake_analytics_consent_v1',value:'denied'}
+  ]}]}});
  // No external traffic is allowed. Google form POSTs receive an in-memory receipt.
  const posts=[];
  await context.route('**/*',async route=>{
@@ -36,7 +39,6 @@ fs.mkdirSync(out,{recursive:true});
   return posts.at(-1);
  };
  await p.goto('http://127.0.0.1:8763/ai-transform/');
- await p.getByRole('button',{name:'僅使用必要功能'}).click();
  await p.getByRole('link',{name:'說明目前的企業問題',exact:true}).click();
  await p.waitForURL('**/contact/?inquiry=ai-advisory#contact-form');
  const expected=phase==='before'?'BLAKE 官網聯絡頁':'BLAKE AI 顧問頁';
