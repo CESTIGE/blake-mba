@@ -160,6 +160,7 @@ if (inquirySelect) {
     "execution-driven-team-building": "演講、工作坊與活動合作",
     "enterprise-ai-change": "企業內訓",
     "ai-enterprise-subsidy": "企業內訓",
+    "speaking": "演講、工作坊與活動合作",
   };
   const inquiryValue = inquiryPresetValues[inquiryPreset];
 
@@ -229,6 +230,7 @@ const fixedInquirySource = new Map([
   ["execution-driven-team-building", "執行力驅動的團隊建構文章"],
   ["enterprise-ai-change", "AI 變革推動實戰班課程頁"],
   ["ai-enterprise-subsidy", "AI 企業培訓補助頁"],
+  ["speaking", "演講與企業內訓邀約頁"],
 ]).get(courseParams.get("inquiry"));
 
 if (fixedInquirySource && courseParams.get("course") !== "ai-agent") {
