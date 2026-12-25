@@ -1,2 +1,13 @@
 /course-survey /survey/ 301
 /course-survey/ /survey/ 301
+
+# 創火星基地的舊頁面已移到 tmarsbase.tw
+/tmarsbase https://tmarsbase.tw/ 301
+/tmarsbase/blake-huang.vcf https://tmarsbase.tw/instructors/blake/ 301
+/tmarsbase/* https://tmarsbase.tw/:splat 301
+/tmarsbase-concepts https://tmarsbase.tw/instructors/blake/ 301
+/tmarsbase-concepts/* https://tmarsbase.tw/instructors/blake/ 301
+/sites/tmarsbase https://tmarsbase.tw/ 301
+/sites/tmarsbase/dist/tmarsbase/* https://tmarsbase.tw/:splat 301
+/sites/tmarsbase/dist/tmarsbase-concepts/* https://tmarsbase.tw/instructors/blake/ 301
+/sites/tmarsbase/* https://tmarsbase.tw/ 301

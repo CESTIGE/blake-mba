@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { projectRoot, read } from "./helpers/site-files.mjs";
 
 const cards = [
-  { slug: "tmarsbase", brand: "TMarsBase", role: "創辦人" },
   { slug: "metabiz", brand: "MetaBiz", role: "共同創辦人" },
   { slug: "seedream", brand: "seedream", role: "商務聯絡" },
 ];

@@ -1,5 +1,21 @@
 [
   {
+    "title": "Claude Code 之父的 12 招，不會寫程式的人先學這 4 招",
+    "slug": "claude-code-12-tips",
+    "url": "/articles/claude-code-12-tips/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流"
+    ],
+    "date": "2026-12-25",
+    "readingTime": "5 分鐘",
+    "excerpt": "Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。",
+    "image": "/assets/og-articles.png",
+    "alt": "BLAKE 跟你說：把做過的事，寫成做得到的方法。",
+    "featured": false,
+    "status": "published"
+  },
+  {
     "title": "Token 不是報價單：我開始看懂 AI 時代的成本與價值",
     "slug": "token-economy-ai-pricing",
     "url": "/articles/token-economy-ai-pricing/",
