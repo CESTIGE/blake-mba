@@ -68,7 +68,13 @@ function renderFeatured() {
   const article = state.articles.find((item) => item.featured) || state.articles[0];
   if (!article) return;
   const image = document.querySelector('[data-featured-image]');
-  image.src = article.image;
+  if (article.thumb && article.imageLarge) {
+    image.srcset = `${article.thumb} 640w, ${article.imageLarge} 1280w`;
+    image.src = article.imageLarge;
+  } else {
+    image.removeAttribute('srcset');
+    image.src = article.image;
+  }
   image.alt = article.alt;
   document.querySelector('[data-featured-title]').textContent = article.title;
   document.querySelector('[data-featured-excerpt]').textContent = article.excerpt;

@@ -13,7 +13,9 @@
     "image": "/assets/og-articles.png",
     "alt": "BLAKE 跟你說：把做過的事，寫成做得到的方法。",
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/og-articles-640.webp",
+    "imageLarge": "/assets/web/og-articles-1280.webp"
   },
   {
     "title": "Token 不是報價單：我開始看懂 AI 時代的成本與價值",
@@ -30,7 +32,9 @@
     "image": "/assets/token-economy-ai-pricing.jpg",
     "alt": "Token 經濟學：從企業需求、Token 用量、AI 數位產能到商業價值的流程圖",
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/token-economy-ai-pricing-640.webp",
+    "imageLarge": "/assets/web/token-economy-ai-pricing-1280.webp"
   },
   {
     "title": "書已舊，夢沒鏽：重讀《i狂人賈伯斯》後的創業現實",
@@ -47,7 +51,9 @@
     "image": "/assets/books-grow-old-dreams-dont-rust.jpg",
     "alt": "BLAKE 手持《i狂人賈伯斯》舊書，背景是正在工作的電腦螢幕",
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/books-grow-old-dreams-dont-rust-640.webp",
+    "imageLarge": "/assets/web/books-grow-old-dreams-dont-rust-1280.webp"
   },
   {
     "title": "AI 時代的軟體創業生存法則：台灣未來 3–5 年的關鍵窗口與新護城河",
@@ -64,7 +70,9 @@
     "image": "/assets/metabiz-ndf-team.jpg",
     "alt": "BLAKE 與 metabiz 團隊在新創空間合影",
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/metabiz-ndf-team-640.webp",
+    "imageLarge": "/assets/web/metabiz-ndf-team-1280.webp"
   },
   {
     "title": "白痴指數：第一性原理不是口號，是把問題拆回材料成本",
@@ -97,7 +105,9 @@
     "image": "/assets/gamma-team-leadership.png",
     "alt": "團隊建構與人才管理文章封面",
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/gamma-team-leadership-640.webp",
+    "imageLarge": "/assets/web/gamma-team-leadership-1280.webp"
   },
   {
     "title": "為什麼老闆三秒做的決定，比你分析三天還準？",
@@ -113,7 +123,9 @@
     "image": "/assets/gamma-business-growth.png",
     "alt": "模式識別與營運決策文章封面",
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/gamma-business-growth-640.webp",
+    "imageLarge": "/assets/web/gamma-business-growth-1280.webp"
   },
   {
     "title": "你不是不努力，你只是還沒用 AI 把選擇變成實驗",
@@ -131,6 +143,8 @@
     "image": "/assets/gamma-ai-strategy.png",
     "alt": "AI 職涯定位文章封面",
     "featured": false,
-    "status": "published"
+    "status": "published",
+    "thumb": "/assets/web/gamma-ai-strategy-640.webp",
+    "imageLarge": "/assets/web/gamma-ai-strategy-1280.webp"
   }
 ]
