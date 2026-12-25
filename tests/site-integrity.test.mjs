@@ -31,7 +31,6 @@ const indexedPages = new Map([
   ["https://blake.mba/insights/", "insights/index.html"],
   ["https://blake.mba/metabiz/", "metabiz/index.html"],
   ["https://blake.mba/seedream/", "seedream/index.html"],
-  ["https://blake.mba/tmarsbase/", "tmarsbase/index.html"],
   ["https://blake.mba/articles/ai-career-positioning/", "articles/ai-career-positioning/index.html"],
   ["https://blake.mba/articles/books-grow-old-dreams-dont-rust/", "articles/books-grow-old-dreams-dont-rust/index.html"],
   ["https://blake.mba/articles/execution-driven-team-building/", "articles/execution-driven-team-building/index.html"],
@@ -95,11 +94,6 @@ test("sitemap, canonical and Open Graph URLs use final 200 URLs", () => {
     const html = read(page);
     const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
     const ogUrl = html.match(/<meta property="og:url" content="([^"]+)">/)?.[1];
-    if (page === "tmarsbase/index.html") {
-      assert.ok(canonical === url || canonical === "https://tmarsbase.tw/tmarsbase/", page);
-      assert.ok(ogUrl === url || ogUrl === "https://tmarsbase.tw/tmarsbase/", page);
-      continue;
-    }
     assert.equal(canonical, url, page);
     assert.equal(ogUrl, url, page);
   }
@@ -146,7 +140,7 @@ test("every HTML file uses the shipped favicon", () => {
 });
 
 test("changed frontend assets use current cache keys", () => {
-  const cardPages = new Set(["metabiz/index.html", "seedream/index.html", "tmarsbase/index.html"]);
+  const cardPages = new Set(["metabiz/index.html", "seedream/index.html"]);
   for (const page of indexedPages.values()) {
     if (cardPages.has(page)) continue;
     assert.match(
@@ -202,15 +196,11 @@ test("every home page class feedback action opens the independent survey", () =>
 test("local images referenced by HTML and the teaching explorer exist", () => {
   const missing = [];
   function check(page, source) {
-    // The TMarsBase template and its generated pages share a separate web root.
-    const base = page.replace(/^sites\/tmarsbase\/(?:dist|scripts)\//, "");
-    const host = base === page ? "blake.mba" : "tmarsbase.tw";
     // Teaching explorer links are resolved in the homepage, not in assets/.
-    const url = new URL(source, "https://" + host + "/" + (page.endsWith(".json") ? "" : base));
+    const url = new URL(source, "https://blake.mba/" + (page.endsWith(".json") ? "" : page));
     const domain = url.hostname.replace(/^www\./, "");
-    if (!["blake.mba", "tmarsbase.tw"].includes(domain)) return;
-    const root = domain === "tmarsbase.tw" ? "sites/tmarsbase/dist" : "";
-    const path = join(projectRoot, root, decodeURIComponent(url.pathname));
+    if (domain !== "blake.mba") return;
+    const path = join(projectRoot, decodeURIComponent(url.pathname));
     if (!statSync(path, { throwIfNoEntry: false })?.isFile()) missing.push(page + " → " + source);
   }
 
