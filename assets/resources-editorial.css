@@ -85,6 +85,8 @@ button, input, select { font: inherit; }
 .featured-copy > a { display: inline-block; color: var(--blue); font-weight: 800; border-bottom: 2px solid currentColor; }
 
 .paper { background: var(--paper); color: var(--ink); }
+.paper { --muted: #56646e; }
+.paper .eyebrow { color: #c2410c; }
 .section-heading { display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 90px; margin-bottom: 52px; }
 .section-heading h2, .closing h2 { font-size: clamp(42px, 5vw, 68px); }
 .section-heading > p { max-width: 52ch; color: var(--muted); }
