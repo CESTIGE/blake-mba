@@ -6,7 +6,16 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Mon, 24 Aug 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Claude Code 之父的 12 招，不會寫程式的人先學這 4 招</title>
+      <link>https://blake.mba/articles/claude-code-12-tips/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/claude-code-12-tips/</guid>
+      <pubDate>Fri, 25 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <description>Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。</description>
+    </item>
     <item>
       <title>Token 不是報價單：我開始看懂 AI 時代的成本與價值</title>
       <link>https://blake.mba/articles/token-economy-ai-pricing/</link>
