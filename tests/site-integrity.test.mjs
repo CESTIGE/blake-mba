@@ -49,6 +49,7 @@ const indexedPages = new Map([
   ["https://blake.mba/courses/smart-ordering-reservation/", "courses/smart-ordering-reservation/index.html"],
   ["https://blake.mba/courses/codex-enterprise/", "courses/codex-enterprise/index.html"],
   ["https://blake.mba/ai-enterprise/", "ai-enterprise/index.html"],
+  ["https://blake.mba/speaking/", "speaking/index.html"],
 ]);
 
 function formBlock(html, page) {

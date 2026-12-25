@@ -12,6 +12,8 @@
   針對批發零售、餐飲、生活服務業等中小企業，協助申請經濟部商業發展署 AI 職能提升班補助，包含 30 小時實作課程規劃、師資與核銷輔導。
 * **AI Agent 企業工作實作 (Codex / Claude Code / Antigravity)**: https://blake.mba/courses/codex-enterprise/
   專為上市櫃公司 HR、業務行銷與營運主管設計，透過自然語言建立工作助手、SOP 流程與自動化小工具。
+* **演講與企業內訓邀約**: https://blake.mba/speaking/
+  專題演講、3 到 12 小時實作工作坊與 30 小時企業專班；主題涵蓋企業 AI 應用、AI 導入與數位轉型、業務團隊管理、創業實戰。
 * **企業 AI 導入與轉型顧問 (AI Advisory)**: https://blake.mba/ai-transform/
   企業痛點診斷、流程梳理、資料安全邊界建立與陪跑驗證。
 * **實戰課程總覽 (Academy)**: https://blake.mba/courses/
