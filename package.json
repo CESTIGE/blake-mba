@@ -5,6 +5,7 @@
   "scripts": {
     "build:pages": "node scripts/build-static-site.mjs",
     "build:feed": "node scripts/build-feed.mjs",
+    "build:llms": "node scripts/build-llms-articles.mjs",
     "sitemap:lastmod": "node scripts/update-sitemap-lastmod.mjs",
     "prerender:chatgpt": "node scripts/prerender-chatgpt.mjs",
     "test": "node --test tests/*.test.mjs"

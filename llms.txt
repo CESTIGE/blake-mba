@@ -29,3 +29,22 @@
 * Threads：https://www.threads.com/@williamblakehuang
 * Instagram：https://www.instagram.com/williamblakehuang/
 * Facebook：https://www.facebook.com/williamblakehuang/
+
+## 文章列表
+作者皆為 Blake Huang（黃大成）。RSS：https://blake.mba/feed.xml
+* [Claude Code 之父的 12 招，不會寫程式的人先學這 4 招](https://blake.mba/articles/claude-code-12-tips/) (2026-12-25，AI 工作流)
+  Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。
+* [Token 不是報價單：我開始看懂 AI 時代的成本與價值](https://blake.mba/articles/token-economy-ai-pricing/) (2026-08-24，AI 工作流)
+  Token 能衡量 AI 的底層成本，但客戶真正購買的是任務與成果。這也是 SaaS 從單一訂閱制走向混合計價的關鍵。
+* [書已舊，夢沒鏽：重讀《i狂人賈伯斯》後的創業現實](https://blake.mba/articles/books-grow-old-dreams-dont-rust/) (2026-08-20，創業實戰)
+  當年讀這本書的我，正在想像創業；現在重讀的我，已經走了很久。前人的精神可以學習，但自己的方法必須回到現實。
+* [AI 時代的軟體創業生存法則：台灣未來 3–5 年的關鍵窗口與新護城河](https://blake.mba/articles/taiwan-software-startup-ai-window/) (2026-08-18，AI 工作流)
+  AI 正在降低軟體開發門檻；真正的差距，會回到客戶理解、價值傳遞、信任與 AI 管理能力。
+* [白痴指數：第一性原理不是口號，是把問題拆回材料成本](https://blake.mba/articles/first-principles-idiot-index/) (2026-06-21，創業實戰)
+  拆開產品售價、材料成本與流程限制，找出真正值得重新設計的地方。
+* [執行力驅動的團隊建構：重新定義選、用、育、留](https://blake.mba/articles/execution-driven-team-building/) (2026-06-20，創業實戰)
+  從人才選擇、任務設計、知識資產到留才，建立真正能交付的團隊。
+* [為什麼老闆三秒做的決定，比你分析三天還準？](https://blake.mba/articles/pattern-recognition-decision-making/) (2026-06-19，OGSM 人生策略)
+  理解經驗如何形成模式識別，並用決策日誌與 AI 建立可以檢查、傳承的判斷方法。
+* [你不是不努力，你只是還沒用 AI 把選擇變成實驗](https://blake.mba/articles/ai-career-positioning/) (2026-06-19，AI 職涯定位)
+  用四維度定位、小實驗與 90 天 OGSM，把 AI 變成職涯選擇的驗證夥伴。
