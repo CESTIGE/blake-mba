@@ -131,13 +131,54 @@ test("sitemap, canonical and Open Graph URLs use final 200 URLs", () => {
   }
 });
 
-test("articles identify themselves consistently", () => {
-  for (const [url, page] of indexedPages) {
-    if (!page.startsWith("articles/") || page === "articles/index.html") continue;
+test("published article titles, dates and metadata match articles.json", () => {
+  const published = publishedArticles(JSON.parse(read("content/articles.json")));
+  const routes = [...indexedPages.keys()].map(url => new URL(url).pathname)
+    .filter(path => /^\/articles\/[^/]+\/$/.test(path));
+  assert.deepEqual(published.map(article => article.url).sort(), routes.sort());
+
+  for (const article of published) {
+    const url = "https://blake.mba" + article.url;
+    const page = indexedPages.get(url);
     const html = read(page);
     assert.match(html, /<meta property="og:type" content="article">/, page);
-    const json = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");
+    assert.equal(html.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], article.title, page + " h1");
+    assert.equal(html.match(/<title>([^<]*)<\/title>/)?.[1], article.title + "｜Blake 跟你說", page + " title");
+    const json = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1])).find(item => item["@type"] === "Article");
+    assert.ok(json, page + " missing Article JSON-LD");
     assert.equal(json.mainEntityOfPage, url, page);
+    assert.equal(json.headline, article.title, page + " headline");
+    assert.equal(json.datePublished, article.date, page + " datePublished");
+
+    const meta = html.match(/<div class="article-meta">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    const labels = [...meta.matchAll(/<span>([^<]*)<\/span>/g)].map(match => match[1]);
+    assert.deepEqual(labels, [article.category, article.readingTime + "閱讀"], page + " article-meta");
+    const time = meta.match(/(<time\b[^>]*>)([^<]*)<\/time>/);
+    assert.ok(time, page + " missing article date");
+    assert.equal(attribute(time[1], "datetime"), article.date, page + " datetime");
+    assert.equal(time[2], formatDate(article.date), page + " visible date");
+  }
+});
+
+test("related cards match the linked published article in articles.json", () => {
+  const published = publishedArticles(JSON.parse(read("content/articles.json")));
+  const byUrl = new Map(published.map(article => [article.url, article]));
+  for (const page of htmlFiles(join(projectRoot, "articles"))) {
+    const cards = [...read(page).matchAll(/(<a\b[^>]*>)([\s\S]*?)<\/a>/g)]
+      .filter(([, tag]) => attribute(tag, "class")?.split(/\s+/).includes("related-card"));
+    if (byUrl.has("/" + page.replace(/index\.html$/, ""))) {
+      assert.ok(cards.length, page + " missing related cards");
+    }
+    for (const [, tag, content] of cards) {
+      const href = attribute(tag, "href");
+      const target = byUrl.get(href);
+      const context = page + " → " + href;
+      assert.ok(target, context + " is not a published article");
+      assert.equal(content.match(/<span>([^<]*)<\/span>/)?.[1],
+        target.category + " · " + formatDate(target.date), context + " category and date");
+      assert.equal(content.match(/<b>([^<]*)<\/b>/)?.[1], target.title, context + " title");
+    }
   }
 });
 

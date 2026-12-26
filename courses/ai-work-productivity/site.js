@@ -68,6 +68,28 @@
     sectionItems.forEach((section) => sectionObserver.observe(section));
   }
 
+  const mobileRegister = root.querySelector(".mobile-register");
+  if (mobileRegister && "IntersectionObserver" in window) {
+    const inlineLinks = [...root.querySelectorAll("main .button--primary")]
+      .filter((link) => link.href === mobileRegister.href);
+    const firstLink = inlineLinks[0];
+    const hero = firstLink?.closest(".hero");
+    if (hero) {
+      const visibleLinks = new Set();
+      const registerObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) continue;
+          if (entry.isIntersecting) visibleLinks.add(entry.target);
+          else visibleLinks.delete(entry.target);
+        }
+        mobileRegister.hidden = firstLink.getBoundingClientRect().bottom >= 0 || visibleLinks.size > 0;
+      });
+      // A section jump can skip the first link without changing its intersection state.
+      registerObserver.observe(hero);
+      inlineLinks.forEach((link) => registerObserver.observe(link));
+    }
+  }
+
   root.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
       const selector = link.getAttribute("href");

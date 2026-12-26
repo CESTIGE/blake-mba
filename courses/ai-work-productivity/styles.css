@@ -1043,27 +1043,30 @@ body {
 }
 
 .teacher-portrait {
-  position: relative;
   width: min(100%, 380px);
+  min-width: 0;
   justify-self: center;
 }
 
-.teacher-portrait::before {
+.teacher-portrait__photo {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 24px;
+}
+
+.teacher-portrait__photo::before {
   content: "";
   position: absolute;
-  inset: 28px -16px -16px 28px;
+  z-index: -1;
+  inset: 28px -12px -12px 28px;
   border-radius: var(--radius);
   background: var(--soft);
 }
 
 .teacher-portrait img {
-  position: relative;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
   border-radius: var(--radius);
-  object-fit: cover;
-  object-position: 50% 50%;
   filter: saturate(0.92) contrast(1.02);
 }
 
@@ -1606,7 +1609,7 @@ body {
     display: none;
   }
 
-  .mobile-register {
+  .mobile-register:not([hidden]) {
     position: fixed;
     z-index: 90;
     right: max(16px, env(safe-area-inset-right));
@@ -1623,6 +1626,12 @@ body {
     box-shadow: 0 16px 38px rgba(255, 101, 52, 0.24);
     font-size: 14px;
     font-weight: 780;
+    animation: register-slide-in 220ms ease-out;
+  }
+
+  @keyframes register-slide-in {
+    from { transform: translateY(calc(100% + 16px + env(safe-area-inset-bottom))); }
+    to { transform: translateY(0); }
   }
 
   .site-footer {
@@ -1802,10 +1811,6 @@ body {
 
   .method-flow li {
     min-height: 180px;
-  }
-
-  .teacher-portrait {
-    width: min(100%, 380px);
   }
 
   .teacher-copy h2 {
