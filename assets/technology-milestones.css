@@ -538,3 +538,14 @@ button:focus-visible { outline: 3px solid var(--milestone-coral); outline-offset
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+
+.source-note a { display: inline-flex; align-items: center; min-height: 28px; }
+
+@media (max-width: 767px) {
+  .milestone-brand small, .era-nav small, .founder small { font-size: 12px; }
+  .milestone-brand small { letter-spacing: .08em; }
+}

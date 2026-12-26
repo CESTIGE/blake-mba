@@ -584,3 +584,8 @@ body[data-page="contact"] select:focus-visible {
     transition-duration: 0.001ms !important;
   }
 }
+
+@media (max-width: 767px) {
+  body[data-page="contact"] .brand-text span:last-child,
+  .contact-topic-block > p, .contact-response-note span, .contact-form-heading span { font-size: 12px; }
+}

@@ -85,7 +85,7 @@ img { display: block; max-width: 100%; }
 .button.ghost { border-color: rgba(255,255,255,.35); color: white; }
 
 .related-section { padding: 96px 0; background: var(--paper); }
-.related-heading { max-width: 760px; margin-bottom: 40px; }
+.related-heading { max-width: 820px; margin-bottom: 40px; }
 .related-heading h2 { margin: 8px 0 0; font: 700 clamp(34px, 4.5vw, 58px)/1.25 var(--serif); letter-spacing: -.03em; }
 .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .related-card { display: grid; min-height: 230px; padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper-2); box-shadow: 0 18px 50px rgba(11,29,42,.07); }
@@ -147,4 +147,21 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+
+.article-hero-grid > * { min-width: 0; }
+.article-hero h1 { overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .brand-name small { font-size: 12px; letter-spacing: .05em; }
+  .site-nav a, .related-card span { font-size: 12px; }
+}
+
+@media (max-width: 350px) {
+  .brand { gap: 6px; }
+  .header-cta { padding-inline: 8px; }
 }

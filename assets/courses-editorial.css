@@ -89,6 +89,10 @@ body[data-page="startup"] .section-header {
   margin-bottom: 50px;
 }
 
+body[data-page="career"] .section-header.center {
+  max-width: 960px;
+}
+
 body[data-page="courses"] .section-header h2,
 body[data-page="career"] .section-header h2,
 body[data-page="startup"] .section-header h2 {
@@ -1368,5 +1372,20 @@ body[data-page="startup"] :focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body:is([data-page="courses"], [data-page="career"], [data-page="startup"]) .brand-text span:last-child,
+  .course-open-badge span,
+  .course-path-visual-head > span,
+  .course-path-label,
+  .course-path-route > small,
+  .course-path-axis > span,
+  .course-path-axis > strong,
+  .course-path-help span,
+  .open-course-status,
+  .open-course-facts dt {
+    font-size: 12px;
   }
 }

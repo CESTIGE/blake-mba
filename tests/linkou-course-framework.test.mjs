@@ -33,7 +33,7 @@ test("Linkou course is discoverable in the sitemap", () => {
 test("updated pages reference fresh CSS cache keys", () => {
   assert.match(
     read("courses/index.html"),
-    /\/assets\/courses-editorial\.css\?v=20261215nobanner1/,
+    /\/assets\/courses-editorial\.css\?v=20261226a/,
   );
   assert.match(
     read("index.html"),

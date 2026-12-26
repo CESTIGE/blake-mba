@@ -280,3 +280,7 @@ html.has-page-deck {
     display: none !important;
   }
 }
+
+@media (max-width: 767px) {
+  .page-deck-label b, .page-deck-status, .page-deck-key { font-size: 12px; }
+}

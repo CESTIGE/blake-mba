@@ -2,3 +2,9 @@
 @media(max-width:900px){.ap-hero-grid{gap:35px}.ap-hero{padding-top:50px}.ap-blueprint{padding:26px}.ap-split{gap:40px}.ap-teacher{gap:35px}.ap-agenda article{grid-template-columns:45px 1fr}.ap-agenda article>strong{grid-column:2;text-align:left}.ap-section-head{gap:30px}.ap-section-head>p{max-width:320px}}
 @media(max-width:680px){.ap-wrap{width:calc(100% - 40px)}.ap-hero-grid,.ap-split,.ap-teacher{grid-template-columns:1fr;gap:36px}.ap-hero{padding:35px 0 50px}.proposal-page h1{font-size:49px}.ap-subtitle{font-size:23px}.ap-intro{font-size:16px}.ap-blueprint{box-shadow:8px 8px 0 #eaf0f7;margin-right:8px}.ap-facts .ap-wrap{grid-template-columns:1fr 1fr;gap:23px;padding:25px 0}.ap-facts .ap-wrap>div{padding-left:15px}.ap-facts .ap-wrap>div:nth-child(3){border:0;padding-left:0}.ap-facts strong{font-size:22px}.ap-facts span{font-size:12px}.ap-section{padding:55px 0}.ap-section-head{display:block}.ap-section-head>p{max-width:none}.ap-deliverables{grid-template-columns:1fr;gap:27px}.ap-agenda article{gap:12px;grid-template-columns:38px 1fr}.ap-step{font-size:25px}.ap-example{padding:20px}.ap-teacher{gap:25px}.ap-format dl>div{grid-template-columns:70px 1fr;gap:14px}.ap-actions{gap:20px}.ap-faq summary{font-size:16px}.proposal-page .header-actions>.button{font-size:12px;padding:10px 12px}.ap-cta .button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.ap-text-link { display: inline-flex; align-items: center; min-height: 28px; }
+@media (max-width: 767px) {
+  .ap-blueprint-top, .ap-path span, .ap-blueprint-note, .ap-agenda small { font-size: 12px; }
+  .ap-blueprint-top { flex-wrap: wrap; row-gap: 6px; }
+}

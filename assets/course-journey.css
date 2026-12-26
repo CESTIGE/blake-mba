@@ -168,3 +168,42 @@ body[data-page="courses"] main>section[id] { scroll-margin-top:calc(90px + var(-
 }
 
 .course-row-photo img{object-position:center 35%}
+
+.directory-help { min-height: 28px; }
+.quiet-link, .teaching-archive-item a, .contact-actions > a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+@media (max-width: 767px) {
+  .journey-kicker, .journey-kicker span, .journey-caption, .section-kicker,
+  .course-directory-filters button span, .course-directory-count, .directory-result-head > span,
+  .course-row-label > span:first-child, .course-row-footer, .course-row-footer > span,
+  .course-directory-row .course-row-photo figcaption, .directory-footnote,
+  .evidence-photo figcaption, .learning-method span, .learning-method small,
+  .partner-heading > span, .evidence-partners li > span:last-child,
+  .course-program-grid span, .course-program-grid small {
+    font-size: 12px;
+  }
+
+  .course-status, .contact-actions .contact-back { font-size: 12px !important; }
+  .course-row-label, .directory-result-head { flex-wrap: wrap; row-gap: 6px; }
+  .learning-method li, .evidence-partners li { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 760px) {
+  .journey-intro { gap: 10px; }
+  .journey-intro > div:first-child { min-width: 0; }
+  /* Six characters beside the 108px link, with 36px gutters and a 10px gap. */
+  .journey-intro h1 { font-size: min(35px, calc((100vw - 154px) / 6)); }
+  .journey-kicker { letter-spacing: .04em; }
+  .journey-kicker span { display: inline-block; }
+  .journey-summary { width: 108px; }
+  .journey-skip { gap: 5px; font-size: 12px; }
+  .stage-number { font-size: 12px; }
+}
+
+@media (min-width: 761px) and (max-width: 767px) {
+  .stage-bridge { font-size: 12px; white-space: normal; text-wrap: balance; }
+}

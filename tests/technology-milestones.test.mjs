@@ -33,7 +33,7 @@ test("technology milestones remains a standalone unindexed showcase", () => {
   const html = read("technology-milestones/index.html");
   assert.doesNotMatch(sitemap, /technology-milestones/);
   assert.doesNotMatch(siteJs, /technology-milestones/);
-  assert.match(html, /technology-milestones\.css\?v=20260827elonspotlight1/);
+  assert.match(html, /technology-milestones\.css\?v=20261226a/);
 });
 
 test("dividend state updates the panel, accessibility state and visible label", async () => {

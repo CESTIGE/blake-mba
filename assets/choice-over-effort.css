@@ -1009,7 +1009,7 @@ input {
 
 .diagnosis-list input {
   width: 22px;
-  height: 22px;
+  min-height: 28px;
   margin: 0;
   accent-color: var(--coral);
 }
@@ -1903,7 +1903,7 @@ input {
   .diagnosis-copy h2,
   .ai-copy h2,
   .register-section h2 {
-    font-size: 40px;
+    font-size: min(10vw, 40px);
   }
 
   .story-timeline h3 {
@@ -1939,7 +1939,7 @@ input {
   }
 
   .diagnosis-list label {
-    min-height: 0;
+    min-height: 32px;
     padding: 16px;
   }
 
@@ -2099,4 +2099,34 @@ input {
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+@media (max-width: 767px) {
+  .proposal-bar, .brand small, .main-nav .site-nav-copy small, .header-cta,
+  .eyebrow, .hero-audience li, .hero-facts dd, .hero-course-card figcaption,
+  .hero-course-card figcaption span, .hero-artifact-note, .hero-method-heading p,
+  .hero-method-steps small, .story-timeline > li > span, .story-timeline small,
+  .story-artifact figcaption, .diagnosis-result-score > span, .module-total,
+  .module-card > div span, .module-card small, .module-output, .method-card-body > span,
+  .ai-artifact figcaption, .output-card-heading p, .output-card-heading span,
+  .output-preview span, .launch-card figcaption span, .fit-card > span,
+  .register-actions small, .site-footer p, .footer-nav a {
+    font-size: 12px;
+  }
+
+  .site-header { column-gap: 12px; }
+  .hero-facts div { padding-inline: 6px; }
+  .hero-method-steps small { overflow-wrap: anywhere; }
+  .output-card-heading { flex-wrap: wrap; row-gap: 6px; }
+  .footer-nav a, .diagnosis-list input { min-height: 32px; }
 }

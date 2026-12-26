@@ -34,7 +34,7 @@ test("every business card offers the same complete contact and sharing actions",
     assert.match(html, /data-share-card/, page);
     assert.match(html, /data-copy-card/, page);
     assert.match(html, /data-card-status[^>]*aria-live="polite"/, page);
-    assert.match(html, /\/assets\/business-card\.css\?v=20260830card1/, page);
+    assert.match(html, /\/assets\/business-card\.css\?v=20261226a/, page);
     assert.match(html, /\/assets\/business-card\.js\?v=20260830card1/, page);
     assert.doesNotMatch(html, /\/assets\/analytics\.js/, `${page} should open without a consent overlay`);
 

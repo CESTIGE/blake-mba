@@ -1,0 +1,125 @@
+import assert from "node:assert/strict";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import test from "node:test";
+import { apply, routeFor } from "../scripts/page-publication.mjs";
+import { attribute, htmlFiles, projectRoot, read } from "./helpers/site-files.mjs";
+
+const origin = "https://blake.mba";
+const config = JSON.parse(read("config/page-publication.json"));
+const files = htmlFiles();
+
+function metadata(html) {
+  const head = html.split(/<\/head>/i, 1)[0];
+  const tags = head.match(/<meta\b[^>]*>/gi) ?? [];
+  return Object.fromEntries(tags.map(tag => [
+    attribute(tag, "property") ?? attribute(tag, "name"), attribute(tag, "content"),
+  ]));
+}
+
+const indexable = files.filter(file =>
+  config.pages[routeFor(file)] !== false && !/\bnoindex\b/i.test(metadata(read(file)).robots),
+);
+
+test("published sitemap lists every indexable URL exactly once and excludes paused routes", t => {
+  const root = mkdtempSync(join(tmpdir(), "search-metadata-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const file of [...files, "sitemap.xml"]) {
+    const target = join(root, file);
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(join(projectRoot, file), target);
+  }
+  apply(root, config, files, "test");
+  const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(urls.sort(), indexable.map(file => origin + routeFor(file)).sort());
+});
+
+test("indexable pages have complete social metadata and local raster images", () => {
+  const signatures = {
+    png: /^89504e470d0a1a0a/,
+    jpg: /^ffd8ff/,
+    jpeg: /^ffd8ff/,
+    webp: /^52494646.{8}57454250/,
+    gif: /^47494638(37|39)61/,
+    avif: /^.{8}6674797061766966/,
+  };
+  for (const file of indexable) {
+    const meta = metadata(read(file));
+    for (const key of ["og:type", "og:title", "og:description", "og:image"]) {
+      assert.ok(meta[key]?.trim(), file + " " + key);
+    }
+    assert.equal(meta["og:url"], origin + routeFor(file), file);
+    assert.equal(meta["twitter:card"], "summary_large_image", file);
+    const url = new URL(meta["og:image"]);
+    assert.equal(url.origin, origin, file);
+    const path = decodeURIComponent(url.pathname);
+    const signature = signatures[path.split(".").pop().toLowerCase()];
+    assert.ok(signature, file + " needs a raster image: " + path);
+    const bytes = readFileSync(join(projectRoot, path));
+    assert.match(bytes.subarray(0, 12).toString("hex"), signature, file + " " + path);
+  }
+});
+
+test("all JSON-LD parses and published articles and courses have one entity and breadcrumb", () => {
+  for (const file of files) {
+    const blocks = [];
+    for (const [, tag, content] of read(file).matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)) {
+      if (attribute(tag, "type") !== "application/ld+json") continue;
+      assert.doesNotThrow(() => blocks.push(JSON.parse(content)), file);
+    }
+    if (!indexable.includes(file)) continue;
+    const route = routeFor(file);
+    const one = type => {
+      const matches = blocks.filter(block => block["@type"] === type);
+      assert.equal(matches.length, 1, file + " " + type);
+      return matches[0];
+    };
+    if (route === "/") {
+      assert.equal(one("WebSite").url, origin + "/");
+      assert.equal(one("Person").name, "William Blake Huang");
+    }
+    if (!/^\/(articles|courses)\/[^/]+\/$/.test(route)) continue;
+    const article = route.startsWith("/articles/");
+    const entity = one(article ? "Article" : "Course");
+    assert.equal(article ? entity.mainEntityOfPage : entity.url, origin + route, file);
+    if (!article) {
+      assert.ok(entity.name && entity.description && entity.provider?.name, file);
+      assert.equal(entity.provider["@type"], route === "/courses/ai-work-productivity/" ? "Organization" : "Person", file);
+    }
+    const items = one("BreadcrumbList").itemListElement;
+    assert.deepEqual(items.map(item => [item.position, item.name, item.item]), [
+      [1, "首頁", origin + "/"],
+      [2, article ? "看觀點" : "課程總覽", origin + (article ? "/insights/" : "/courses/")],
+      [3, article ? entity.headline : entity.name, origin + route],
+    ], file);
+  }
+});
+
+test("Claude Code cover uses the same artwork and alt text across article, archive and social cards", () => {
+  const html = read("articles/claude-code-12-tips/index.html");
+  const meta = metadata(html);
+  const entry = JSON.parse(read("content/articles.json")).find(item => item.slug === "claude-code-12-tips");
+  assert.equal(entry.image, "/assets/claude-code-12-tips.webp");
+  assert.equal(entry.alt, "12 招，先學 4 招：說目標不說步驟、敢給大任務、叫它自己驗證、看不懂就叫它畫給你看");
+  const hero = html.match(/<figure class="media-card token-cover">\s*(<img\b[^>]*>)/)?.[1];
+  const card = read("insights/index.html").match(/<img\b[^>]*data-featured-image[^>]*>/)?.[0];
+  for (const image of [hero, card]) {
+    assert.ok(image);
+    assert.equal(attribute(image, "src"), entry.image);
+    assert.equal(attribute(image, "alt"), entry.alt);
+    assert.equal(attribute(image, "width"), "1600");
+    assert.equal(attribute(image, "height"), "900");
+  }
+  const jpg = origin + "/assets/claude-code-12-tips.jpg";
+  for (const key of ["og:image", "twitter:image"]) {
+    assert.equal(meta[key], jpg);
+    assert.equal(meta[key + ":alt"], entry.alt);
+  }
+  assert.equal(meta["og:image:width"], "1600");
+  assert.equal(meta["og:image:height"], "900");
+  const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(article.image, jpg);
+  assert.equal(article.description, meta.description);
+});

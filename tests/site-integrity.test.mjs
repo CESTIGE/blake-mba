@@ -17,6 +17,7 @@ const formPages = [
 
 const indexedPages = new Map([
   ["https://blake.mba/", "index.html"],
+  ["https://blake.mba/agi-levels/", "agi-levels/index.html"],
   ["https://blake.mba/ai-action-lab/", "ai-action-lab/index.html"],
   ["https://blake.mba/ai-transform/", "ai-transform/index.html"],
   ["https://blake.mba/book/", "book/index.html"],
@@ -208,11 +209,27 @@ test("changed frontend assets use current cache keys", () => {
     );
   }
 
+  const updatedStyles = new Set([
+    "agi-levels", "ai-action-proposal", "ai-future-of-work", "ai-transform", "article-editorial",
+    "business-card", "choice-over-effort", "codex-enterprise", "contact-blake", "course-journey",
+    "courses-editorial", "deck", "enterprise-ai-change", "paged-sections", "resources-editorial",
+    "social-wall", "styles", "survey", "technology-milestones",
+  ]);
+  const referencedStyles = new Set();
   for (const page of htmlFiles()) {
     const html = read(page);
     assert.doesNotMatch(html, /analytics-consent|analytics-settings|analytics\.css|僅使用必要功能/, page);
-    for (const match of html.matchAll(/\/assets\/(?:analytics\.js|(?:courses-editorial|enterprise-ai-change)\.css)([^"']*)/g)) {
+    for (const match of html.matchAll(/\/assets\/analytics\.js([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215nobanner1", page);
+    }
+    for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
+      const href = attribute(tag, "href");
+      if (!href) continue;
+      const url = new URL(href, `https://blake.mba/${page}`);
+      const name = url.pathname.match(/^\/assets\/([\w-]+)\.css$/)?.[1];
+      if (url.origin !== "https://blake.mba" || !updatedStyles.has(name)) continue;
+      assert.equal(url.search, "?v=20261226a", `${page} — ${href}`);
+      referencedStyles.add(name);
     }
     for (const match of html.matchAll(/\/assets\/who-is-blake\.css([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215slides8", page);
@@ -221,14 +238,15 @@ test("changed frontend assets use current cache keys", () => {
       assert.equal(match[1], "?v=20261215slides8", page);
     }
   }
+  assert.deepEqual(referencedStyles, updatedStyles);
   assert.match(read("assets/teaching-explorer.js"), /fetch\('\/assets\/teaching-explorer-data\.json\?v=20261215home1'\)/);
   assert.match(
     read("ai-transform/index.html"),
-    /\/assets\/ai-transform\.css\?v=20260905workshop1/,
+    /\/assets\/ai-transform\.css\?v=20261226a/,
   );
   assert.match(
     read("courses/choice-over-effort/index.html"),
-    /\/assets\/choice-over-effort\.css\?v=20260820contrast1/,
+    /\/assets\/choice-over-effort\.css\?v=20261226a/,
   );
 });
 

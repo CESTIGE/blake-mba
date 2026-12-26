@@ -648,3 +648,15 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+
+input[type="checkbox"] { min-height: 28px; margin-top: -2px; }
+
+@media (max-width: 767px) {
+  input[type="checkbox"] { min-height: 32px; margin-top: -4px; }
+  .survey-brand-text span:last-child, .survey-eyebrow, .survey-side-note span,
+  .survey-form-heading span, .survey-question legend span { font-size: 12px; }
+}
