@@ -116,7 +116,7 @@ test("survey page exposes the approved accessible contract", () => {
   assert.match(html, /data-survey-status[^>]*aria-live="polite"/);
   assert.match(html, /data-survey-success/);
   assert.match(html, /name="website"[^>]*tabindex="-1"/);
-  assert.match(html, /\/assets\/survey\.css\?v=20261226a/);
+  assert.match(html, /\/assets\/survey\.css\?v=20261226c/);
   assert.match(html, /\/assets\/survey\.js\?v=20260901survey1/);
 });
 
@@ -152,7 +152,7 @@ test("survey page preserves exact field names states and standalone boundaries",
   assert.doesNotMatch(html, /assets\/site\.js/);
   assert.doesNotMatch(html, /survey-side-note|WHY THIS EXISTS/);
   assert.match(html, />目前為預覽模式，尚未開放送出</);
-  assert.match(html, /\/assets\/survey\.css\?v=20261226a/);
+  assert.match(html, /\/assets\/survey\.css\?v=20261226c/);
   assert.match(html, /\/assets\/survey\.js\?v=20260901survey1/);
 
   for (const field of [

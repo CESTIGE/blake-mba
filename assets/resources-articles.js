@@ -1,4 +1,4 @@
-import { articleCard, formatDate, publishedArticles } from './insights-archive.js';
+import { articleCard, formatDate, publishedArticles, titleHtml } from './insights-archive.js?v=20261226c';
 
 const taxonomy = ['AI 職涯定位', '選擇重於努力', 'OGSM 人生策略', 'AI 工作流', '創業實戰'];
 const state = { articles: [], filter: 'all', year: 'all', sort: 'newest' };
@@ -70,7 +70,7 @@ function renderFeatured() {
   const image = document.querySelector('[data-featured-image]');
   image.src = article.image;
   image.alt = article.alt;
-  document.querySelector('[data-featured-title]').textContent = article.title;
+  document.querySelector('[data-featured-title]').innerHTML = titleHtml(article.title);
   document.querySelector('[data-featured-excerpt]').textContent = article.excerpt;
   const date = document.querySelector('[data-featured-date]');
   date.dateTime = article.date;

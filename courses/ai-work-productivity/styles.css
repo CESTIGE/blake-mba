@@ -1911,3 +1911,10 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+
+h1, h2, h3 {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}

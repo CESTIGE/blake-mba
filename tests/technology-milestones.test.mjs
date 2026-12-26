@@ -33,7 +33,7 @@ test("technology milestones remains a standalone unindexed showcase", () => {
   const html = read("technology-milestones/index.html");
   assert.doesNotMatch(sitemap, /technology-milestones/);
   assert.doesNotMatch(siteJs, /technology-milestones/);
-  assert.match(html, /technology-milestones\.css\?v=20261226a/);
+  assert.match(html, /technology-milestones\.css\?v=20261226c/);
 });
 
 test("dividend state updates the panel, accessibility state and visible label", async () => {
@@ -95,7 +95,7 @@ test("Elon Musk has an independent sourced event card after the ten-era timeline
   assert.match(spotlight, /Dragon/);
   assert.match(spotlight, /Starlink/);
   assert.match(spotlight, /Grok/);
-  assert.match(spotlight, /https:\/\/(?:new\.)?spacex\.com\/mission/);
+  assert.match(spotlight, /https:\/\/(?:www\.)?spacex\.com\/mission/);
   assert.match(spotlight, /https:\/\/x\.ai\/news\/grok/);
   assert.match(spotlight, /aria-controls="dividend-elon"/);
   assert.match(spotlight, /基礎設施紅利/);

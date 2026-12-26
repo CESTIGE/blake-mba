@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { articleCard, publishedArticles } from '../assets/insights-archive.js';
+import { wrapHeadings } from './heading-breaks.mjs';
+import { apply, routeFor } from './page-publication.mjs';
 
 export const BUILD_EXCLUSIONS = [
   'config', 'scripts', 'tests', 'docs', 'tools/page-status',
@@ -34,6 +36,16 @@ function buildStaticSite() {
   const archive = execFileSync('git', ['archive', 'HEAD'], { maxBuffer: 512 * 1024 * 1024 });
   execFileSync('tar', ['-x', '-C', output], { input: archive });
 
+  const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const files = execFileSync('git', ['ls-files', '*.html'], { encoding: 'utf8' }).trim().split('\n');
+  preparePages(output, files, endpoint, process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || commit);
+
+  for (const relativePath of excludedPaths(output)) {
+    fs.rmSync(path.join(output, relativePath), { recursive: true, force: true });
+  }
+}
+
+export function preparePages(output, files, endpoint, commit) {
   const surveyPath = path.join(output, 'survey/index.html');
   const surveySource = fs.readFileSync(surveyPath, 'utf8');
   const marker = 'data-survey-endpoint=""';
@@ -55,14 +67,19 @@ function buildStaticSite() {
   const cards = publishedArticles(articleData).map(articleCard).join('');
   fs.writeFileSync(insightsPath, insightsSource.replace(archiveMarker, () => cards));
 
-  const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-  execFileSync(process.execPath, ['scripts/page-publication.mjs', output], {
-    env: { ...process.env, GITHUB_SHA: process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || commit },
-    stdio: 'inherit',
-  });
-
-  for (const relativePath of excludedPaths(output)) {
-    fs.rmSync(path.join(output, relativePath), { recursive: true, force: true });
+  const config = JSON.parse(fs.readFileSync(path.join(output, 'config/page-publication.json'), 'utf8'));
+  apply(output, config, files, commit);
+  for (const file of files) {
+    const route = routeFor(file);
+    if (route === '/' || config.pages[route] === false) continue;
+    const page = path.join(output, file);
+    const source = fs.readFileSync(page, 'utf8');
+    let html = wrapHeadings(source);
+    // The subsidy page uses inline CSS only, with no site stylesheet.
+    if (route === '/ai-enterprise/') {
+      html = html.replace('</head>', '<style>h1, h2, h3 { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }</style></head>');
+    }
+    if (html !== source) fs.writeFileSync(page, html);
   }
 }
 

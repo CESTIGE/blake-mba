@@ -539,7 +539,12 @@ button:focus-visible { outline: 3px solid var(--milestone-coral); outline-offset
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
 
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
 p { text-wrap: pretty; }
 
 

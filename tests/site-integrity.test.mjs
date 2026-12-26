@@ -250,11 +250,16 @@ test("changed frontend assets use current cache keys", () => {
     );
   }
 
+  assert.match(read("insights/index.html"), /resources-articles\.js\?v=20261226c"/);
+  assert.match(read("assets/resources-articles.js"), /insights-archive\.js\?v=20261226c'/);
+  const headingStyles = new Set([
+    "ai-future-of-work", "ai-transform", "article-editorial", "business-card",
+    "choice-over-effort", "codex-enterprise", "course-journey", "deck",
+    "resources-editorial", "social-wall", "styles", "survey", "technology-milestones",
+  ]);
   const updatedStyles = new Set([
-    "agi-levels", "ai-action-proposal", "ai-future-of-work", "ai-transform", "article-editorial",
-    "business-card", "choice-over-effort", "codex-enterprise", "contact-blake", "course-journey",
-    "courses-editorial", "deck", "enterprise-ai-change", "paged-sections", "resources-editorial",
-    "social-wall", "styles", "survey", "technology-milestones",
+    ...headingStyles, "agi-levels", "ai-action-proposal", "contact-blake",
+    "courses-editorial", "enterprise-ai-change", "paged-sections",
   ]);
   const referencedStyles = new Set();
   for (const page of htmlFiles()) {
@@ -269,7 +274,7 @@ test("changed frontend assets use current cache keys", () => {
       const url = new URL(href, `https://blake.mba/${page}`);
       const name = url.pathname.match(/^\/assets\/([\w-]+)\.css$/)?.[1];
       if (url.origin !== "https://blake.mba" || !updatedStyles.has(name)) continue;
-      assert.equal(url.search, "?v=20261226a", `${page} — ${href}`);
+      assert.equal(url.search, headingStyles.has(name) ? "?v=20261226c" : "?v=20261226a", `${page} — ${href}`);
       referencedStyles.add(name);
     }
     for (const match of html.matchAll(/\/assets\/who-is-blake\.css([^"']*)/g)) {
@@ -283,11 +288,11 @@ test("changed frontend assets use current cache keys", () => {
   assert.match(read("assets/teaching-explorer.js"), /fetch\('\/assets\/teaching-explorer-data\.json\?v=20261215home1'\)/);
   assert.match(
     read("ai-transform/index.html"),
-    /\/assets\/ai-transform\.css\?v=20261226a/,
+    /\/assets\/ai-transform\.css\?v=20261226c/,
   );
   assert.match(
     read("courses/choice-over-effort/index.html"),
-    /\/assets\/choice-over-effort\.css\?v=20261226a/,
+    /\/assets\/choice-over-effort\.css\?v=20261226c/,
   );
 });
 
@@ -387,4 +392,18 @@ test("homepage actions lead to contact and courses, and the opinion article reta
   assert.match(contact, /日期和人數可以之後再談/);
   assert.match(contact, /id="contact-form"/);
   assert.match(contact, /<option>企業內訓<\/option>/);
+});
+
+test("in-page images use local paths and published covers match the archive", () => {
+  for (const file of htmlFiles()) {
+    for (const image of read(file).match(/<img\b[^>]*>/gi) ?? []) {
+      assert.doesNotMatch(attribute(image, "src") ?? "", /^https:\/\/blake\.mba\//i, file);
+    }
+  }
+  for (const article of publishedArticles(JSON.parse(read("content/articles.json")))) {
+    const page = article.url.slice(1) + "index.html";
+    const cover = read(page).match(/<img\b[^>]*>/i)?.[0];
+    assert.match(article.image, /^\/assets\//, page);
+    assert.equal(attribute(cover, "src"), article.image, page);
+  }
 });

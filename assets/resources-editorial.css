@@ -182,7 +182,12 @@ footer > a:last-child { color: var(--coral); }
   *, *::before, *::after { transition: none !important; }
 }
 
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
 p { text-wrap: pretty; }
 
 

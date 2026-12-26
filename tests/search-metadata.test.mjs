@@ -97,12 +97,13 @@ test("all JSON-LD parses and published articles and courses have one entity and 
   }
 });
 
-test("Claude Code cover uses the same artwork and alt text across article, archive and social cards", () => {
+test("Claude Code cover shares the on-page alt while preserving social metadata", () => {
   const html = read("articles/claude-code-12-tips/index.html");
   const meta = metadata(html);
   const entry = JSON.parse(read("content/articles.json")).find(item => item.slug === "claude-code-12-tips");
   assert.equal(entry.image, "/assets/claude-code-12-tips.webp");
-  assert.equal(entry.alt, "12 招，先學 4 招：說目標不說步驟、敢給大任務、叫它自己驗證、看不懂就叫它畫給你看");
+  assert.equal(entry.alt, "12 招，先學 4 招：不會寫程式，也能今天就用");
+  const socialAlt = "12 招，先學 4 招：說目標不說步驟、敢給大任務、叫它自己驗證、看不懂就叫它畫給你看";
   const hero = html.match(/<figure class="media-card token-cover">\s*(<img\b[^>]*>)/)?.[1];
   const card = read("insights/index.html").match(/<img\b[^>]*data-featured-image[^>]*>/)?.[0];
   for (const image of [hero, card]) {
@@ -115,7 +116,7 @@ test("Claude Code cover uses the same artwork and alt text across article, archi
   const jpg = origin + "/assets/claude-code-12-tips.jpg";
   for (const key of ["og:image", "twitter:image"]) {
     assert.equal(meta[key], jpg);
-    assert.equal(meta[key + ":alt"], entry.alt);
+    assert.equal(meta[key + ":alt"], socialAlt);
   }
   assert.equal(meta["og:image:width"], "1600");
   assert.equal(meta["og:image:height"], "900");

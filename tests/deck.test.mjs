@@ -131,7 +131,7 @@ test("DECK metadata and asset cache keys stay synchronized", () => {
   const cssKey = html.match(/deck\.css\?v=([^"']+)/)?.[1];
   const jsKey = html.match(/deck\.js\?v=([^"']+)/)?.[1];
 
-  assert.equal(cssKey, "20261226a");
+  assert.equal(cssKey, "20261226c");
   assert.equal(jsKey, "20260830c");
   assert.match(html, /<meta property="og:title"/);
   assert.match(html, /<meta property="og:description"/);

@@ -18,7 +18,12 @@
 
 @media(min-width:801px){.ae-teacher-photo{max-width:560px}}
 
-.ae-course h3 { text-wrap: balance; }
+h1, h2, h3 {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
 .ae-course p { text-wrap: pretty; }
 .ae-text-link, .ae-showcase a, .ae-footer nav a {
   display: inline-flex;

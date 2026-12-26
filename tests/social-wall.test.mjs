@@ -155,7 +155,7 @@ test("social route opens directly on the complete post wall", () => {
   assert.match(html, /<main[^>]*>\s*<section class="social-feed"/s);
   assert.match(html, /<h1 id="feed-title">全部貼文<\/h1>/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
-  assert.match(html, /social-wall\.css\?v=20261226a/);
+  assert.match(html, /social-wall\.css\?v=20261226c/);
   assert.match(html, /social-wall\.js\?v=20261226a/);
   assert.match(html, /data-feed-error hidden>\s*<a href="https:\/\/www\.instagram\.com\/williamblakehuang\/" target="_blank" rel="noopener noreferrer">前往 Instagram ↗<\/a>\s*<\/div>/);
   assert.doesNotMatch(html, /貼文暫時載入不了/);
