@@ -11,7 +11,7 @@ const segmenter = typeof globalThis.Intl?.Segmenter === 'function'
 // ICU may separate a unit, hyphenated name or HTML reference into several
 // segments. Keep the original spelling (including spaces) for these tokens.
 const reference = /&(?:#\d+|#x[\da-f]+|[a-z]\w*);/;
-const quantity = /(?:[\d０-９]+(?:[.,][\d０-９]+)*|[一二三四五六七八九十百]+)\s*(?:小時|分鐘|分(?!之)|萬元|秒鐘|個月|件事|堂課|[招天秒名人個項步堂場次週年月日頁件套種張份本家倍萬元歲%％])/;
+const quantity = /(?:[\d０-９]+(?:[.,][\d０-９]+)*|[一二三四五六七八九十百]+)\s*(?:小時|分鐘|分(?!之)|萬元|秒鐘|個月|件事|堂課|[招天秒名人個台項步堂場次週年月日頁件套種張份本家倍萬元歲%％])/;
 const english = /[a-z][a-z\d]*(?:[.\-_'’][a-z\d]+)*/;
 // Terms ICU splits inconsistently in the article and course titles.
 const terms = /Claude Code|i狂人|賈伯斯|正職|員工|職涯|職缺|第一性|下一篇|客服|內訓|客製化|點餐|之父|的是|機器人|高暴露|高風險|吃到飽|逐題|提示詞|客群|桌位|購物車|斷網|這堂課|這門課|告訴我|你最想|課上完|是不是|三到五年|第一輪|待確認|接不上|選、用、育、留/;

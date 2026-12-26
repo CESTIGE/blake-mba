@@ -23,6 +23,8 @@ test('Chinese words, particles and punctuation keep their neighbours', () => {
     '學習了｜工作｜方法',
     '4 招、｜12 招、｜90 天、｜60 秒',
     '4招、｜12招、｜90天、｜60秒',
+    '400 台｜機器人',
+    '其他 ｜399 台｜有沒有｜必要',
     'Claude Code ｜與 GPT-4.1',
     '處理｜三分之二｜客服｜對話，',
   ]) {
@@ -116,7 +118,12 @@ test('built headings match source byte for byte except wbr, including archive ca
       assert.ok(html.includes(articles.map(articleCard).join('')));
       assert.ok(html.includes('<h2 data-featured-title>' + titleHtml(articles[0].title) + '</h2>'));
     }
-    assert.deepEqual(headings(html).map(strip), headings(source), file);
+    const original = headings(source);
+    const built = headings(html);
+    assert.deepEqual(built.map(strip), original.map(strip), file);
+    original.forEach((heading, index) => {
+      if (heading.includes('<wbr>')) assert.equal(built[index], heading, file);
+    });
     if (route === '/') {
       assert.doesNotMatch(html, /<wbr>/);
       continue;

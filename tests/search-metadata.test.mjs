@@ -163,14 +163,11 @@ test("Claude Code cover shares the on-page alt while preserving social metadata"
   assert.equal(entry.alt, "12 招，先學 4 招：不會寫程式，也能今天就用");
   const socialAlt = "12 招，先學 4 招：說目標不說步驟、敢給大任務、叫它自己驗證、看不懂就叫它畫給你看";
   const hero = html.match(/<figure class="media-card token-cover">\s*(<img\b[^>]*>)/)?.[1];
-  const card = read("insights/index.html").match(/<img\b[^>]*data-featured-image[^>]*>/)?.[0];
-  for (const image of [hero, card]) {
-    assert.ok(image);
-    assert.equal(attribute(image, "src"), entry.image);
-    assert.equal(attribute(image, "alt"), entry.alt);
-    assert.equal(attribute(image, "width"), "1600");
-    assert.equal(attribute(image, "height"), "900");
-  }
+  assert.ok(hero);
+  assert.equal(attribute(hero, "src"), entry.image);
+  assert.equal(attribute(hero, "alt"), entry.alt);
+  assert.equal(attribute(hero, "width"), "1600");
+  assert.equal(attribute(hero, "height"), "900");
   const jpg = origin + "/assets/claude-code-12-tips.jpg";
   for (const key of ["og:image", "twitter:image"]) {
     assert.equal(meta[key], jpg);
@@ -181,4 +178,15 @@ test("Claude Code cover shares the on-page alt while preserving social metadata"
   const article = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(article.image, jpg);
   assert.equal(article.description, meta.description);
+});
+
+test("insights featured cover matches the featured entry in articles.json", () => {
+  const featured = JSON.parse(read("content/articles.json")).find(item => item.featured === true);
+  assert.ok(featured, "Expected a featured article in articles.json");
+  const card = read("insights/index.html").match(/<img\b[^>]*data-featured-image[^>]*>/)?.[0];
+  assert.ok(card);
+  assert.equal(attribute(card, "src"), featured.image);
+  assert.equal(attribute(card, "alt"), featured.alt);
+  assert.equal(attribute(card, "width"), String(featured.imageWidth ?? 1600));
+  assert.equal(attribute(card, "height"), String(featured.imageHeight ?? 900));
 });

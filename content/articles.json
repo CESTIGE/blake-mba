@@ -1,5 +1,24 @@
 [
   {
+    "title": "我以為這是特斯拉，結果我錯了！400 台機器人一起學洗碗，讓我開始思考我們公司是怎麼學習的",
+    "slug": "figure-ai-optimus-company-learning",
+    "url": "/articles/figure-ai-optimus-company-learning/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流",
+      "創業實戰"
+    ],
+    "date": "2026-12-26",
+    "readingTime": "17 分鐘",
+    "excerpt": "如果一台機器人犯了一個錯，其他 399 台有沒有必要再犯一次？我們公司裡一個人學會的事情，能不能變成全公司的能力？",
+    "image": "/assets/covers/figure-ai-optimus-company-learning.webp",
+    "imageWidth": 1460,
+    "imageHeight": 920,
+    "alt": "我以為是特斯拉，結果我錯了。Figure AI 與 Tesla Optimus",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "Claude Code 之父的 12 招，不會寫程式的人先學這 4 招",
     "slug": "claude-code-12-tips",
     "url": "/articles/claude-code-12-tips/",
@@ -12,7 +31,7 @@
     "excerpt": "Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。",
     "image": "/assets/claude-code-12-tips.webp",
     "alt": "12 招，先學 4 招：不會寫程式，也能今天就用",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {
