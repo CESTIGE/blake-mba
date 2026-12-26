@@ -5,10 +5,11 @@
   --paper: #f3eee5;
   --paper-2: #faf7f1;
   --panel: #ffffff;
-  --muted: #61707a;
+  --muted: #5e6d77;
   --line: rgba(11, 29, 42, 0.16);
   --blue: #3153d8;
   --blue-2: #2038a2;
+  --blue-dark: var(--blue-2);
   --cyan: #a8d9cf;
   --green: #3153d8;
   --career: #3153d8;
@@ -19,6 +20,7 @@
   --startup-soft: #edf4f5;
   --coral: #ff6534;
   --coral-dark: #d9471d;
+  --coral-text: #b83b18;
   --mint: #a8d9cf;
   --shadow: 0 26px 80px rgba(11, 29, 42, 0.14);
   --shadow-hard: 0 28px 90px rgba(3, 15, 24, 0.3);
@@ -74,6 +76,10 @@ body[data-page="startup"] .eyebrow {
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.16em;
+}
+
+.section:not(.ink) .eyebrow {
+  color: var(--coral-text);
 }
 
 body[data-page="courses"] .eyebrow::before,
@@ -209,8 +215,8 @@ body[data-page="courses"] .button.course-primary:hover,
 body[data-page="career"] .button.course-primary:hover,
 body[data-page="startup"] .button.course-primary:hover {
   color: #fff;
-  background: var(--coral-dark);
-  border-color: var(--coral-dark);
+  background: var(--coral-text);
+  border-color: var(--coral-text);
   transform: translateY(-2px);
 }
 
@@ -866,7 +872,7 @@ body[data-page="startup"] .nav-toggle {
 }
 
 .five-step-process .process-step > strong {
-  color: var(--coral);
+  color: var(--coral-text);
 }
 
 body[data-page="courses"] .media-card,
@@ -951,7 +957,7 @@ body[data-page="startup"] .media-card img {
 }
 
 .course-summary-card .summary-label {
-  color: var(--coral-dark);
+  color: var(--coral-text);
 }
 
 .pain-card,
@@ -1005,7 +1011,7 @@ body[data-page="startup"] .media-card img {
 }
 
 .module-card > span {
-  color: var(--coral-dark);
+  color: var(--coral-text);
   letter-spacing: 0.1em;
 }
 

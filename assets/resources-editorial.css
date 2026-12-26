@@ -8,7 +8,7 @@
   --coral: #ff6534;
   --blue: #3153d8;
   --mint: #a8d9cf;
-  --muted: #61707a;
+  --muted: #5e6d77;
   --line: rgba(11, 29, 42, 0.16);
   --max: 1200px;
   --sans: 'Noto Sans TC', sans-serif;
@@ -85,6 +85,7 @@ button, input, select { font: inherit; }
 .featured-copy > p:nth-of-type(2) { color: var(--muted); }
 .featured-copy > a { display: inline-block; color: var(--blue); font-weight: 800; border-bottom: 2px solid currentColor; }
 
+.archive .eyebrow, .filter-bar button:not(.active) small { color: #b83b18; }
 .paper { background: var(--paper); color: var(--ink); }
 .section-heading { display: grid; grid-template-columns: 1.22fr .78fr; align-items: end; gap: 72px; margin-bottom: 52px; }
 .section-heading h2, .closing h2 { font-size: clamp(42px, 5vw, 62px); }

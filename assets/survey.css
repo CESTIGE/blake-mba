@@ -281,9 +281,11 @@ h1 {
   font-weight: 700;
 }
 
+.survey-form-heading span,
 .survey-form-heading i,
-.survey-question em {
-  color: var(--survey-coral);
+.survey-question em,
+.field-error {
+  color: #b83b18;
   font-style: normal;
 }
 
@@ -399,7 +401,8 @@ input[type="checkbox"] {
 
 input::placeholder,
 textarea::placeholder {
-  color: rgba(97, 112, 122, 0.68);
+  color: #586974;
+  opacity: 1;
 }
 
 .field-hint {
@@ -411,7 +414,6 @@ textarea::placeholder {
 .field-error {
   min-height: 1.45em;
   margin: 8px 0 0;
-  color: var(--survey-coral-dark);
   font-size: 13px;
   font-weight: 760;
 }
@@ -452,7 +454,8 @@ textarea::placeholder {
 }
 
 .survey-submit:active {
-  background: var(--survey-coral-dark);
+  background: #b83b18;
+  color: var(--survey-white);
   transform: translateY(1px);
 }
 

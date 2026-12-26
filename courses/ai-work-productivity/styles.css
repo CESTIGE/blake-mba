@@ -15,7 +15,7 @@ body {
 .course-page {
   --ink: #0b1d2a;
   --ink-2: #132e40;
-  --muted: #61707a;
+  --muted: #5e6d77;
   --line: rgba(11, 29, 42, 0.16);
   --soft: #f3eee5;
   --paper: #faf7f1;
@@ -860,7 +860,7 @@ body {
 }
 
 .module-card:nth-child(2) header > span { color: var(--teal); }
-.module-card:nth-child(3) header > span { color: var(--orange); }
+.module-card:nth-child(3) header > span { color: #b83b18; }
 .module-card:nth-child(4) header > span { color: var(--blue); }
 
 .module-card header p {

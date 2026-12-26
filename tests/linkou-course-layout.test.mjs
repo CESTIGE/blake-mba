@@ -9,7 +9,7 @@ const css = course("styles.css");
 const fixedTag = html.match(/<a class="mobile-register"[^>]*>/)?.[0] ?? "";
 
 test("Linkou uses the matching layout and observer revisions", () => {
-  assert.match(html, /href="styles\.css\?v=20261226c"/);
+  assert.match(html, /href="styles\.css\?v=20261226e"/);
   assert.match(html, /src="site\.js\?v=20261226b"/);
 });
 

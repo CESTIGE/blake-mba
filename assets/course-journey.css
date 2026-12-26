@@ -32,11 +32,11 @@ body[data-page="courses"] .stage-copy h2 {display:flex;align-items:center;justif
 .stage-bridge b {display:block;font-size:32px;line-height:1.4;letter-spacing:8px;font-weight:300;color:#6f909f;}
 .journey-caption {border-top:1px solid #ffffff20;display:flex;justify-content:space-between;gap:16px;padding-top:20px;color:#b5c7cf;font-size:12px;}
 .journey-caption p {margin:0;}.journey-caption p:first-child{color:#edf2f3;}.journey-caption p:first-child span{color:#ff986b;margin-right:8px;}.journey-caption p:last-child span{margin-left:12px;}
-.section-kicker {font-size:12px;font-weight:750;color:#98613b;letter-spacing:.08em;margin:0 0 12px;}
+.section-kicker {font-size:12px;font-weight:750;color:#925b35;letter-spacing:.08em;margin:0 0 12px;}
 .course-directory-section {padding:78px 0 72px;scroll-margin-top:85px;}
 .directory-heading {display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:34px;}
 body[data-page="courses"] .directory-heading h2 {font-size:clamp(25px,3vw,36px);line-height:1.4;margin:0;}
-.directory-heading>p {font-size:14px;color:#66757d;line-height:1.8;margin:0;}
+.directory-heading>p {font-size:14px;color:#5d6c74;line-height:1.8;margin:0;}
 .quiet-link {font-size:14px;font-weight:650;display:inline-block;border-bottom:1px solid #acb6ba;padding-bottom:5px;}
 .directory-layout {display:grid;grid-template-columns:195px minmax(0,1fr);gap:54px;align-items:start;}
 .directory-tools {position:sticky;top:100px;}
@@ -45,15 +45,16 @@ body[data-page="courses"] .directory-heading h2 {font-size:clamp(25px,3vw,36px);
 .course-directory-filters button:hover {background:#eeeae3;}
 .course-directory-filters button[aria-pressed="true"] {background:#123443;border-color:#123443;color:#fff;}
 .course-directory-filters button span {font-size:11px;opacity:.8;min-width:20px;text-align:right;}
-.directory-note {font-size:12px;line-height:1.8;color:#677780;margin:27px 14px 16px;}
+.course-directory-filters button:not([aria-pressed="true"]) span {opacity:.9;}
+.directory-note {font-size:12px;line-height:1.8;color:#61717a;margin:27px 14px 16px;}
 .directory-help {font-size:12px;display:block;line-height:1.8;margin-left:14px;max-width:165px;color:#264d64;text-decoration:underline;text-underline-offset:5px;}
 .directory-result-head {display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #b8c4c8;padding-bottom:13px;}
-.directory-result-head>span {font-size:12px;color:#65767f;}
+.directory-result-head>span {font-size:12px;color:#60717a;}
 .course-directory-count {color:#355063;font-size:13px;margin:0;}
 .course-directory-list {border:0;}
 .course-directory-row {position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) 32px;align-items:start;gap:17px;padding:27px 12px 26px 4px;border-bottom:1px solid #d6dcd9;transition:background .18s ease;}
 .course-directory-row:hover {background:#eeeee7;}
-.course-index {font-size:11px!important;padding-top:5px;color:#788c98!important;letter-spacing:.06em;}
+.course-index {font-size:11px!important;padding-top:5px;color:#586c78!important;letter-spacing:.06em;}
 .course-row-label {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px;}
 .course-row-label>span:first-child {font-size:11px;font-weight:700;letter-spacing:.025em;color:#526775;}
 .course-status {display:inline-flex;align-items:center;gap:5px;font-size:10px!important;white-space:nowrap;color:#4c665e!important;}
@@ -62,7 +63,7 @@ body[data-page="courses"] .directory-heading h2 {font-size:clamp(25px,3vw,36px);
 body[data-page="courses"] .course-directory-row h3 {font-size:21px;font-weight:750;line-height:1.5;margin:0 0 6px;letter-spacing:-.02em;}
 .course-directory-row p {font-size:14px;line-height:1.8;color:#546873;margin:0 0 11px;}
 .course-row-footer {font-size:11px;color:#506570;line-height:1.7;}
-.course-row-footer>span {font-size:10px;color:#5d737d;margin-right:6px;}
+.course-row-footer>span {font-size:10px;color:#576d77;margin-right:6px;}
 .course-open {height:32px;width:32px;border:1px solid #c7d1d2;border-radius:50%;display:grid;place-items:center;font-size:20px!important;color:#31546a!important;align-self:center;transition:color .18s,background .18s;}
 .course-directory-row:hover .course-open{color:#fff!important;background:#153b50;border-color:#153b50;}
 .directory-footnote {font-size:12px;line-height:1.8;color:#5b6d74;margin:20px 0 0;}
@@ -70,14 +71,14 @@ body[data-page="courses"] .course-directory-row h3 {font-size:21px;font-weight:7
 .evidence-layout {display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
 .evidence-photo {margin:0;position:relative;}
 .evidence-photo img {width:100%;height:auto;border-radius:6px;}
-.evidence-photo figcaption {font-size:11px;color:#65716e;padding:12px 0 0;}
+.evidence-photo figcaption {font-size:11px;color:#5f6b68;padding:12px 0 0;}
 body[data-page="courses"] .evidence-copy h2 {font-size:clamp(29px,3.5vw,44px);line-height:1.35;margin:0 0 20px;}
 .evidence-copy>p:not(.section-kicker){font-size:15px;color:#51615f;line-height:1.9;max-width:440px;}
 .learning-method {display:flex;list-style:none;padding:0;margin:28px 0;gap:22px;}
 .learning-method li {display:grid;gap:5px;border-left:1px solid #acbcb3;padding-left:14px;}
-.learning-method span {font-size:10px;color:#717d75;}.learning-method strong{font-size:14px;}.learning-method small{font-size:10px;color:#607269;}
+.learning-method span {font-size:10px;color:#5f6b63;}.learning-method strong{font-size:14px;}.learning-method small{font-size:10px;color:#5a6c63;}
 .partner-heading {display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #c5cec5;margin-top:45px;padding-top:25px;}
-.partner-heading p {font-size:12px;margin:0;font-weight:700;}.partner-heading>span{font-size:11px;color:#65756d;}
+.partner-heading p {font-size:12px;margin:0;font-weight:700;}.partner-heading>span{font-size:11px;color:#5c6c64;}
 .evidence-partners {list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .evidence-partners li {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 12px;background:#f8faf4;border:1px solid #dbe1d7;border-radius:4px;min-height:120px;}
 .evidence-partners img{width:125px;height:45px;object-fit:contain;}.evidence-partners li>span:last-child{font-size:11px;color:#526358;text-align:center;}

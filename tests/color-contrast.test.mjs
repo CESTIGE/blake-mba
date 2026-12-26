@@ -9,7 +9,9 @@ function normalizeSelector(selector) {
 }
 
 function parseStylesheet(file) {
-  const css = readFileSync(new URL(`../${file}`, import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const css = readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
+    .replace(/^@import .*;$/gm, "")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
   const rules = new Map();
   let cursor = 0;
 
@@ -253,3 +255,179 @@ for (const contrastCase of cases) {
     );
   });
 }
+
+// Read the actual declaration, including page-scoped tokens and element opacity.
+// Hex backgrounds are axe samples for layered surfaces or a different stylesheet.
+function checkPairs(file, pairs, scope = ":root") {
+  const sheet = stylesheets.get(file) ?? parseStylesheet(file);
+  stylesheets.set(file, sheet);
+  const scoped = sheet.rules.get(scope);
+  assert.ok(scoped, `Missing variable scope ${scope} in ${file}`);
+  const variables = new Map([...sheet.variables, ...scoped]);
+  function color(selector, property) {
+    const value = selector.startsWith("#") ? selector : declaration(sheet, selector, property);
+    return parseColor(value.replace(/\s*!important$/, ""), variables);
+  }
+  for (const [text, surface, minimum = 4.5, opacitySelector = text] of pairs) {
+    test(`${file} — ${text} (${opacitySelector}) on ${surface} meets ${minimum}:1`, () => {
+      const foreground = color(text, "color");
+      const opacity = sheet.rules.get(opacitySelector)?.get("opacity") ?? "1";
+      foreground.alpha *= Number(opacity);
+      const ratio = contrastRatio(foreground, color(surface, "background"));
+      assert.ok(ratio >= minimum, `${text} on ${surface}: ${ratio.toFixed(3)}:1`);
+    });
+  }
+}
+
+checkPairs("assets/styles.css", [
+  [".section.ink .cta-panel .lead", ".cta-panel", 6],
+  [".brand-text span:last-child", "#ebedee", 4.6],
+  [".site-nav a", "#ebedee", 4.6],
+  [".site-nav-copy small", "#ebedee"],
+  [".site-nav-copy small", ".site-nav a:hover"],
+  [".footer .brand-text span:last-child", ".footer"],
+  [".footer .brand-text span:last-child", "#07151f"],
+  [".footer .brand-text span:last-child", "#06131d"],
+]);
+checkPairs("assets/ai-action-proposal.css", [
+  [".ap-step", ".ap-soft"],
+  [".ap-teacher figcaption", declaration(stylesheets.get("assets/styles.css"), ".media-card", "background")],
+], ".proposal-page");
+checkPairs("assets/choice-over-effort.css", [
+  [".output-card li span", ".output-card"],
+  [".output-card-home li span", ".output-card", 4.5, ".output-card li span"],
+  ["body", ".module-card", 4.6, ".module-card small"],
+  [".module-card-featured", ".module-card-featured", 4.6, ".module-card small"],
+  [".module-card-blue", ".module-card-blue", 4.6, ".module-card-blue small"],
+  [".module-card-blue", ".module-card-blue", 4.6, ".module-card-blue .module-output"],
+  [".output-preview span", ".story-section"],
+  [".register-actions small", "#5a3e3c"], // 30% coral over the lighter navy gradient stop
+]);
+const workshop = 'body[data-page="enterprise-workshop"]';
+checkPairs("assets/enterprise-ai-change.css", [
+  [`${workshop} .brand-mark`, `${workshop} .brand-mark`],
+  [`${workshop} .brand-text span:last-child`, "#122130"],
+  [`${workshop} .site-nav-copy small`, "#122130"],
+  [".workshop-eyebrow", ".enterprise-workshop-page"],
+  [".workshop-eyebrow", ".workshop-cases"],
+  [".workshop-eyebrow", ".workshop-sprint"],
+  [".workshop-eyebrow", ".workshop-curriculum"],
+  [".workshop-eyebrow", ".workshop-outcome"],
+  [".barrier-list article > span", ".enterprise-workshop-page"],
+  [".arrangement-steps > li > span", ".workshop-arrangement"],
+  [".case-meta", ".case-card"],
+  [".fit-column > span", ".fit-no"],
+  [".module-meta", ".workshop-module"],
+  [".workshop-module footer span", ".workshop-module", 4.6],
+  [".workshop-button-primary", ".workshop-button-primary"],
+  [".workshop-button-primary", ".workshop-actions .workshop-button-primary:hover"],
+  [".workshop-button-primary", ".workshop-actions .workshop-button-primary:focus-visible"],
+  [".workshop-method-flow li:last-child p", ".workshop-method-flow li:last-child"],
+  [".workshop-module-featured .module-meta", ".workshop-module-featured"],
+  [".workshop-module-featured > p", ".workshop-module-featured"],
+  [".workshop-module-featured footer span", ".workshop-module-featured"],
+  [".workshop-consultation .workshop-eyebrow", ".workshop-consultation"],
+  [".workshop-consultation p:not(.workshop-eyebrow)", ".workshop-consultation"],
+  [".consultation-action small", ".workshop-consultation"],
+  [".consultation-action .workshop-button-primary", ".consultation-action .workshop-button-primary"],
+], workshop);
+
+test("workshop footer and brand share tokens with the header outside main", () => {
+  const html = readFileSync(new URL("../courses/enterprise-ai-change/index.html", import.meta.url), "utf8");
+  assert.match(html, /<body data-page="enterprise-workshop">[\s\S]*<\/main>\s*<footer class="footer workshop-footer">/);
+  const sheet = stylesheets.get("assets/enterprise-ai-change.css");
+  const tokens = sheet.rules.get(workshop);
+  const background = parseColor(declaration(sheet, ".workshop-footer", "background"), tokens);
+  const base = stylesheets.get("assets/styles.css");
+  for (const selector of [".footer a", ".footer p"]) {
+    assert.ok(contrastRatio(parseColor(declaration(base, selector, "color"), base.variables), background) >= 4.5);
+  }
+  assert.equal(declaration(sheet, ".workshop-hero .workshop-eyebrow", "color"), "#ff9b68");
+});
+
+checkPairs("assets/courses-editorial.css", [
+  [".section:not(.ink) .eyebrow", 'body[data-page="courses"] .section.soft'],
+  [".section:not(.ink) .eyebrow", 'body[data-page="courses"]'],
+  [".module-card > span", ".module-card"],
+  [".module-card > strong", ".module-card"],
+  [".course-summary-card .summary-label", ".course-summary-card"],
+  ['body[data-page="courses"] .button.course-primary:hover', 'body[data-page="courses"] .button.course-primary:hover'],
+]);
+checkPairs("assets/course-journey.css", [
+  [".directory-result-head>span", ".course-history-section", 4.6],
+  [".directory-note", ".course-history-section", 4.6],
+  [".course-index", ".course-directory-row:hover", 4.6],
+  [".course-row-footer>span", ".course-directory-row:hover", 4.6],
+  [".directory-heading>p", ".course-programs", 4.6],
+  [".section-kicker", ".teaching-evidence"],
+  [".evidence-photo figcaption", ".teaching-evidence", 4.6],
+  [".learning-method span", ".teaching-evidence", 4.6],
+  [".learning-method small", ".teaching-evidence", 4.6],
+  [".partner-heading>span", ".teaching-evidence", 4.6],
+  ['.course-directory-filters button[aria-pressed="true"]', '.course-directory-filters button[aria-pressed="true"]', 4.5, ".course-directory-filters button span"],
+  [".course-directory-filters button", ".course-directory-filters button:hover", 4.5, '.course-directory-filters button:not([aria-pressed="true"]) span'],
+], 'body[data-page="courses"]');
+checkPairs("courses/ai-work-productivity/styles.css", [
+  [".module-card:nth-child(3) header > span", ".module-card"],
+  [".faq-list details > p", ".faq-section", 4.6],
+], ".course-page");
+checkPairs("assets/agi-levels.css", [
+  [".level-4 a", ".level-4 a"],
+  [".level-4 a", "#c97618"],
+  [".level-3 span", ".level-3 a"],
+  [".levels-intro h2 strong", ".levels-intro"],
+  [".reset-zone button", ".agi-footer"],
+]);
+checkPairs("assets/article-editorial.css", [
+  [".related-heading .eyebrow", ".related-section"],
+  [".related-card small", ".related-card"],
+  [".article-pagination small", "#faf7f3"],
+]);
+checkPairs("assets/resources-editorial.css", [
+  [".archive .eyebrow", ".paper"],
+  [".archive-selects label", ".paper", 4.6],
+  [".filter-bar button:not(.active) small", ".paper"],
+]);
+checkPairs("assets/ai-future-of-work.css", [
+  [".evidence-caution", ".news-film", 4.6],
+  [".cinema-extension", ".cinema-film", 4.6],
+  [".story-page-nav small", "#44484e"], // translucent navy over white
+  [".source-film small", ".source-film", 4.6],
+  [".story-footer p", ".story-footer", 4.6],
+]);
+checkPairs("assets/contact-blake.css", [
+  ['body[data-page="contact"] .site-nav-copy small', "#192a35"],
+]);
+checkPairs("assets/deck.css", [[".deck-synthesis p", ".deck-synthesis", 4.6]]);
+checkPairs("assets/survey.css", [
+  [".survey-form-heading span", ".survey-form"],
+  [".survey-question em", ".survey-form"],
+  [".survey-form-heading i", ".survey-form"],
+  [".field-error", ".survey-form"],
+  ["input::placeholder", "#ffffff"],
+  [".survey-submit:active", ".survey-submit:active"],
+]);
+checkPairs("assets/technology-milestones.css", [
+  [".spotlight-label", "#f3eee5"],
+  [".spotlight-sources", "#f3eee5", 4.6],
+  ['.spotlight-dividend-toggle[aria-expanded="false"] [data-toggle-label]', "#f9f6f1"],
+  ['.dividend-toggle[aria-expanded="true"] [data-toggle-label]', '.dividend-toggle[aria-expanded="true"]'],
+]);
+
+test("mobile navigation and course sections resolve the correct shared tokens", () => {
+  const base = stylesheets.get("assets/styles.css");
+  const courses = stylesheets.get("assets/courses-editorial.css");
+  const variables = new Map([...base.variables, ...courses.variables]);
+  assert.equal(variables.get("--white"), "#ffffff");
+  assert.equal(variables.get("--coral"), "#ff6534");
+  const lead = parseColor(declaration(base, ".lead", "color"), variables);
+  const paper = parseColor(declaration(courses, 'body[data-page="courses"] .section.soft', "background"), variables);
+  assert.ok(contrastRatio(lead, paper) >= 4.6);
+});
+
+test("each course depth graphic has an accessible name and image role", () => {
+  const html = readFileSync(new URL("../courses/codex-enterprise/index.html", import.meta.url), "utf8");
+  const graphics = html.match(/<div\b[^>]*aria-label="實作深度 [^"]+"[^>]*>/g) ?? [];
+  assert.equal(graphics.length, 3);
+  for (const tag of graphics) assert.match(tag, /\brole="img"/);
+});

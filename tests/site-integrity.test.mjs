@@ -252,16 +252,13 @@ test("changed frontend assets use current cache keys", () => {
 
   assert.match(read("insights/index.html"), /resources-articles\.js\?v=20261226c"/);
   assert.match(read("assets/resources-articles.js"), /insights-archive\.js\?v=20261226c'/);
-  const layoutStyles = new Set(["ai-transform", "choice-over-effort"]);
-  const headingStyles = new Set([
-    "ai-future-of-work", "article-editorial", "business-card",
-    "codex-enterprise", "course-journey", "deck",
-    "resources-editorial", "social-wall", "styles", "survey", "technology-milestones",
+  const contrastStyles = new Set([
+    "agi-levels", "ai-action-proposal", "ai-future-of-work", "article-editorial",
+    "choice-over-effort", "contact-blake", "course-journey", "courses-editorial",
+    "deck", "enterprise-ai-change", "resources-editorial", "styles", "survey", "technology-milestones",
   ]);
-  const updatedStyles = new Set([
-    ...layoutStyles, ...headingStyles, "agi-levels", "ai-action-proposal", "contact-blake",
-    "courses-editorial", "enterprise-ai-change", "paged-sections",
-  ]);
+  const headingStyles = new Set(["business-card", "codex-enterprise", "social-wall"]);
+  const updatedStyles = new Set([...contrastStyles, ...headingStyles, "ai-transform", "paged-sections"]);
   const referencedStyles = new Set();
   for (const page of htmlFiles()) {
     const html = read(page);
@@ -275,7 +272,8 @@ test("changed frontend assets use current cache keys", () => {
       const url = new URL(href, `https://blake.mba/${page}`);
       const name = url.pathname.match(/^\/assets\/([\w-]+)\.css$/)?.[1];
       if (url.origin !== "https://blake.mba" || !updatedStyles.has(name)) continue;
-      const version = layoutStyles.has(name) ? "20261226d" : headingStyles.has(name) ? "20261226c" : "20261226a";
+      const version = contrastStyles.has(name) ? "20261226e"
+        : name === "ai-transform" ? "20261226d" : headingStyles.has(name) ? "20261226c" : "20261226a";
       assert.equal(url.search, "?v=" + version, `${page} — ${href}`);
       referencedStyles.add(name);
     }
@@ -294,7 +292,7 @@ test("changed frontend assets use current cache keys", () => {
   );
   assert.match(
     read("courses/choice-over-effort/index.html"),
-    /\/assets\/choice-over-effort\.css\?v=20261226d/,
+    /\/assets\/choice-over-effort\.css\?v=20261226e/,
   );
 });
 

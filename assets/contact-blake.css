@@ -8,7 +8,7 @@
   --contact-coral-dark: #d9471d;
   --contact-blue: #3153d8;
   --contact-mint: #a8d9cf;
-  --contact-muted: #61707a;
+  --contact-muted: #5e6d77;
   --contact-line: rgba(11, 29, 42, 0.16);
   --contact-shadow: 0 30px 90px rgba(3, 14, 22, 0.28);
 }
@@ -46,11 +46,16 @@ body[data-page="contact"] .brand-text span:last-child {
   letter-spacing: 0.18em;
 }
 
+body[data-page="contact"] .site-nav-copy small {
+  color: var(--contact-mint);
+}
+
 body[data-page="contact"] .site-nav a {
   color: rgba(255, 255, 255, 0.68);
 }
 
 body[data-page="contact"] .site-nav a:hover,
+body[data-page="contact"] .site-nav a.is-active,
 body[data-page="contact"] .site-nav a[aria-current="page"] {
   color: var(--contact-white);
   background: rgba(255, 255, 255, 0.08);
@@ -343,7 +348,8 @@ body[data-page="contact"] .button.primary:hover {
 
 .contact-form .field input::placeholder,
 .contact-form .field textarea::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.65);
+  opacity: 1;
 }
 
 .contact-form .field textarea {

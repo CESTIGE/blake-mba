@@ -1,9 +1,14 @@
-.enterprise-workshop-page {
+body[data-page="enterprise-workshop"] {
   --workshop-ink: #10253f;
   --workshop-ink-deep: #081827;
   --workshop-paper: #f4efe5;
   --workshop-orange: #e8682a;
+  --workshop-orange-text: #b83b18;
+  --workshop-orange-fill: #bf4a19;
   --workshop-blue: #dce9f1;
+}
+
+.enterprise-workshop-page {
   color: var(--workshop-ink);
   background: var(--workshop-paper);
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
@@ -20,6 +25,15 @@ body[data-page="enterprise-workshop"] .site-header {
 body[data-page="enterprise-workshop"] .brand,
 body[data-page="enterprise-workshop"] .site-nav a {
   color: #fff;
+}
+
+body[data-page="enterprise-workshop"] .brand-text span:last-child,
+body[data-page="enterprise-workshop"] .site-nav-copy small {
+  color: var(--workshop-blue);
+}
+
+body[data-page="enterprise-workshop"] .site-nav a:is(:hover, :focus-visible, .is-active, [aria-current="page"]) {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 body[data-page="enterprise-workshop"] .brand-mark {
@@ -62,10 +76,18 @@ body[data-page="enterprise-workshop"] .brand-mark {
 
 .workshop-eyebrow {
   margin: 0 0 22px;
-  color: #ff9b68;
+  color: var(--workshop-orange-text);
   font-size: 12px;
   font-weight: 850;
   letter-spacing: 0.15em;
+}
+
+.workshop-hero .workshop-eyebrow,
+.workshop-fde .workshop-eyebrow,
+.workshop-method .workshop-eyebrow,
+.workshop-output-section .workshop-eyebrow,
+.workshop-instructor .workshop-eyebrow {
+  color: #ff9b68;
 }
 
 .workshop-course-name {
@@ -130,8 +152,14 @@ body[data-page="enterprise-workshop"] .brand-mark {
 
 .workshop-button-primary {
   color: #fff;
-  background: var(--workshop-orange);
-  border-color: var(--workshop-orange);
+  background: var(--workshop-orange-fill);
+  border-color: var(--workshop-orange-fill);
+}
+
+.workshop-actions .workshop-button-primary:hover,
+.workshop-actions .workshop-button-primary:focus-visible {
+  background: #a33e16;
+  border-color: #a33e16;
 }
 
 .workshop-button-ghost { background: rgba(255, 255, 255, 0.06); }
@@ -193,7 +221,7 @@ body[data-page="enterprise-workshop"] .brand-mark {
 
 .barrier-list { border-top: 1px solid rgba(16, 37, 63, 0.2); }
 .barrier-list article { display: grid; grid-template-columns: 72px 1fr; gap: 30px; padding: 30px 0; border-bottom: 1px solid rgba(16, 37, 63, 0.2); }
-.barrier-list article > span { color: var(--workshop-orange); font-weight: 900; letter-spacing: 0.12em; }
+.barrier-list article > span { color: var(--workshop-orange-text); font-weight: 900; letter-spacing: 0.12em; }
 .barrier-list h3 { margin: 0 0 8px; font-size: 2rem; }
 .barrier-list p { max-width: 760px; margin: 0; color: #536270; line-height: 1.7; }
 
@@ -219,7 +247,7 @@ body[data-page="enterprise-workshop"] .brand-mark {
 .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .case-card { display: flex; flex-direction: column; min-height: 510px; padding: clamp(26px, 3.6vw, 42px); border: 1px solid rgba(16, 37, 63, 0.14); border-radius: 18px; background: #fff; box-shadow: 0 14px 42px rgba(16, 37, 63, 0.07); }
 .case-card-featured { grid-column: 1 / -1; min-height: auto; background: linear-gradient(135deg, #fff 0%, #fff7f1 100%); }
-.case-meta { display: flex; align-items: center; justify-content: space-between; color: var(--workshop-orange); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
+.case-meta { display: flex; align-items: center; justify-content: space-between; color: var(--workshop-orange-text); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
 .case-card h3 { margin: 34px 0 22px; font-size: clamp(1.75rem, 3vw, 2.55rem); }
 .case-card p { margin: 0 0 16px; color: #536270; line-height: 1.7; }
 .case-card p strong { color: var(--workshop-ink); }
@@ -245,12 +273,12 @@ body[data-page="enterprise-workshop"] .brand-mark {
 .workshop-method .workshop-section-heading > p:not(.workshop-eyebrow) { color: rgba(255, 255, 255, 0.72); }
 .workshop-method-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .workshop-method-flow li { min-height: 260px; padding: 28px 24px; border: 1px solid rgba(255, 255, 255, 0.18); border-right: 0; }
-.workshop-method-flow li:last-child { border-right: 1px solid rgba(255, 255, 255, 0.18); background: var(--workshop-orange); }
+.workshop-method-flow li:last-child { border-right: 1px solid rgba(255, 255, 255, 0.18); background: var(--workshop-orange-fill); }
 .workshop-method-flow span { display: block; margin-bottom: 52px; color: #ffac83; font-weight: 900; }
 .workshop-method-flow li:last-child span { color: #fff; }
 .workshop-method-flow strong { display: block; font-size: 26px; }
 .workshop-method-flow p { color: rgba(255, 255, 255, 0.7); line-height: 1.6; }
-.workshop-method-flow li:last-child p { color: rgba(255, 255, 255, 0.9); }
+.workshop-method-flow li:last-child p { color: #fff; }
 .role-band { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 34px; border: 1px solid rgba(255, 255, 255, 0.18); }
 .role-band article { padding: 28px; }
 .role-band article + article { border-left: 1px solid rgba(255, 255, 255, 0.18); }
@@ -271,15 +299,15 @@ body[data-page="enterprise-workshop"] .brand-mark {
 .workshop-module { min-height: 360px; display: flex; flex-direction: column; padding: clamp(28px, 4vw, 48px); background: #fff; border-bottom: 1px solid rgba(16, 37, 63, 0.15); }
 .workshop-module:nth-child(odd) { border-right: 1px solid rgba(16, 37, 63, 0.15); }
 .workshop-module:nth-last-child(-n + 2) { border-bottom: 0; }
-.workshop-module-featured { color: #fff; background: var(--workshop-orange); }
-.module-meta { display: flex; justify-content: space-between; gap: 20px; color: var(--workshop-orange); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
+.workshop-module-featured { color: #fff; background: var(--workshop-orange-fill); }
+.module-meta { display: flex; justify-content: space-between; gap: 20px; color: var(--workshop-orange-text); font-size: 12px; font-weight: 900; letter-spacing: 0.1em; }
 .workshop-module-featured .module-meta { color: #fff; }
 .workshop-module h3 { margin: 48px 0 16px; font-size: 2.25rem; line-height: 1.2; }
 .workshop-module > p { margin: 0; color: #536270; line-height: 1.7; }
-.workshop-module-featured > p { color: rgba(255, 255, 255, 0.88); }
+.workshop-module-featured > p { color: #fff; }
 .workshop-module footer { margin-top: auto; padding-top: 28px; }
-.workshop-module footer span { display: block; margin-bottom: 7px; color: #788592; font-size: 12px; font-weight: 800; }
-.workshop-module-featured footer span { color: rgba(255, 255, 255, 0.72); }
+.workshop-module footer span { display: block; margin-bottom: 7px; color: #687582; font-size: 12px; font-weight: 800; }
+.workshop-module-featured footer span { color: #fff; }
 .workshop-module footer strong { font-size: 17px; }
 
 .workshop-output-section { color: #fff; background: #173e58; }
@@ -307,7 +335,7 @@ body[data-page="enterprise-workshop"] .brand-mark {
 .fit-columns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid rgba(16, 37, 63, 0.18); }
 .fit-column { padding: clamp(30px, 5vw, 58px); background: #fff; }
 .fit-column + .fit-column { border-left: 1px solid rgba(16, 37, 63, 0.18); }
-.fit-column > span { display: block; color: var(--workshop-orange); font-weight: 900; letter-spacing: 0.12em; }
+.fit-column > span { display: block; color: var(--workshop-orange-text); font-weight: 900; letter-spacing: 0.12em; }
 .fit-column ul { display: grid; gap: 18px; margin: 30px 0 0; padding: 0; list-style: none; }
 .fit-column li { position: relative; padding-left: 26px; line-height: 1.65; }
 .fit-column li::before { content: "✓"; position: absolute; left: 0; color: #26715f; font-weight: 900; }
@@ -331,18 +359,18 @@ body[data-page="enterprise-workshop"] .brand-mark {
 .arrangement-layout { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(380px, 1.15fr); gap: clamp(60px, 10vw, 140px); }
 .arrangement-steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(16, 37, 63, 0.2); }
 .arrangement-steps li { display: grid; grid-template-columns: 70px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid rgba(16, 37, 63, 0.2); }
-.arrangement-steps > li > span { color: var(--workshop-orange); font-size: 13px; font-weight: 900; }
+.arrangement-steps > li > span { color: var(--workshop-orange-text); font-size: 13px; font-weight: 900; }
 .arrangement-steps strong { font-size: 21px; }
 .arrangement-steps p { margin: 7px 0 0; color: #536270; line-height: 1.65; }
 
-.workshop-consultation { padding: 100px 0; color: #fff; background: var(--workshop-orange); }
+.workshop-consultation { padding: 100px 0; color: #fff; background: var(--workshop-orange-fill); }
 .consultation-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.6fr); gap: 64px; align-items: end; }
 .workshop-consultation .workshop-eyebrow { color: #fff; }
 .workshop-consultation h2 { margin: 0; font-family: "Noto Serif TC", "Songti TC", Georgia, serif; font-size: 4.75rem; line-height: 1.05; letter-spacing: 0; }
-.workshop-consultation p:not(.workshop-eyebrow) { max-width: 700px; color: rgba(255, 255, 255, 0.88); font-size: 18px; line-height: 1.7; }
+.workshop-consultation p:not(.workshop-eyebrow) { max-width: 700px; color: #fff; font-size: 18px; line-height: 1.7; }
 .consultation-action { display: grid; gap: 12px; }
 .consultation-action .workshop-button-primary { color: var(--workshop-ink-deep); background: #fff; border-color: #fff; }
-.consultation-action small { color: rgba(255, 255, 255, 0.82); text-align: center; }
+.consultation-action small { color: #fff; text-align: center; }
 
 @media (max-width: 820px) {
   .workshop-hero { min-height: auto; padding: 52px 0 64px; }
