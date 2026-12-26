@@ -48,12 +48,25 @@ test("cinema rail moves through every real poster without a manual scrollbar", (
 
 test("hero uses a dedicated AI replacement film while the 2022 evidence keeps its source image", async () => {
   const html = await readFile(new URL("../ai-future-of-work/index.html", import.meta.url), "utf8");
-  const heroSource = html.match(/class="hero-real-image"[^>]+src="([^"]+)"/)?.[1];
+  const hero = html.match(/<img\b[^>]*class="hero-real-image"[^>]*>/)?.[0] ?? "";
+  const heroSource = hero.match(/src="([^"]+)"/)?.[1];
   const firstEvidenceSource = html.match(/class="evolution-frame is-active">\s*<img src="([^"]+)"/)?.[1];
 
-  assert.equal(heroSource, "/assets/ai-future-of-work-real/hero-ai-replacement.png");
+  assert.equal(heroSource, "/assets/ai-future-of-work-real/hero-ai-replacement.webp");
+  assert.doesNotMatch(hero, /loading="lazy"/);
   assert.equal(firstEvidenceSource, "/assets/ai-future-of-work-real/hero-youtube.jpg");
   assert.notEqual(heroSource, firstEvidenceSource);
+});
+
+test("the two Blue Jay scenes reuse the same deferred animation", async () => {
+  const html = await readFile(new URL("../ai-future-of-work/index.html", import.meta.url), "utf8");
+  const scenes = html.match(/<img\b[^>]*amazon-blue-jay[^>]*>/g) ?? [];
+  assert.equal(scenes.length, 2);
+  for (const image of scenes) {
+    assert.match(image, /src="\/assets\/ai-future-of-work-real\/amazon-blue-jay\.webp"/);
+    assert.match(image, /loading="lazy"/);
+    assert.match(image, /decoding="async"/);
+  }
 });
 
 test("every cinema future opens a distinct sourced real-world technology", () => {

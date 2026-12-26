@@ -111,10 +111,27 @@ body {
 }
 
 .social-status,
+.social-error,
 .social-empty {
   width: min(1280px, 100%);
   margin: 18px auto 0;
   color: var(--social-muted);
+}
+
+.social-error a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--social-cyan);
+  color: var(--social-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.social-rail[hidden] {
+  display: none;
 }
 
 .social-rail {

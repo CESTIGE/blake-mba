@@ -7,7 +7,6 @@ import { projectRoot } from "./helpers/site-files.mjs";
 
 import {
   formatSocialDate,
-  getSocialStatusCopy,
   LIVE_FEED_URL,
   loadSocialFeed,
   validateFeed,
@@ -156,8 +155,10 @@ test("social route opens directly on the complete post wall", () => {
   assert.match(html, /<main[^>]*>\s*<section class="social-feed"/s);
   assert.match(html, /<h1 id="feed-title">全部貼文<\/h1>/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
-  assert.match(html, /social-wall\.css\?v=20260902a/);
-  assert.match(html, /social-wall\.js\?v=20260902b/);
+  assert.match(html, /social-wall\.css\?v=20261226a/);
+  assert.match(html, /social-wall\.js\?v=20261226a/);
+  assert.match(html, /data-feed-error hidden>\s*<a href="https:\/\/www\.instagram\.com\/williamblakehuang\/" target="_blank" rel="noopener noreferrer">前往 Instagram ↗<\/a>\s*<\/div>/);
+  assert.doesNotMatch(html, /貼文暫時載入不了/);
 });
 
 test("the initial viewport reserves post-wall geometry below the fixed header", () => {
@@ -165,6 +166,7 @@ test("the initial viewport reserves post-wall geometry below the fixed header", 
   const css = readFileSync(join(projectRoot, "assets/social-wall.css"), "utf8");
   assert.equal((html.match(/data-feed-skeleton/g) ?? []).length, 3);
   assert.match(css, /\.social-card-skeleton/);
+  assert.match(css, /\.social-rail\[hidden\]\s*\{[^}]*display:\s*none/);
   assert.match(css, /\.social-feed\s*\{[^}]*min-height:\s*100svh/s);
   assert.match(css, /\.social-feed\s*\{[^}]*padding:\s*clamp\(/s);
 });
@@ -266,11 +268,6 @@ test("runtime uses safe DOM APIs and contains no hero or video playback path", (
   assert.doesNotMatch(source, /renderHero|data-hero|createElement\("video"\)|video\.play\(\)|video\.pause\(\)/);
 });
 
-test("error status copy clearly reports that Instagram is unavailable", () => {
-  const copy = getSocialStatusCopy("error");
-  assert.match(copy.feed, /Instagram/);
-});
-
 test("renderSocialWall presents every post without filter controls", () => {
   const restore = installFakeDom();
   try {
@@ -299,7 +296,7 @@ test("renderSocialWall presents every post without filter controls", () => {
   }
 });
 
-test("initialiseSocialWall preserves the rendered visible count in the status", async () => {
+test("initialiseSocialWall keeps the fixture, empty and 502 states distinct", async () => {
   const restore = installFakeDom();
   const originalLocation = globalThis.location;
   const originalFetch = globalThis.fetch;
@@ -307,10 +304,12 @@ test("initialiseSocialWall preserves the rendered visible count in the status", 
     const status = new FakeElement("p");
     const rail = new FakeElement("div");
     const empty = new FakeElement("div");
+    const error = new FakeElement("div");
     const nodes = new Map([
       ["[data-feed-status]", status],
       ["[data-feed-rail]", rail],
       ["[data-empty-state]", empty],
+      ["[data-feed-error]", error],
     ]);
     globalThis.location = { hostname: "localhost" };
     globalThis.fetch = async (url) => {
@@ -328,6 +327,30 @@ test("initialiseSocialWall preserves the rendered visible count in the status", 
 
     assert.equal(status.textContent, `示範資料｜尚未連接 Instagram API｜已顯示 9 / ${fixture.items.length}`);
     assert.equal(globalThis.document.documentElement.dataset.socialStatus, "fixture");
+    assert.equal(error.hidden, true);
+
+    globalThis.location.hostname = "blake.mba";
+    const emptyFeed = { ...fixture, items: [], meta: { ...fixture.meta, source: "instagram" } };
+    globalThis.fetch = async () => new Response(JSON.stringify(emptyFeed));
+    await socialWall.initialiseSocialWall();
+    assert.equal(document.documentElement.dataset.socialStatus, "empty");
+    assert.equal(status.textContent, "目前尚無貼文");
+    assert.equal(empty.hidden, false);
+    assert.equal(error.hidden, true);
+    assert.equal(rail.hidden, true);
+
+    rail.hidden = false;
+    rail.setAttribute("aria-busy", "true");
+    rail.append(new FakeElement("article"));
+    globalThis.fetch = async () => new Response("Bad Gateway", { status: 502 });
+    await socialWall.initialiseSocialWall();
+    assert.equal(document.documentElement.dataset.socialStatus, "error");
+    assert.equal(status.textContent, "貼文暫時載入不了，直接到 Instagram 看最新內容。");
+    assert.equal(rail.getAttribute("aria-busy"), "false");
+    assert.equal(rail.hidden, true);
+    assert.equal(rail.children.length, 0);
+    assert.equal(empty.hidden, true);
+    assert.equal(error.hidden, false);
   } finally {
     globalThis.location = originalLocation;
     globalThis.fetch = originalFetch;

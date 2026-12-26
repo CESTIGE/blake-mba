@@ -82,6 +82,36 @@ test("all lead forms expose the complete Apps Script contract", () => {
   }
 });
 
+test("course hero callouts use evergreen Linkou copy and dark text on the light panel", () => {
+  function luminance(hex) {
+    const [r, g, b] = hex.match(/../g).map(pair => {
+      const channel = parseInt(pair, 16) / 255;
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  for (const page of ["courses/career-transition/index.html", "courses/software-startup/index.html"]) {
+    const html = read(page);
+    const callout = html.match(/<aside class="finder-callout"[^>]*>([\s\S]*?)<\/aside>/)?.[1] ?? "";
+    assert.match(callout, /<span>16 週實體課程<\/span>/, page);
+    assert.match(callout, /<strong>林口社大 AI 實作課：從 Gemini、NotebookLM 到工作流程<\/strong>/, page);
+    assert.match(callout, /href="\/courses\/ai-work-productivity\/">看課程內容<\/a>/, page);
+    assert.doesNotMatch(html, /2026\/09\/05/, page);
+
+    // The course theme overrides --ink after styles.css.
+    const sheets = [...html.matchAll(/<link rel="stylesheet" href="\/([^"?]+\.css)/g)];
+    const styles = sheets.map(([, path]) => read(path)).join("\n");
+    const colors = Object.fromEntries([...styles.matchAll(/--(soft|ink):\s*#([\da-f]{6})\b/gi)]
+      .map(([, name, hex]) => [name, hex]));
+    const ratio = (luminance(colors.soft) + 0.05) / (luminance(colors.ink) + 0.05);
+    assert.ok(ratio >= 4.5, page + " contrast " + ratio);
+  }
+  const css = read("assets/styles.css");
+  assert.match(css, /\.course-detail-hero \.finder-callout strong\s*\{[^}]*color:\s*var\(--ink\)/);
+  assert.match(css, /\.finder-callout\s*\{[^}]*background:\s*var\(--soft\)/);
+});
+
 test("draft-only book copy is not public", () => {
   const html = read("book/index.html");
   assert.doesNotMatch(html, /電子報命名建議|目前為前端版本|正式名單系統可再串接/);
@@ -247,12 +277,24 @@ test("local images referenced by HTML and the teaching explorer exist", () => {
   assert.deepEqual(missing, []);
 });
 
+test("the AI productivity hero and its preload request the same WebP", () => {
+  const page = "courses/ai-work-productivity/index.html";
+  const html = read(page);
+  const hero = html.match(/<img\b[^>]*class="hero__cover-image"[^>]*>/)?.[0];
+  const preload = html.match(/<link\b[^>]*rel="preload"[^>]*as="image"[^>]*>/)?.[0];
+  assert.ok(hero && preload);
+  const source = attribute(hero, "src");
+  assert.match(source, /\.webp$/);
+  assert.equal(new URL(attribute(preload, "href"), "https://blake.mba/" + page).pathname, source);
+  assert.notEqual(attribute(hero, "loading"), "lazy");
+});
+
 test("local raster content images declare intrinsic dimensions", () => {
   for (const page of htmlFiles()) {
     for (const match of read(page).matchAll(/<img\b[^>]*>/gi)) {
       const tag = match[0];
       const source = attribute(tag, "src") ?? "";
-      if (!/^(?:https:\/\/blake\.mba)?\/assets\/.+\.(?:png|jpe?g)$/i.test(source)) continue;
+      if (!/^(?:https:\/\/blake\.mba)?\/(?:courses\/ai-work-productivity\/)?assets\/.+\.(?:png|jpe?g|webp)$/i.test(source)) continue;
       assert.ok(attribute(tag, "width"), `${page}: ${source}`);
       assert.ok(attribute(tag, "height"), `${page}: ${source}`);
     }

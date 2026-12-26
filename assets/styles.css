@@ -2602,6 +2602,14 @@ summary:focus-visible {
   margin-top: 4px;
 }
 
+.course-detail-hero .finder-callout strong {
+  color: var(--ink);
+}
+
+.course-detail-hero .finder-callout .button {
+  white-space: nowrap;
+}
+
 .five-step-process {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }

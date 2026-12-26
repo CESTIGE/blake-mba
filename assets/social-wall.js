@@ -69,7 +69,7 @@ export async function loadSocialFeed({ fetchImpl = fetch, hostname = location.ho
 export function getSocialStatusCopy(state) {
   if (state === "fixture") return { feed: "示範資料｜尚未連接 Instagram API" };
   if (state === "stale") return { feed: "內容更新中｜目前顯示上次成功同步" };
-  if (state === "error") return { feed: "Instagram 內容目前無法載入" };
+  if (state === "error") return { feed: "貼文暫時載入不了，直接到 Instagram 看最新內容。" };
   if (state === "empty") return { feed: "目前尚無貼文" };
   return { feed: "近即時更新｜通常於 15 分鐘內同步" };
 }
@@ -175,7 +175,8 @@ export async function initialiseSocialWall() {
   document.documentElement.dataset.socialStatus = "loading";
   const status = document.querySelector("[data-feed-status]");
   const rail = document.querySelector("[data-feed-rail]");
-  const empty = document.querySelector("[data-empty-state]");
+  const error = document.querySelector("[data-feed-error]");
+  error.hidden = true;
   try {
     const feed = await loadSocialFeed();
     renderSocialWall(document, feed);
@@ -185,9 +186,11 @@ export async function initialiseSocialWall() {
   } catch {
     document.documentElement.dataset.socialStatus = "error";
     status.textContent = getSocialStatusCopy("error").feed;
+    rail.replaceChildren();
     rail.setAttribute("aria-busy", "false");
     rail.hidden = true;
-    empty.hidden = false;
+    document.querySelector("[data-empty-state]").hidden = true;
+    error.hidden = false;
   }
 }
 
