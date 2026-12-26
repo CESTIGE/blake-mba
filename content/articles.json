@@ -12,7 +12,7 @@
     "excerpt": "Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。",
     "image": "/assets/og-articles.png",
     "alt": "BLAKE 跟你說：把做過的事，寫成做得到的方法。",
-    "featured": false,
+    "featured": true,
     "status": "published"
   },
   {
@@ -29,7 +29,7 @@
     "excerpt": "Token 能衡量 AI 的底層成本，但客戶真正購買的是任務與成果。這也是 SaaS 從單一訂閱制走向混合計價的關鍵。",
     "image": "/assets/token-economy-ai-pricing.jpg",
     "alt": "Token 經濟學：從企業需求、Token 用量、AI 數位產能到商業價值的流程圖",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {

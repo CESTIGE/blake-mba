@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { statSync } from "node:fs";
 import { join } from "node:path";
+import { formatDate, publishedArticles } from "../assets/insights-archive.js";
 import { attribute, htmlFiles, projectRoot, read, tagWithAttribute } from "./helpers/site-files.mjs";
 
 const endpointPattern = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/;
@@ -107,6 +108,33 @@ test("articles identify themselves consistently", () => {
     const json = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");
     assert.equal(json.mainEntityOfPage, url, page);
   }
+});
+
+test("insights features only the latest published article and matches its static card and count", () => {
+  const articles = JSON.parse(read("content/articles.json"));
+  const published = publishedArticles(articles);
+  const featured = articles.filter((article) => article.featured);
+  assert.equal(featured.length, 1);
+  const [latest] = featured;
+  assert.equal(latest.status, "published");
+  assert.equal(latest.date, published[0].date);
+
+  const html = read("insights/index.html");
+  const card = html.match(/<article\b[^>]*\bid="latest"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(card, "missing #latest card");
+  const image = tagWithAttribute(card, "img", "data-featured-image");
+  const date = tagWithAttribute(card, "time", "data-featured-date");
+  const link = tagWithAttribute(card, "a", "data-featured-link");
+  assert.equal(attribute(image, "src"), latest.image);
+  assert.equal(attribute(image, "alt"), latest.alt);
+  assert.equal(attribute(link, "href"), latest.url);
+  assert.equal(attribute(date, "datetime"), latest.date);
+  assert.equal(card.match(/<time\b[^>]*data-featured-date[^>]*>([^<]*)<\/time>/)?.[1], formatDate(latest.date));
+  assert.equal(card.match(/<h2\b[^>]*data-featured-title[^>]*>([^<]*)<\/h2>/)?.[1], latest.title);
+  assert.equal(card.match(/<p\b[^>]*data-featured-excerpt[^>]*>([^<]*)<\/p>/)?.[1], latest.excerpt);
+
+  const meta = html.match(/<dl class="hero-meta">([\s\S]*?)<\/dl>/)?.[1] ?? "";
+  assert.equal(meta.match(/<dt data-article-count>(\d+)<\/dt>/)?.[1], String(published.length).padStart(2, "0"));
 });
 
 test("internal navigation does not point at soft redirect aliases", () => {
