@@ -4,6 +4,9 @@
   "type": "module",
   "scripts": {
     "build:pages": "node scripts/build-static-site.mjs",
+    "build:feed": "node scripts/build-feed.mjs",
+    "sitemap:lastmod": "node scripts/update-sitemap-lastmod.mjs",
+    "prerender:chatgpt": "node scripts/prerender-chatgpt.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }
