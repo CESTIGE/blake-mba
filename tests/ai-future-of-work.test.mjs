@@ -53,6 +53,23 @@ async function mediaRules() {
     .map(([, query, rules]) => ({ query: query.trim(), rules }));
 }
 
+test("desktop and tablet posters follow the two-line heading with at least 20px of space", async () => {
+  const blocks = await mediaRules();
+  const layout = blocks.find(({ query }) =>
+    query === "(min-width: 701px) and (min-height: 501px) and (prefers-reduced-motion: no-preference)");
+  assert.ok(layout);
+  const grid = layout.rules.match(/\.cinema-sticky\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(grid, /display: grid;/);
+  assert.match(grid, /grid-template-rows: auto minmax\(0, 1fr\);/);
+  assert.ok(Number(grid.match(/row-gap: (\d+)px;/)?.[1]) >= 20);
+  assert.match(layout.rules, /\.cinema-heading\s*\{[^}]*position: relative;[^}]*top: auto;/);
+  assert.match(layout.rules, /\.poster-viewport\s*\{[^}]*position: relative;[^}]*inset: auto;/);
+  const css = await readFile(new URL("../assets/ai-future-of-work.css", import.meta.url), "utf8");
+  assert.match(css.split("@media")[0], /\.cinema-heading h2\s*\{\s*font-size: clamp\(/);
+  const html = await readFile(new URL("../ai-future-of-work/index.html", import.meta.url), "utf8");
+  assert.match(html, /<h2 id="cinema-title">[^<]+<br><strong>[^<]+<\/strong><\/h2>/);
+});
+
 test("short landscape screens fit the heading and at least 180px of posters beside the controls", async () => {
   const blocks = await mediaRules();
   const compact = blocks.find(({ query }) => query.includes("(max-height: 500px)"));

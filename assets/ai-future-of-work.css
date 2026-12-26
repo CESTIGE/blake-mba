@@ -225,6 +225,7 @@ a { color: inherit; }
   .kinetic-words span { font-size: clamp(22px,8vw,44px); }
   .human-declaration { right: 24px; bottom: 8%; left: 24px; grid-template-columns: 1fr; width: auto; padding: 20px; }
   .human-declaration i { grid-column: auto; }
+  .cinema-sticky { --cinema-padding: 86px 48px; }
   .cinema-heading { top: 86px; left: 24px; max-width: calc(100% - 48px); }
   .cinema-heading h2 { font-size: clamp(29px,7.5vw,44px); }
   .poster-viewport { inset: 230px 0 48px; }
@@ -332,6 +333,18 @@ p { text-wrap: pretty; }
   .year-figure time { font-size: min(25vw, 12svh, 120px); }
   .news-copy a, .evolution-copy a { max-width: calc(100% - 116px); }
   .poster-viewport { top: max(215px, 26vw + 105px); }
+}
+
+@media (min-width: 701px) and (min-height: 501px) and (prefers-reduced-motion: no-preference) {
+  /* Let the two-line heading determine where the poster rail starts. */
+  .cinema-sticky {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 24px;
+    padding-block: var(--cinema-padding, 96px 44px);
+  }
+  .cinema-heading { position: relative; top: auto; justify-self: start; }
+  .poster-viewport { position: relative; inset: auto; }
 }
 
 @media (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {

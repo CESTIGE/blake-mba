@@ -272,7 +272,7 @@ test("changed frontend assets use current cache keys", () => {
       const url = new URL(href, `https://blake.mba/${page}`);
       const name = url.pathname.match(/^\/assets\/([\w-]+)\.css$/)?.[1];
       if (url.origin !== "https://blake.mba" || !updatedStyles.has(name)) continue;
-      const version = name === "ai-future-of-work" ? "20261226f"
+      const version = name === "ai-future-of-work" ? "20261226g"
         : contrastStyles.has(name) ? "20261226e"
         : name === "ai-transform" ? "20261226d" : headingStyles.has(name) ? "20261226c" : "20261226a";
       assert.equal(url.search, "?v=" + version, `${page} — ${href}`);
@@ -295,6 +295,25 @@ test("changed frontend assets use current cache keys", () => {
     read("courses/choice-over-effort/index.html"),
     /\/assets\/choice-over-effort\.css\?v=20261226e/,
   );
+});
+
+test("article hero images from assets/covers use a token-cover figure with a caption", () => {
+  let checked = 0;
+  for (const page of htmlFiles(join(projectRoot, "articles"))) {
+    const html = read(page);
+    const hero = html.match(/<header\b[^>]*class="article-hero"[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+    for (const image of hero.matchAll(/<img\b[^>]*>/gi)) {
+      const src = attribute(image[0], "src");
+      if (!src || !new URL(src, "https://blake.mba/" + page).pathname.startsWith("/assets/covers/")) continue;
+      const figure = hero.slice(0, image.index).match(/<figure\b[^>]*>\s*$/)?.[0];
+      const classes = attribute(figure ?? "", "class")?.split(/\s+/) ?? [];
+      assert.ok(classes.includes("media-card") && classes.includes("token-cover"), page);
+      assert.match(hero.slice(image.index + image[0].length), /^\s*<figcaption>[^<]+<\/figcaption>\s*<\/figure>/, page);
+      assert.match(html, /\.media-card\.token-cover img\s*\{[^}]*object-fit:\s*contain;/, page);
+      checked++;
+    }
+  }
+  assert.ok(checked >= 4, "expected at least four article hero images from assets/covers");
 });
 
 test("the career course listing uses the cover and the course opens with the repaired slide", () => {
