@@ -252,13 +252,14 @@ test("changed frontend assets use current cache keys", () => {
 
   assert.match(read("insights/index.html"), /resources-articles\.js\?v=20261226c"/);
   assert.match(read("assets/resources-articles.js"), /insights-archive\.js\?v=20261226c'/);
+  const layoutStyles = new Set(["ai-transform", "choice-over-effort"]);
   const headingStyles = new Set([
-    "ai-future-of-work", "ai-transform", "article-editorial", "business-card",
-    "choice-over-effort", "codex-enterprise", "course-journey", "deck",
+    "ai-future-of-work", "article-editorial", "business-card",
+    "codex-enterprise", "course-journey", "deck",
     "resources-editorial", "social-wall", "styles", "survey", "technology-milestones",
   ]);
   const updatedStyles = new Set([
-    ...headingStyles, "agi-levels", "ai-action-proposal", "contact-blake",
+    ...layoutStyles, ...headingStyles, "agi-levels", "ai-action-proposal", "contact-blake",
     "courses-editorial", "enterprise-ai-change", "paged-sections",
   ]);
   const referencedStyles = new Set();
@@ -274,7 +275,8 @@ test("changed frontend assets use current cache keys", () => {
       const url = new URL(href, `https://blake.mba/${page}`);
       const name = url.pathname.match(/^\/assets\/([\w-]+)\.css$/)?.[1];
       if (url.origin !== "https://blake.mba" || !updatedStyles.has(name)) continue;
-      assert.equal(url.search, headingStyles.has(name) ? "?v=20261226c" : "?v=20261226a", `${page} — ${href}`);
+      const version = layoutStyles.has(name) ? "20261226d" : headingStyles.has(name) ? "20261226c" : "20261226a";
+      assert.equal(url.search, "?v=" + version, `${page} — ${href}`);
       referencedStyles.add(name);
     }
     for (const match of html.matchAll(/\/assets\/who-is-blake\.css([^"']*)/g)) {
@@ -288,12 +290,25 @@ test("changed frontend assets use current cache keys", () => {
   assert.match(read("assets/teaching-explorer.js"), /fetch\('\/assets\/teaching-explorer-data\.json\?v=20261215home1'\)/);
   assert.match(
     read("ai-transform/index.html"),
-    /\/assets\/ai-transform\.css\?v=20261226c/,
+    /\/assets\/ai-transform\.css\?v=20261226d/,
   );
   assert.match(
     read("courses/choice-over-effort/index.html"),
-    /\/assets\/choice-over-effort\.css\?v=20261226c/,
+    /\/assets\/choice-over-effort\.css\?v=20261226d/,
   );
+});
+
+test("the career course listing uses the cover and the course opens with the repaired slide", () => {
+  const row = read("courses/index.html").match(/<a\b[^>]*id="courses-career"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  const cover = row?.match(/<img\b[^>]*>/)?.[0];
+  assert.ok(cover);
+  assert.equal(attribute(cover, "src"), "/assets/choice-over-effort/course-cover.webp");
+  assert.equal(attribute(cover, "alt"), "選擇重於努力：用 AI 拿到理想工作");
+  assert.equal(attribute(cover, "width"), "1200");
+  assert.equal(attribute(cover, "height"), "631");
+  const hero = read("courses/choice-over-effort/index.html").match(/<figure class="hero-course-card">\s*(<img\b[^>]*>)/)?.[1];
+  assert.ok(hero);
+  assert.equal(attribute(hero, "src"), "/assets/choice-over-effort/course-slide-01-fixed.webp");
 });
 
 test("the hero is the only eager and high-priority image on the home page", () => {

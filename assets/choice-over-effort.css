@@ -2054,6 +2054,14 @@ input {
   }
 }
 
+@media (max-width: 430px) {
+  .hero-copy h1 span {
+    max-width: 4.2em;
+    font-size: clamp(54px, 17vw, 72px);
+    text-wrap: wrap;
+  }
+}
+
 @media (max-width: 340px) {
   :root {
     --content: min(1200px, calc(100% - 32px));
