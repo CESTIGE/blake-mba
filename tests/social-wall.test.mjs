@@ -161,6 +161,14 @@ test("social route opens directly on the complete post wall", () => {
   assert.doesNotMatch(html, /貼文暫時載入不了/);
 });
 
+test("an empty wall offers the Instagram link without reporting a load failure", () => {
+  const html = readFileSync(join(projectRoot, "social/index.html"), "utf8");
+  const empty = html.match(/data-empty-state hidden>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  assert.match(empty, /<p>目前沒有可顯示的貼文。<\/p>/);
+  assert.match(empty, /<a href="https:\/\/www\.instagram\.com\/williamblakehuang\/"[^>]*>前往 Instagram 查看最新內容 ↗<\/a>/);
+  assert.doesNotMatch(empty, /無法載入|載入不了/);
+});
+
 test("the initial viewport reserves post-wall geometry below the fixed header", () => {
   const html = readFileSync(join(projectRoot, "social/index.html"), "utf8");
   const css = readFileSync(join(projectRoot, "assets/social-wall.css"), "utf8");

@@ -253,12 +253,12 @@ test("changed frontend assets use current cache keys", () => {
   assert.match(read("insights/index.html"), /resources-articles\.js\?v=20261226c"/);
   assert.match(read("assets/resources-articles.js"), /insights-archive\.js\?v=20261226c'/);
   const contrastStyles = new Set([
-    "agi-levels", "ai-action-proposal", "ai-future-of-work", "article-editorial",
+    "agi-levels", "ai-action-proposal", "article-editorial",
     "choice-over-effort", "contact-blake", "course-journey", "courses-editorial",
     "deck", "enterprise-ai-change", "resources-editorial", "styles", "survey", "technology-milestones",
   ]);
   const headingStyles = new Set(["business-card", "codex-enterprise", "social-wall"]);
-  const updatedStyles = new Set([...contrastStyles, ...headingStyles, "ai-transform", "paged-sections"]);
+  const updatedStyles = new Set([...contrastStyles, ...headingStyles, "ai-future-of-work", "ai-transform", "paged-sections"]);
   const referencedStyles = new Set();
   for (const page of htmlFiles()) {
     const html = read(page);
@@ -272,7 +272,8 @@ test("changed frontend assets use current cache keys", () => {
       const url = new URL(href, `https://blake.mba/${page}`);
       const name = url.pathname.match(/^\/assets\/([\w-]+)\.css$/)?.[1];
       if (url.origin !== "https://blake.mba" || !updatedStyles.has(name)) continue;
-      const version = contrastStyles.has(name) ? "20261226e"
+      const version = name === "ai-future-of-work" ? "20261226f"
+        : contrastStyles.has(name) ? "20261226e"
         : name === "ai-transform" ? "20261226d" : headingStyles.has(name) ? "20261226c" : "20261226a";
       assert.equal(url.search, "?v=" + version, `${page} — ${href}`);
       referencedStyles.add(name);

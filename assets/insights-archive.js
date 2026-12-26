@@ -91,10 +91,14 @@ export const publishedArticles = (articles) => articles
 
 export const formatDate = (value) => value.replaceAll('-', '.');
 
+const imageSize = ({ imageWidth, imageHeight }) => imageWidth && imageHeight
+  ? ` width="${escapeHtml(imageWidth)}" height="${escapeHtml(imageHeight)}"`
+  : '';
+
 export const articleCard = (article, index) => `
   <article class="article-card" data-category="${escapeHtml(article.category)}">
     <a class="article-image" href="${escapeHtml(article.url)}" aria-label="閱讀：${escapeHtml(article.title)}">
-      <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.alt)}" loading="lazy">
+      <img src="${escapeHtml(article.image)}"${imageSize(article)} alt="${escapeHtml(article.alt)}" loading="lazy">
       <span>${String(index + 1).padStart(2, '0')}</span>
     </a>
     <div class="article-copy">

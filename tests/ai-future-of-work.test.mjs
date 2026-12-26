@@ -46,6 +46,60 @@ test("cinema rail moves through every real poster without a manual scrollbar", (
   assert.equal(cinemaOffset(1, 8), -700);
 });
 
+async function mediaRules() {
+  const css = await readFile(new URL("../assets/ai-future-of-work.css", import.meta.url), "utf8");
+  // Each media block in this stylesheet contains a single level of style rules.
+  return [...css.matchAll(/@media\s*([^{]+)\{((?:[^{}]|\{[^{}]*\})*)\}/g)]
+    .map(([, query, rules]) => ({ query: query.trim(), rules }));
+}
+
+test("short landscape screens fit the heading and at least 180px of posters beside the controls", async () => {
+  const blocks = await mediaRules();
+  const compact = blocks.find(({ query }) => query.includes("(max-height: 500px)"));
+  assert.ok(compact);
+  assert.match(compact.query, /\(orientation: landscape\)/);
+  assert.match(compact.query, /\(prefers-reduced-motion: no-preference\)/);
+  const mobile = blocks.filter(({ query, rules }) => !query.includes("max-height")
+    && /\.poster-viewport\s*\{[^}]*(?:top|bottom|inset):/.test(rules));
+  assert.ok(mobile.every(block => blocks.indexOf(block) < blocks.indexOf(compact)));
+  assert.match(compact.rules, /\.cinema-heading p, \.cinema-heading br\s*\{\s*display: none;/);
+  assert.match(compact.rules, /\.poster-viewport\s*\{[^}]*min-height: 180px;/);
+  const inset = compact.rules.match(/\.poster-viewport\s*\{[^}]*inset: (\d+)px (\d+)px (\d+)px 0;/);
+  assert.ok(inset);
+  const [top, right, bottom] = inset.slice(1).map(Number);
+  assert.ok(right >= 16 + 2 * 48 + 2 * 5 + 2, "fixed navigation right edge, buttons, padding and borders");
+  const padding = compact.rules.match(/\.poster-rail\s*\{[^}]*padding-right: (\d+)px;/);
+  assert.equal(Number(padding?.[1]), right);
+  const maxWidth = compact.query.match(/max-width: (\d+)px/)?.[1] ?? Infinity;
+  for (const [width, height] of [[640, 320], [667, 375], [844, 390]]) {
+    assert.ok(width <= maxWidth && height - top - bottom >= 180, width + "×" + height);
+  }
+  const shorter = blocks.find(({ query }) => query.includes("(max-height: 315px)"));
+  assert.ok(blocks.indexOf(shorter) > blocks.indexOf(compact));
+  const shortTop = shorter.rules.match(/\.poster-viewport\s*\{\s*top: (\d+)px;/);
+  assert.match(shorter.rules, /\.cinema-heading\s*\{[^}]*left: auto;/);
+  assert.ok(280 - Number(shortTop?.[1]) - bottom >= 180, "568×280");
+});
+
+test("mobile poster offsets cannot move the reduced-motion grid over its heading", async () => {
+  const blocks = await mediaRules();
+  const reduced = blocks.findIndex(({ query }) => query === "(prefers-reduced-motion: reduce)");
+  assert.ok(reduced >= 0);
+  assert.match(blocks[reduced].rules, /\.poster-viewport\s*\{\s*position: relative;\s*inset: auto;/);
+  const overrides = blocks.slice(reduced + 1).filter(({ rules }) =>
+    /\.poster-viewport\s*\{[^}]*(?:top|bottom|inset):/.test(rules));
+  assert.ok(overrides.some(({ query, rules }) => query.includes("(max-width: 700px)")
+    && /\.poster-viewport\s*\{[^}]*bottom: 84px;/.test(rules)));
+  for (const { query } of overrides) assert.match(query, /\(prefers-reduced-motion: no-preference\)/);
+});
+
+test("both Stanford images describe the article artwork", async () => {
+  const html = await readFile(new URL("../ai-future-of-work/index.html", import.meta.url), "utf8");
+  const images = html.match(/<img\b[^>]*stanford-jobs\.webp[^>]*>/g) ?? [];
+  assert.equal(images.length, 2);
+  for (const image of images) assert.match(image, /alt="Stanford 研究文章的主視覺，淡綠色鳥形剪影"/);
+});
+
 test("hero uses a dedicated AI replacement film while the 2022 evidence keeps its source image", async () => {
   const html = await readFile(new URL("../ai-future-of-work/index.html", import.meta.url), "utf8");
   const hero = html.match(/<img\b[^>]*class="hero-real-image"[^>]*>/)?.[0] ?? "";

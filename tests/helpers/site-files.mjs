@@ -15,7 +15,7 @@ export function read(relativePath) {
 export function htmlFiles(directory = projectRoot) {
   const results = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if ([".git", "node_modules", "_site"].includes(entry.name)) continue;
     const absolute = join(directory, entry.name);
     if (entry.isDirectory()) results.push(...htmlFiles(absolute));
     if (entry.isFile() && entry.name.endsWith(".html")) {

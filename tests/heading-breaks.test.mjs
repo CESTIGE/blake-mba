@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 import { articleCard, breakHeadingText, publishedArticles, titleHtml } from '../assets/insights-archive.js';
 import { preparePages } from '../scripts/build-static-site.mjs';
 import { wrapHeadings } from '../scripts/heading-breaks.mjs';
 import { paused, routeFor } from '../scripts/page-publication.mjs';
-import { htmlFiles, read } from './helpers/site-files.mjs';
+import { htmlFiles, projectRoot, read } from './helpers/site-files.mjs';
 
 const strip = html => html.replaceAll('<wbr>', '');
 const headings = html => html.match(/<h([123])\b[^>]*>[\s\S]*?<\/h\1>/gi) ?? [];
@@ -73,6 +73,22 @@ test('inline formatting can cross a word or precede its punctuation', () => {
   assert.equal(output, '<h1>先用<wbr>四種<wbr>訊<span>號，<wbr>看懂<wbr>自己</span></h1>'
     + '<h2>標準<wbr><span>答案</span>，<wbr>重新<wbr>決定。</h2>');
   assert.equal(wrapHeadings(output), output);
+});
+
+test('HTML discovery ignores built pages, Git data and dependencies at every depth', t => {
+  const root = mkdtempSync(join(tmpdir(), 'heading-discovery-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const folder of ['', 'articles']) {
+    for (const child of ['', '_site', '.git', 'node_modules']) {
+      const dir = join(root, folder, child);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, 'index.html'), '<h1>工作方法</h1>');
+    }
+  }
+  assert.deepEqual(htmlFiles(root), [
+    relative(projectRoot, join(root, 'articles/index.html')),
+    relative(projectRoot, join(root, 'index.html')),
+  ]);
 });
 
 test('built headings match source byte for byte except wbr, including archive cards', t => {

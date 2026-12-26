@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -10,12 +10,16 @@ const origin = "https://blake.mba";
 const config = JSON.parse(read("config/page-publication.json"));
 const files = htmlFiles();
 
-function metadata(html) {
+function metaEntries(html) {
   const head = html.split(/<\/head>/i, 1)[0];
   const tags = head.match(/<meta\b[^>]*>/gi) ?? [];
-  return Object.fromEntries(tags.map(tag => [
+  return tags.map(tag => [
     attribute(tag, "property") ?? attribute(tag, "name"), attribute(tag, "content"),
-  ]));
+  ]);
+}
+
+function metadata(html) {
+  return Object.fromEntries(metaEntries(html));
 }
 
 const indexable = files.filter(file =>
@@ -36,7 +40,62 @@ test("published sitemap lists every indexable URL exactly once and excludes paus
   assert.deepEqual(urls.sort(), indexable.map(file => origin + routeFor(file)).sort());
 });
 
-test("indexable pages have complete social metadata and local raster images", () => {
+test("indexable pages have exactly one og:image:alt", () => {
+  const invalid = [];
+  for (const file of indexable) {
+    const alts = metaEntries(read(file)).filter(([key]) => key === "og:image:alt");
+    if (alts.length !== 1 || !alts[0][1]?.trim()) invalid.push(file);
+  }
+  assert.deepEqual(invalid, [], "Expected one nonempty og:image:alt per indexable page");
+});
+
+const images = files.flatMap(file => {
+  const entries = metaEntries(read(file));
+  return entries.filter(([key]) => key === "og:image").map(([, src]) => {
+    const url = new URL(src, origin + routeFor(file));
+    return { file, entries, path: decodeURIComponent(url.pathname), local: url.origin === origin };
+  });
+});
+
+test("course photo descriptions do not disclaim actual teaching records", () => {
+  for (const { file, entries, path } of images) {
+    if (!path.includes("/course-photos/")) continue;
+    for (const [key, content] of entries) {
+      if (key === "og:image:alt" || key === "twitter:image:alt") {
+        assert.doesNotMatch(content, /非實際授課紀錄/, file + " " + key);
+      }
+    }
+  }
+});
+
+test("among published pages only the homepage and 選擇重於努力 pages may share /og.png", () => {
+  const allowed = new Set(["/", "/book/", "/courses/choice-over-effort/"]);
+  const unexpected = images.filter(({ file, local, path }) => {
+    const route = routeFor(file);
+    return local && path === "/og.png" && config.pages[route] !== false && !allowed.has(route);
+  });
+  assert.deepEqual(unexpected.map(({ file }) => file), [], "Unexpected /og.png");
+});
+
+test("pages and articles.json do not reference retired Gamma article covers", () => {
+  const retired = /\b(?:gamma-ai-strategy|gamma-team-leadership|gamma-business-growth)\./i;
+  const sources = [...files, "content/articles.json"];
+  assert.deepEqual(sources.filter(file => retired.test(read(file))), []);
+});
+
+test("indexable pages have complete social metadata and local images", () => {
+  for (const file of indexable) {
+    const meta = metadata(read(file));
+    for (const key of ["og:type", "og:title", "og:description", "og:image"]) {
+      assert.ok(meta[key]?.trim(), file + " " + key);
+    }
+    assert.equal(meta["og:url"], origin + routeFor(file), file);
+    assert.equal(meta["twitter:card"], "summary_large_image", file);
+    assert.equal(new URL(meta["og:image"]).origin, origin, file);
+  }
+});
+
+test("every local og:image points to an existing raster file", () => {
   const signatures = {
     png: /^89504e470d0a1a0a/,
     jpg: /^ffd8ff/,
@@ -45,21 +104,20 @@ test("indexable pages have complete social metadata and local raster images", ()
     gif: /^47494638(37|39)61/,
     avif: /^.{8}6674797061766966/,
   };
-  for (const file of indexable) {
-    const meta = metadata(read(file));
-    for (const key of ["og:type", "og:title", "og:description", "og:image"]) {
-      assert.ok(meta[key]?.trim(), file + " " + key);
+  const missing = [];
+  for (const { file, local, path } of images) {
+    if (!local) continue;
+    const target = join(projectRoot, path);
+    if (!statSync(target, { throwIfNoEntry: false })?.isFile()) {
+      missing.push(file + " " + path);
+      continue;
     }
-    assert.equal(meta["og:url"], origin + routeFor(file), file);
-    assert.equal(meta["twitter:card"], "summary_large_image", file);
-    const url = new URL(meta["og:image"]);
-    assert.equal(url.origin, origin, file);
-    const path = decodeURIComponent(url.pathname);
     const signature = signatures[path.split(".").pop().toLowerCase()];
     assert.ok(signature, file + " needs a raster image: " + path);
-    const bytes = readFileSync(join(projectRoot, path));
+    const bytes = readFileSync(target);
     assert.match(bytes.subarray(0, 12).toString("hex"), signature, file + " " + path);
   }
+  assert.deepEqual(missing, [], "Missing local og:image files");
 });
 
 test("all JSON-LD parses and published articles and courses have one entity and breadcrumb", () => {

@@ -307,6 +307,9 @@ p { text-wrap: pretty; }
   .evidence-caution, .cinema-extension { right: 140px; }
   .scroll-direction { left: 24px; right: 140px; transform: none; gap: 8px; }
   .scroll-direction span { flex-shrink: 0; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
   .poster-viewport { bottom: 84px; }
 }
 
@@ -329,4 +332,26 @@ p { text-wrap: pretty; }
   .year-figure time { font-size: min(25vw, 12svh, 120px); }
   .news-copy a, .evolution-copy a { max-width: calc(100% - 116px); }
   .poster-viewport { top: max(215px, 26vw + 105px); }
+}
+
+@media (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .cinema-heading { top: 76px; left: 24px; }
+  .cinema-heading p, .cinema-heading br { display: none; }
+  .cinema-heading h2 { font-size: min(3.5vw, 22px); }
+  /* Reserve the controls' width instead of taking their height out of the posters. */
+  .poster-viewport { inset: 106px 140px 30px 0; min-height: 180px; }
+  /* The rail's scroll distance is calculated against the full window width. */
+  .poster-rail { padding-left: 24px; padding-right: 140px; }
+  .poster-card { flex-basis: min(420px, 92vw - 164px); }
+  .poster-copy { inset: auto 16px 12px; }
+  .poster-copy strong { margin: 4px 0; font-size: 21px; }
+  .poster-copy em { margin-top: 6px; }
+  .cinema-extension { bottom: 6px; left: 24px; right: 140px; }
+}
+
+@media (max-width: 700px) and (max-height: 315px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  /* With browser bars visible, put the title above the controls in the same gutter. */
+  .cinema-heading { top: 70px; right: 12px; left: auto; width: 116px; }
+  .cinema-heading h2 { font-size: 16px; }
+  .poster-viewport { top: 70px; }
 }
