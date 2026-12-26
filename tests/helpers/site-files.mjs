@@ -13,12 +13,16 @@ export function read(relativePath) {
 }
 
 export function htmlFiles(directory = projectRoot) {
+  return siteFiles(".html", directory);
+}
+
+export function siteFiles(extension, directory = projectRoot) {
   const results = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if ([".git", "node_modules", "_site"].includes(entry.name)) continue;
     const absolute = join(directory, entry.name);
-    if (entry.isDirectory()) results.push(...htmlFiles(absolute));
-    if (entry.isFile() && entry.name.endsWith(".html")) {
+    if (entry.isDirectory()) results.push(...siteFiles(extension, absolute));
+    if (entry.isFile() && entry.name.endsWith(extension)) {
       results.push(relative(projectRoot, absolute));
     }
   }
