@@ -6,7 +6,26 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Mon, 24 Aug 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>我以為這是特斯拉，結果我錯了！400 台機器人一起學洗碗，讓我開始思考我們公司是怎麼學習的</title>
+      <link>https://blake.mba/articles/figure-ai-optimus-company-learning/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/figure-ai-optimus-company-learning/</guid>
+      <pubDate>Sat, 26 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <category>創業實戰</category>
+      <description>如果一台機器人犯了一個錯，其他 399 台有沒有必要再犯一次？我們公司裡一個人學會的事情，能不能變成全公司的能力？</description>
+    </item>
+    <item>
+      <title>Claude Code 之父的 12 招，不會寫程式的人先學這 4 招</title>
+      <link>https://blake.mba/articles/claude-code-12-tips/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/claude-code-12-tips/</guid>
+      <pubDate>Fri, 25 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <description>Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。</description>
+    </item>
     <item>
       <title>Token 不是報價單：我開始看懂 AI 時代的成本與價值</title>
       <link>https://blake.mba/articles/token-economy-ai-pricing/</link>
@@ -28,7 +47,7 @@
       <description>當年讀這本書的我，正在想像創業；現在重讀的我，已經走了很久。前人的精神可以學習，但自己的方法必須回到現實。</description>
     </item>
     <item>
-      <title>AI 時代的軟體創業生存法則：台灣未來 3–5 年的關鍵窗口與新護城河</title>
+      <title>學會 AI，打開新世界：台灣軟體創業的三到五年關鍵窗口</title>
       <link>https://blake.mba/articles/taiwan-software-startup-ai-window/</link>
       <guid isPermaLink="true">https://blake.mba/articles/taiwan-software-startup-ai-window/</guid>
       <pubDate>Tue, 18 Aug 2026 01:00:00 +0000</pubDate>
