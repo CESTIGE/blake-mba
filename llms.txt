@@ -21,6 +21,16 @@
 * **實戰觀點與文章 (Insights)**: https://blake.mba/insights/
   涵蓋 Token 經濟學、第一性原理、企業 AI 工作流與創業驗證實務。
 
+## 四大主題總覽
+* **AI 應用**: https://blake.mba/topics/ai-application/
+  從一項真實工作開始，把 AI 變成可以重複使用的工作方法；整理相關文章、課程與企業內訓。
+* **企業 AI 導入與數位轉型**: https://blake.mba/topics/digital-transformation/
+  從一個工作場景做出可試行、可量測、可交接的流程；整理顧問服務、政府補助與相關課程。
+* **業務團隊管理**: https://blake.mba/topics/sales-team-management/
+  前 TutorABC 業務副總監帶領逾百人團隊的做法：選、用、育、留與執行力。
+* **創業故事**: https://blake.mba/topics/startup-stories/
+  希均、metabiz、tmarsbase 三次創業的經過，以及問題驗證與 AI 時代軟體創業的文章與課程。
+
 ## 官方聯絡方式
 * 官網：https://blake.mba/
 * 聯絡表單：https://blake.mba/contact/
