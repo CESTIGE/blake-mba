@@ -81,6 +81,7 @@ document.querySelectorAll(".footer-nav").forEach((footerNav) => {
     '<a href="/courses/">選課程</a>',
     '<a href="/insights/">看觀點</a>',
     '<a href="/ai-transform/">找顧問</a>',
+    '<a href="/speaking/">邀請演講</a>',
     '<a href="/contact/">聊更多</a>',
   ].join("");
 });
