@@ -46,6 +46,7 @@ const indexedPages = new Map([
   ["https://blake.mba/articles/enterprise-ai-first-step/", "articles/enterprise-ai-first-step/index.html"],
   ["https://blake.mba/articles/four-things-before-delegating-to-ai/", "articles/four-things-before-delegating-to-ai/index.html"],
   ["https://blake.mba/articles/sales-depends-on-few-people/", "articles/sales-depends-on-few-people/index.html"],
+  ["https://blake.mba/articles/turn-top-sales-method-into-team-process/", "articles/turn-top-sales-method-into-team-process/index.html"],
   ["https://blake.mba/chatgpt/", "chatgpt/index.html"],
   ["https://blake.mba/courses/ai-auto-sales/", "courses/ai-auto-sales/index.html"],
   ["https://blake.mba/courses/ai-content-production/", "courses/ai-content-production/index.html"],
