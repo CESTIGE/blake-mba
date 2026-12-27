@@ -6,7 +6,16 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Wed, 30 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>把頂尖業務的成交方法，變成整個團隊做得到的流程</title>
+      <link>https://blake.mba/articles/turn-top-sales-method-into-team-process/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/turn-top-sales-method-into-team-process/</guid>
+      <pubDate>Thu, 31 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>創業實戰</category>
+      <description>一個人會成交，不代表團隊會成交。我把個人方法變成團隊流程的做法是四步：拆解、定標準、練到會、每週修正。</description>
+    </item>
     <item>
       <title>業績只靠兩三個人，主管第一件該做的事</title>
       <link>https://blake.mba/articles/sales-depends-on-few-people/</link>

@@ -45,6 +45,8 @@
 
 ## 文章列表
 作者皆為 Blake Huang（黃大成）。RSS：https://blake.mba/feed.xml
+* [把頂尖業務的成交方法，變成整個團隊做得到的流程](https://blake.mba/articles/turn-top-sales-method-into-team-process/) (2026-12-31，創業實戰)
+  一個人會成交，不代表團隊會成交。我把個人方法變成團隊流程的做法是四步：拆解、定標準、練到會、每週修正。
 * [業績只靠兩三個人，主管第一件該做的事](https://blake.mba/articles/sales-depends-on-few-people/) (2026-12-30，創業實戰)
   團隊業績集中在少數人身上時，主管第一件事不是加人，也不是加課，而是把那幾個人實際在做的事記錄下來。
 * [第一次把工作交給 AI 之前，先寫清楚這四件事](https://blake.mba/articles/four-things-before-delegating-to-ai/) (2026-12-29，AI 工作流)
