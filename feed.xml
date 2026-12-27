@@ -6,7 +6,18 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Sat, 02 Jan 2027 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 03 Jan 2027 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>本週整理 第 1 期：先選題，再動手</title>
+      <link>https://blake.mba/articles/weekly-01/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/weekly-01/</guid>
+      <pubDate>Sun, 03 Jan 2027 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <category>創業實戰</category>
+      <category>選擇重於努力</category>
+      <description>這一週的六篇文章談的是同一件事：不管是導入 AI、帶業務團隊，還是規劃新的一年，順序都比工具重要。</description>
+    </item>
     <item>
       <title>「公司該買哪一套 AI？」我為什麼不先回答這題</title>
       <link>https://blake.mba/articles/qa-which-ai-tool-to-buy/</link>
