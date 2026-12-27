@@ -1,5 +1,23 @@
 [
   {
+    "title": "「公司該買哪一套 AI？」我為什麼不先回答這題",
+    "slug": "qa-which-ai-tool-to-buy",
+    "url": "/articles/qa-which-ai-tool-to-buy/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流"
+    ],
+    "date": "2027-01-02",
+    "readingTime": "2 分鐘",
+    "excerpt": "「公司該買哪一套 AI？」這一題排在後面。先回答三個問題：要改善哪一件工作、誰負責、會用到哪些資料，買哪一套反而變得很好回答。",
+    "image": "/assets/covers/qa-which-ai-tool-to-buy.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "公司該買哪一套 AI？先回答這三題",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "新的一年，先別訂目標，先做一個小實驗",
     "slug": "new-year-small-experiment",
     "url": "/articles/new-year-small-experiment/",
@@ -15,7 +33,7 @@
     "imageWidth": 1600,
     "imageHeight": 900,
     "alt": "新的一年，先別訂目標，先做一個小實驗",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {
