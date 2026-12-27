@@ -92,3 +92,9 @@ test("五個入口各提供一次有來源標示的補助連結", () => {
     assert.deepEqual(anchors(read(page)).filter(a => a.href === href), [{ href, text }], page);
   }
 });
+
+test("演講與企業內訓四題問答直接顯示，與 FAQPage 逐字一致", () => {
+  const html = read("speaking/index.html");
+  assert.doesNotMatch(html, /<details\b/);
+  assertVisibleFaq(html, 4);
+});
