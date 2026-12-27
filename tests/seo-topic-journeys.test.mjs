@@ -98,3 +98,39 @@ test("演講與企業內訓四題問答直接顯示，與 FAQPage 逐字一致",
   assert.doesNotMatch(html, /<details\b/);
   assertVisibleFaq(html, 4);
 });
+
+test("主題總覽與四頁的標題、說明、前兩篇文章及麵包屑一致", () => {
+  const html = read("topics/index.html");
+  const origin = "https://blake.mba";
+  const overview = origin + "/topics/";
+  assert.equal(schema(html, "CollectionPage").url, overview);
+  assert.deepEqual(schema(html, "BreadcrumbList").itemListElement.map(item => item.name), ["首頁", "主題總覽"]);
+  assert.ok(html.includes('<meta property="og:image" content="https://blake.mba/topics/og.png">'));
+  assertContextualLink("index.html", "/topics/", "主題總覽");
+  assertContextualLink("insights/index.html", "/topics/", "依主題瀏覽 →");
+
+  const slugs = ["ai-application", "digital-transformation", "sales-team-management", "startup-stories"];
+  const items = schema(html, "ItemList").itemListElement;
+  const cards = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(items.length, slugs.length);
+  assert.equal(cards.length, slugs.length);
+  slugs.forEach((slug, index) => {
+    const href = "/topics/" + slug + "/";
+    const topic = read(href.slice(1) + "index.html");
+    const text = topic.match(/<h1\b[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g, "");
+    const description = topic.match(/<meta name="description" content="([^"]+)">/)[1];
+    const sections = topic.match(/<section[^>]+id="articles"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const links = [...sections.matchAll(/<h3>(<a [^>]+>.*?<\/a>)<\/h3>/g)].slice(0, 2).map(([, a]) => anchors(a)[0]);
+    assert.equal(links.length, 2);
+    assert.deepEqual(anchors(cards[index]), [{ href, text }, ...links]);
+    assert.ok(cards[index].includes("<p>" + description + "</p>"));
+    const item = items[index];
+    assert.deepEqual([item.position, item.name, item.url], [index + 1, text, origin + href]);
+    const crumbs = schema(topic, "BreadcrumbList").itemListElement;
+    assert.deepEqual(crumbs.map(item => [item.position, item.item]), [
+      [1, origin + "/"], [2, origin + "/insights/"], [3, overview], [4, origin + href],
+    ]);
+    const trail = topic.match(/<div class="transform-breadcrumbs"[^>]*>(.*?)<\/div>/)[1];
+    assert.deepEqual(anchors(trail).at(-1), { href: "/topics/", text: "主題總覽" });
+  });
+});
