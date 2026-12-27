@@ -6,7 +6,17 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 31 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>新的一年，先別訂目標，先做一個小實驗</title>
+      <link>https://blake.mba/articles/new-year-small-experiment/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/new-year-small-experiment/</guid>
+      <pubDate>Fri, 01 Jan 2027 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 職涯定位</category>
+      <category>選擇重於努力</category>
+      <description>年度目標常常在二月就被放下，因為它是一年賭一次的決定。我更建議把想做的事變成九十天做得完的小實驗。</description>
+    </item>
     <item>
       <title>把頂尖業務的成交方法，變成整個團隊做得到的流程</title>
       <link>https://blake.mba/articles/turn-top-sales-method-into-team-process/</link>

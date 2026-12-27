@@ -45,6 +45,8 @@
 
 ## 文章列表
 作者皆為 Blake Huang（黃大成）。RSS：https://blake.mba/feed.xml
+* [新的一年，先別訂目標，先做一個小實驗](https://blake.mba/articles/new-year-small-experiment/) (2027-01-01，AI 職涯定位)
+  年度目標常常在二月就被放下，因為它是一年賭一次的決定。我更建議把想做的事變成九十天做得完的小實驗。
 * [把頂尖業務的成交方法，變成整個團隊做得到的流程](https://blake.mba/articles/turn-top-sales-method-into-team-process/) (2026-12-31，創業實戰)
   一個人會成交，不代表團隊會成交。我把個人方法變成團隊流程的做法是四步：拆解、定標準、練到會、每週修正。
 * [業績只靠兩三個人，主管第一件該做的事](https://blake.mba/articles/sales-depends-on-few-people/) (2026-12-30，創業實戰)
