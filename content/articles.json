@@ -1,5 +1,25 @@
 [
   {
+    "title": "本週整理 第 1 期：先選題，再動手",
+    "slug": "weekly-01",
+    "url": "/articles/weekly-01/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流",
+      "創業實戰",
+      "選擇重於努力"
+    ],
+    "date": "2027-01-03",
+    "readingTime": "2 分鐘",
+    "excerpt": "這一週的六篇文章談的是同一件事：不管是導入 AI、帶業務團隊，還是規劃新的一年，順序都比工具重要。",
+    "image": "/assets/covers/weekly-01.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "本週整理第 1 期：先選題，再動手",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "「公司該買哪一套 AI？」我為什麼不先回答這題",
     "slug": "qa-which-ai-tool-to-buy",
     "url": "/articles/qa-which-ai-tool-to-buy/",
@@ -14,7 +34,7 @@
     "imageWidth": 1600,
     "imageHeight": 900,
     "alt": "公司該買哪一套 AI？先回答這三題",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {
