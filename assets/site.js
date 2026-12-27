@@ -381,6 +381,11 @@ function initializeContactForm(contactForm) {
       // URL-encoded POST keeps this a CORS simple request. Read Google's JSON
       // redirect response rather than embedding an X-Frame-Options-blocked page.
       const body = new URLSearchParams(new FormData(contactForm));
+      // Enrich only the POST copy. The form and generate_lead keep the original source.
+      if (body.has("名單來源")) {
+        const suffix = window.blakeAnalytics?.entrySuffix?.() || "";
+        body.set("名單來源", body.get("名單來源") + suffix);
+      }
       body.set("blake_response", "json");
       const response = await fetch(endpoint, {
         method: "POST",
