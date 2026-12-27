@@ -51,11 +51,11 @@ function loadAnalytics(storedChoice = null, readyState = "complete") {
     listeners.get("DOMContentLoaded")?.();
   }
 
-  function click(href, textContent) {
+  function click(href, textContent, button = false) {
     const target = {
       textContent,
       getAttribute: (name) => name === "href" ? href : null,
-      closest: () => target,
+      closest: selector => selector.includes("a[href]") || (button && selector.includes("a.button")) ? target : null,
     };
     listeners.get("click")({ target });
   }
@@ -110,12 +110,59 @@ test("first-time visitors record LINE, PDF and CTA clicks after DOM ready", () =
   const start = window.dataLayer.length;
   click("https://line.me/R/ti/p/@512snprg", "加入 LINE");
   click("/files/course.pdf", "下載");
-  click("/contact/?from=home", "聯絡");
+  click("/contact/?from=home", "聯絡", true);
   assert.deepEqual(window.dataLayer.slice(start).map((entry) => ({ ...entry })), [
     { event: "click_line", content_type: "social_line", item_id: "line_oa", link_text: "加入 LINE", click_url: "https://line.me/R/ti/p/@512snprg" },
     { event: "select_content", content_type: "cta", item_id: "line.me/R/ti/p/@512snprg", link_text: "加入 LINE" },
     { event: "file_download", content_type: "pdf", file_name: "course.pdf", link_text: "下載" },
     { event: "select_content", content_type: "cta", item_id: "/files/course.pdf", link_text: "下載" },
+    { event: "select_content", content_type: "cta", item_id: "/contact/", link_text: "聯絡" },
+  ]);
+});
+
+test("站內聯絡與邀約文字連結只記目的地路徑", () => {
+  const { window, click } = loadAnalytics();
+  const start = window.dataLayer.length;
+  click("/contact/?inquiry=speaking#contact-form", "  聯絡   Blake ");
+  click("https://blake.mba/speaking/#faq", "邀請演講");
+  click("/insights/", "看觀點");
+  click("https://example.org/contact/", "其他網站");
+  assert.deepEqual(window.dataLayer.slice(start).map(entry => ({ ...entry })), [
+    { event: "select_content", content_type: "inquiry_link", item_id: "/contact/", link_text: "聯絡 Blake" },
+    { event: "select_content", content_type: "inquiry_link", item_id: "/speaking/", link_text: "邀請演講" },
+  ]);
+});
+
+test("mailto 只記 mailto，連結與文字都不傳信箱", () => {
+  const { window, click } = loadAnalytics();
+  const start = window.dataLayer.length;
+  click("mailto:qa@example.org?subject=hi", "寫信");
+  click("mailto:qa@example.org", "qa@example.org");
+  click("mailto:qa@example.org", "寄信", true);
+  assert.deepEqual(window.dataLayer.slice(start).map(entry => ({ ...entry })), [
+    { event: "select_content", content_type: "email", item_id: "mailto", link_text: "寫信" },
+    { event: "select_content", content_type: "email", item_id: "mailto", link_text: "Email" },
+    { event: "select_content", content_type: "cta", item_id: "mailto", link_text: "寄信" },
+  ]);
+});
+
+test("指定社群與其子網域只記網域", () => {
+  const { window, click } = loadAnalytics();
+  const start = window.dataLayer.length;
+  const hosts = ["www.facebook.com", "instagram.com", "www.threads.com", "threads.net", "tw.linkedin.com"];
+  for (const host of hosts) click(`https://${host}/profile?q=qa`, "社群");
+  click("https://notfacebook.com/", "其他網站");
+  click("https://threads.com.example.org/", "其他網站");
+  assert.deepEqual(window.dataLayer.slice(start).map(entry => ({ ...entry })), hosts.map(host => ({
+    event: "select_content", content_type: "social", item_id: host, link_text: "社群",
+  })));
+});
+
+test(".button 前往聯絡頁只記一次既有 CTA", () => {
+  const { window, click } = loadAnalytics();
+  const start = window.dataLayer.length;
+  click("/contact/?from=home", "聯絡", true);
+  assert.deepEqual(window.dataLayer.slice(start).map(entry => ({ ...entry })), [
     { event: "select_content", content_type: "cta", item_id: "/contact/", link_text: "聯絡" },
   ]);
 });

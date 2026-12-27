@@ -139,38 +139,53 @@
 
   function bindClickTracking() {
     document.addEventListener("click", (event) => {
-      const target = event.target.closest(
-        "a.button, a.btn, button.button, [data-inquiry-type], [data-print-page], a[href*='line.me'], a[href$='.pdf'], a[download]",
+      const cta = event.target.closest(
+        "a.button, a.btn, button.button, [data-inquiry-type], [data-print-page], a[download]",
       );
+      const target = cta || event.target.closest("a[href]");
       if (!target) return;
 
-      const label = (target.textContent || "")
-        .replace(/\s+/g, " ")
-        .trim()
-        .slice(0, 80);
       const href = target.getAttribute("href") || "";
-      let destination = href;
+      let url;
+      try {
+        if (href) url = new URL(href, window.location.href);
+      } catch {
+        return;
+      }
+      const internal = url?.origin === window.location.origin;
+      const isWeb = url && /^https?:$/.test(url.protocol);
+      const isLine = isWeb && /(^|\.)line\.me$/.test(url.hostname);
+      const isPdf = isWeb && url.pathname.endsWith(".pdf");
+      let contentType = "cta";
+      let destination = url && (internal ? url.pathname : url.hostname + url.pathname);
 
-      if (href) {
-        try {
-          const url = new URL(href, window.location.href);
-          destination =
-            url.origin === window.location.origin
-              ? url.pathname
-              : `${url.hostname}${url.pathname}`;
-        } catch {
-          destination = href.split("?")[0];
+      if (url?.protocol === "mailto:") {
+        if (!cta) contentType = "email";
+        destination = "mailto";
+      } else if (!cta && !isLine && !isPdf) {
+        if (internal && ["/contact/", "/speaking/"].includes(url.pathname)) {
+          contentType = "inquiry_link";
+        } else if (isWeb && /(^|\.)(facebook\.com|instagram\.com|threads\.(com|net)|linkedin\.com)$/.test(url.hostname)) {
+          contentType = "social";
+          destination = url.hostname;
+        } else {
+          return;
         }
       }
 
-      if (href.includes("line.me")) {
+      const label = (target.textContent || "")
+        .replace(/\S+@\S+/g, "Email")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+      if (isLine) {
         trackEvent("click_line", {
           content_type: "social_line",
           item_id: "line_oa",
           link_text: label || "LINE 官方帳號",
           click_url: href,
         });
-      } else if (href.endsWith(".pdf") || href.includes(".pdf?")) {
+      } else if (isPdf) {
         trackEvent("file_download", {
           content_type: "pdf",
           file_name: href.split("/").pop()?.split("?")[0] || "document.pdf",
@@ -179,7 +194,7 @@
       }
 
       trackEvent("select_content", {
-        content_type: "cta",
+        content_type: contentType,
         item_id: destination || label || "unlabeled_cta",
         link_text: label || undefined,
       });
