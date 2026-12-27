@@ -136,7 +136,7 @@ test("all JSON-LD parses and published articles and courses have one entity and 
     };
     if (route === "/") {
       assert.equal(one("WebSite").url, origin + "/");
-      assert.equal(one("Person").name, "William Blake Huang");
+      assert.equal(one("Person").name, "Blake Huang");
     }
     if (!/^\/(articles|courses)\/[^/]+\/$/.test(route)) continue;
     const article = route.startsWith("/articles/");

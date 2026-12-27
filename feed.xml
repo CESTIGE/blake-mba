@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Blake 跟你說｜AI、職涯、創業與團隊實戰文章</title>
+    <link>https://blake.mba/insights/</link>
+    <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
+    <language>zh-Hant</language>
+    <lastBuildDate>Sat, 26 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>我以為這是特斯拉，結果我錯了！400 台機器人一起學洗碗，讓我開始思考我們公司是怎麼學習的</title>
+      <link>https://blake.mba/articles/figure-ai-optimus-company-learning/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/figure-ai-optimus-company-learning/</guid>
+      <pubDate>Sat, 26 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <category>創業實戰</category>
+      <description>如果一台機器人犯了一個錯，其他 399 台有沒有必要再犯一次？我們公司裡一個人學會的事情，能不能變成全公司的能力？</description>
+    </item>
+    <item>
+      <title>Claude Code 之父的 12 招，不會寫程式的人先學這 4 招</title>
+      <link>https://blake.mba/articles/claude-code-12-tips/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/claude-code-12-tips/</guid>
+      <pubDate>Fri, 25 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <description>Claude Code 的創造者公開了 12 個用法。其中 4 個不用任何設定，只是換一種說話方式；其餘的，等你真的需要再學。</description>
+    </item>
+    <item>
+      <title>Token 不是報價單：我開始看懂 AI 時代的成本與價值</title>
+      <link>https://blake.mba/articles/token-economy-ai-pricing/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/token-economy-ai-pricing/</guid>
+      <pubDate>Mon, 24 Aug 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <category>創業實戰</category>
+      <description>Token 能衡量 AI 的底層成本，但客戶真正購買的是任務與成果。這也是 SaaS 從單一訂閱制走向混合計價的關鍵。</description>
+    </item>
+    <item>
+      <title>書已舊，夢沒鏽：重讀《i狂人賈伯斯》後的創業現實</title>
+      <link>https://blake.mba/articles/books-grow-old-dreams-dont-rust/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/books-grow-old-dreams-dont-rust/</guid>
+      <pubDate>Thu, 20 Aug 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>創業實戰</category>
+      <category>選擇重於努力</category>
+      <description>當年讀這本書的我，正在想像創業；現在重讀的我，已經走了很久。前人的精神可以學習，但自己的方法必須回到現實。</description>
+    </item>
+    <item>
+      <title>學會 AI，打開新世界：台灣軟體創業的三到五年關鍵窗口</title>
+      <link>https://blake.mba/articles/taiwan-software-startup-ai-window/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/taiwan-software-startup-ai-window/</guid>
+      <pubDate>Tue, 18 Aug 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <category>創業實戰</category>
+      <description>AI 正在降低軟體開發門檻；真正的差距，會回到客戶理解、價值傳遞、信任與 AI 管理能力。</description>
+    </item>
+    <item>
+      <title>白痴指數：第一性原理不是口號，是把問題拆回材料成本</title>
+      <link>https://blake.mba/articles/first-principles-idiot-index/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/first-principles-idiot-index/</guid>
+      <pubDate>Sun, 21 Jun 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>創業實戰</category>
+      <category>AI 工作流</category>
+      <description>拆開產品售價、材料成本與流程限制，找出真正值得重新設計的地方。</description>
+    </item>
+    <item>
+      <title>執行力驅動的團隊建構：重新定義選、用、育、留</title>
+      <link>https://blake.mba/articles/execution-driven-team-building/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/execution-driven-team-building/</guid>
+      <pubDate>Sat, 20 Jun 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>創業實戰</category>
+      <description>從人才選擇、任務設計、知識資產到留才，建立真正能交付的團隊。</description>
+    </item>
+    <item>
+      <title>為什麼老闆三秒做的決定，比你分析三天還準？</title>
+      <link>https://blake.mba/articles/pattern-recognition-decision-making/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/pattern-recognition-decision-making/</guid>
+      <pubDate>Fri, 19 Jun 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>OGSM 人生策略</category>
+      <description>理解經驗如何形成模式識別，並用決策日誌與 AI 建立可以檢查、傳承的判斷方法。</description>
+    </item>
+    <item>
+      <title>你不是不努力，你只是還沒用 AI 把選擇變成實驗</title>
+      <link>https://blake.mba/articles/ai-career-positioning/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/ai-career-positioning/</guid>
+      <pubDate>Fri, 19 Jun 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 職涯定位</category>
+      <category>選擇重於努力</category>
+      <category>OGSM 人生策略</category>
+      <description>用四維度定位、小實驗與 90 天 OGSM，把 AI 變成職涯選擇的驗證夥伴。</description>
+    </item>
+  </channel>
+</rss>
