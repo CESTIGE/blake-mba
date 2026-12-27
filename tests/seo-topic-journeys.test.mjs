@@ -50,3 +50,45 @@ test("editorial articles offer direct contextual journeys to relevant courses", 
     assertContextualLink(page, href, phrase);
   }
 });
+
+function schema(html, type) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).filter(block => block["@type"] === type);
+  assert.equal(blocks.length, 1, type);
+  return blocks[0];
+}
+
+function assertVisibleFaq(html, count) {
+  const faq = html.match(/<section[^>]* id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(faq);
+  assert.doesNotMatch(faq, /<details\b/);
+  const visible = [...faq.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)]
+    .map(([, question, answer]) => [question, answer]);
+  assert.equal(visible.length, count);
+  assert.deepEqual(schema(html, "FAQPage").mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible);
+}
+
+test("企業 AI 培訓補助有六項摘要、直接顯示的問答與麵包屑，保留師資規定摺疊", () => {
+  const html = read("ai-enterprise/index.html");
+  const summary = html.match(/<h2>重點摘要<\/h2>([\s\S]*?)<\/section>/);
+  assert.ok(summary && summary.index > html.indexOf('class="hero"') && summary.index < html.indexOf("01 ／ 申請資格"));
+  assert.equal((summary[1].match(/<li>/g) ?? []).length, 6);
+  assertVisibleFaq(html, 5);
+  assert.deepEqual(schema(html, "BreadcrumbList").itemListElement.map(item => [item.position, item.name, item.item]), [
+    [1, "首頁", "https://blake.mba/"], [2, "企業 AI 培訓補助", "https://blake.mba/ai-enterprise/"],
+  ]);
+  assert.equal((html.match(/<details\b/g) ?? []).length, 1);
+  assert.match(html, /<details><summary>查看師資、出席與工具使用規定<\/summary>/);
+});
+
+test("五個入口各提供一次有來源標示的補助連結", () => {
+  for (const [page, source] of [
+    ["index.html", "home"], ["speaking/index.html", "speaking"], ["insights/index.html", "insights"],
+    ["topics/digital-transformation/index.html", "topic-digital-transformation"],
+    ["topics/ai-application/index.html", "topic-ai-application"],
+  ]) {
+    const text = "服務業公司想讓員工學 AI？看企業 AI 培訓補助怎麼申請 →";
+    const href = `/ai-enterprise/?from=${source}`;
+    assert.deepEqual(anchors(read(page)).filter(a => a.href === href), [{ href, text }], page);
+  }
+});
