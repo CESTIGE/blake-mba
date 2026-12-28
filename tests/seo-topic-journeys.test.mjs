@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { read } from "./helpers/site-files.mjs";
 
-function anchors(html) {
-  return [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => ({
-    href: match[1],
-    text: match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+function anchors(html, { exactText = false } = {}) {
+  return [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, href, label]) => ({
+    href,
+    text: exactText ? label.replace(/<[^>]+>/g, "") : label.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
   }));
 }
 
@@ -24,8 +24,7 @@ test("home search and social titles explain the brand's AI value", () => {
     html.match(/<meta property="og:title" content="([^"]+)">/)?.[1],
     html.match(/<meta name="twitter:title" content="([^"]+)"/)?.[1],
   ]) {
-    assert.match(title ?? "", /William Blake Huang 黃大成/);
-    assert.match(title ?? "", /AI 實戰教育與企業導入/);
+    assert.equal(title, "黃大成 Blake Huang｜企業 AI 導入顧問與實戰講師｜BLAKE.MBA");
   }
 });
 
@@ -99,7 +98,7 @@ test("演講與企業內訓四題問答直接顯示，與 FAQPage 逐字一致",
   assertVisibleFaq(html, 4);
 });
 
-test("主題總覽與四頁的標題、說明、前兩篇文章及麵包屑一致", () => {
+test("主題總覽與四頁的標題、說明、相關文章及麵包屑一致", () => {
   const html = read("topics/index.html");
   const origin = "https://blake.mba";
   const overview = origin + "/topics/";
@@ -120,9 +119,19 @@ test("主題總覽與四頁的標題、說明、前兩篇文章及麵包屑一�
     const text = topic.match(/<h1\b[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g, "");
     const description = topic.match(/<meta name="description" content="([^"]+)">/)[1];
     const sections = topic.match(/<section[^>]+id="articles"[^>]*>([\s\S]*?)<\/section>/)[1];
-    const links = [...sections.matchAll(/<h3>(<a [^>]+>.*?<\/a>)<\/h3>/g)].slice(0, 2).map(([, a]) => anchors(a)[0]);
-    assert.equal(links.length, 2);
-    assert.deepEqual(anchors(cards[index]), [{ href, text }, ...links]);
+    const links = [...sections.matchAll(/<h3>(<a [^>]+>.*?<\/a>)<\/h3>/g)]
+      .map(([, a]) => anchors(a, { exactText: true })[0]);
+    const [heading] = anchors(cards[index]);
+    const [, ...articles] = anchors(cards[index], { exactText: true });
+    assert.deepEqual(heading, { href, text });
+    assert.equal(articles.length, 2, slug);
+    assert.equal(new Set(articles.map(article => article.href)).size, 2, slug);
+    for (const article of articles) {
+      assert.ok(
+        links.some(link => link.href === article.href && link.text === article.text),
+        `${slug}: no related article matching "${article.text}" at ${article.href}`,
+      );
+    }
     assert.ok(cards[index].includes("<p>" + description + "</p>"));
     const item = items[index];
     assert.deepEqual([item.position, item.name, item.url], [index + 1, text, origin + href]);
