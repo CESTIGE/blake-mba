@@ -30,6 +30,10 @@
         aspect-ratio: auto !important;
         object-fit: contain;
       }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
     </style>
       <meta property="og:url" content="https://blake.mba/articles/execution-driven-team-building/">
       <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +47,7 @@
   "headline": "執行力驅動的團隊建構：重新定義選、用、育、留",
   "description": "Blake Huang 黃大成談團隊建構與人才管理：如何用技能精準度與文化契合度，重新定義選、用、育、留，建立高執行力團隊。",
   "datePublished": "2026-06-20",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -172,6 +176,14 @@
 
         <div class="container article-layout content-only">
           <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>要帶出有執行力的團隊，我會把選、用、育、留當成一套人才系統。</li>
+              <li>技能決定面試資格，態度決定最終錄用。</li>
+              <li>培訓有沒有效，我會看新人是否更快上手、主管是否更少回頭修改。</li>
+            </ul>
+          </aside>
             <p>建立具備高執行力的團隊，關鍵不在於複雜的管理理論，而是確保每個人都在對的位置上發揮正確的價值。</p>
             <p>我帶團隊時，最重視兩件事：技能精準度與文化契合度。技能決定一個人能不能勝任，文化決定這個人能不能和團隊一起把事情做成。</p>
             <p>所以我看 HR，不會只把它當成招募或行政支援。現代 HR 的核心任務，應該是協助組織建立一套可以被檢查、被複製、被持續優化的人才系統。這套系統落在四個階段：選、用、育、留。</p>

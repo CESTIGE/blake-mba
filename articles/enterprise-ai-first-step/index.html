@@ -36,6 +36,10 @@
       aspect-ratio: auto !important;
       object-fit: contain;
     }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
   </style>
   <script type="application/ld+json">
 {
@@ -174,6 +178,14 @@
 
       <div class="container article-layout content-only">
         <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>企業導入 AI，先選一件常做、能衡量、有人負責的工作。</li>
+              <li>重新分配人和 AI 的工作，訂好檢查標準，說清楚哪些資料能用。</li>
+              <li>看時間有沒有縮短、錯誤和主管修改次數有沒有減少，再決定要不要擴大。</li>
+            </ul>
+          </aside>
           <p>企業想導入 AI，最常出現的第一個問題是：「我們公司該買哪一套 AI？」</p>
           <p>我不會先回答這一題。</p>
           <p>因為常見的狀況是：工具買了，課也上了，三個月後大家還是回到原本的做法。最後公司得到一個結論，叫做「AI 沒有用」。</p>
@@ -277,7 +289,8 @@
 
       <section class="related-section">
         <div class="container">
-          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a></p></div>
+          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-enterprise-ai-first-step">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-enterprise-ai-first-step">企業 AI 培訓補助怎麼申請</a>。</p></div>
           <div class="related-grid">
             <a class="related-card" href="/articles/first-principles-idiot-index/">
               <span>創業實戰 · 2026.06.21</span>

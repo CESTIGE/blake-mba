@@ -30,6 +30,10 @@
         aspect-ratio: auto !important;
         object-fit: contain;
       }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
     </style>
       <meta property="og:url" content="https://blake.mba/articles/ai-career-positioning/">
       <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +47,7 @@
   "headline": "你不是不努力，你只是還沒用 AI 把選擇變成實驗",
   "description": "Blake Huang 黃大成談 AI 職涯定位：用 AI、OGSM 與小實驗，把選擇從抽象想像變成可驗證的行動。",
   "datePublished": "2026-06-19",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -172,6 +176,14 @@
 
         <div class="container article-layout content-only">
           <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>用 AI 把職涯選擇拆成假設，再用小實驗驗證。</li>
+              <li>我會從天賦、熱情、市場需求和良知四個角度看自己的經歷。</li>
+              <li>想往 AI 教育走，可以先辦一場小型分享，聽聽大家問什麼。</li>
+            </ul>
+          </aside>
             <p>很多人在談職涯定位時，第一個問題都會變成：「我到底喜歡什麼？」</p>
 
             <p>這個問題不是不重要，但它很容易把人卡住。因為喜歡常常會變，能力也會變，市場更會變。如果只靠感覺做決定，很容易花很多力氣，最後才發現自己努力的方向不是最適合的方向。</p>

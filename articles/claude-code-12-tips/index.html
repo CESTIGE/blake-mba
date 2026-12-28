@@ -37,6 +37,10 @@
       aspect-ratio: auto !important;
       object-fit: contain;
     }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
   </style>
   <script type="application/ld+json">
     {
@@ -45,11 +49,11 @@
       "headline": "Claude Code 之父的 12 招，不會寫程式的人先學這 4 招",
       "description": "Claude Code 創造者公開的 12 個用法，BLAKE 黃大成分成四堆：4 招今天就能用、2 個開關、4 個有專案再學、2 個團隊才需要。",
       "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-28",
       "inLanguage": "zh-Hant",
       "author": {
         "@type": "Person",
-        "name": "William Blake Huang",
+        "name": "Blake Huang",
         "alternateName": "黃大成"
       },
       "image": "https://blake.mba/assets/claude-code-12-tips.jpg",
@@ -66,6 +70,40 @@
         {"@type": "ListItem", "position": 3, "name": "Claude Code 之父的 12 招，不會寫程式的人先學這 4 招", "item": "https://blake.mba/articles/claude-code-12-tips/"}
       ]
     }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://blake.mba/articles/claude-code-12-tips/#faq",
+  "inLanguage": "zh-Hant",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "怎麼跟 AI 說清楚目標？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "像跟同事講話一樣，直接說你要的結果。比方說，你可以請它比較這個月各通路的營收，讓你看得出哪個通路在掉。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "不會寫程式，怎麼讓 AI 自己驗證？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "讓 AI 有辦法檢查自己的成果。在要求後面加一句「做完後自己測一遍，確認能用再告訴我」。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "改到雲端跑，電腦裡的檔案會跟著過去嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "雲端和你的電腦是分開的，檔案不會自動互通。要讓兩邊看到同一份資料，得先想好資料放在哪裡。"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body data-page="articles">
@@ -105,6 +143,14 @@
 
       <div class="container article-layout content-only">
         <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>不寫程式，先學這四招：說目標、給大任務、叫它驗證、請它畫圖。</li>
+              <li>碰到一個錯誤，可以請 AI 把同類問題全部找出來修好。</li>
+              <li>等手上有了專案，再學進階用法。</li>
+            </ul>
+          </aside>
           <p>最近，Claude Code 的創造者 Boris Cherny 公開了他現在使用 Claude Code 的 12 個習慣。我看完的第一個反應很誠實：有一半看不懂。</p>
           <p>Projects、routines、MCP、威脅模型、stewarding……每個詞都像是寫給工程師看的。但我不想因為看不懂就整篇跳過，因為他是最了解這個工具的人。</p>
           <p>所以我做了一件事：把整串內容貼給 Claude，請它幫我分類。哪些我現在就該用，哪些可以先放著。</p>
@@ -176,6 +222,36 @@
         </div>
       </div>
 
+      <section class="article-extras">
+        <div class="container">
+          <div class="article-faq" id="faq">
+            <span class="eyebrow">FAQ</span>
+            <h2>常見問題</h2>
+            <div class="faq-item">
+              <h3>怎麼跟 AI 說清楚目標？</h3>
+              <p>像跟同事講話一樣，直接說你要的結果。比方說，你可以請它比較這個月各通路的營收，讓你看得出哪個通路在掉。</p>
+            </div>
+            <div class="faq-item">
+              <h3>不會寫程式，怎麼讓 AI 自己驗證？</h3>
+              <p>讓 AI 有辦法檢查自己的成果。在要求後面加一句「做完後自己測一遍，確認能用再告訴我」。</p>
+            </div>
+            <div class="faq-item">
+              <h3>改到雲端跑，電腦裡的檔案會跟著過去嗎？</h3>
+              <p>雲端和你的電腦是分開的，檔案不會自動互通。要讓兩邊看到同一份資料，得先想好資料放在哪裡。</p>
+            </div>
+          </div>
+          <aside class="author-card" aria-label="關於作者">
+            <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="Blake Huang 黃大成">
+            <div>
+              <span class="eyebrow">About the Author</span>
+              <h2>Blake Huang 黃大成</h2>
+              <p>企業 AI 導入顧問、實戰講師與連續創業者。前 TutorABC 業務副總監，metabiz 用益網路科技共同創辦人，tmarsbase 創火星基地創辦人，臺北數位企業發展中心百大顧問團顧問。</p>
+              <p class="author-links"><a href="/">認識 Blake</a><a href="/speaking/">演講與企業內訓邀約</a><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noopener me">LinkedIn</a></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <section class="section ink">
         <div class="container cta-panel">
           <div>
@@ -191,7 +267,8 @@
 
       <section class="related-section">
         <div class="container">
-          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a></p></div>
+          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-claude-code-12-tips">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-claude-code-12-tips">企業 AI 培訓補助怎麼申請</a>。</p></div>
           <div class="related-grid">
             <a class="related-card" href="/articles/token-economy-ai-pricing/">
               <span>AI 工作流 · 2026.08.24</span>
@@ -229,6 +306,7 @@
         <a href="/insights/">看觀點</a><a href="/courses/">選課程</a><a href="/speaking/">邀請演講</a><a href="/contact/">聊更多</a>
       </nav>
     </div>
+    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">LINE 官方帳號</a></nav>
   </footer>
   <script src="../../assets/site-menu.js" defer></script>
 </body>

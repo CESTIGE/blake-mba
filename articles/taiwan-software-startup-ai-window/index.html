@@ -21,6 +21,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..800&family=Noto+Serif+TC:wght@600..900&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../../assets/article-editorial.css?v=20261226h">
+  <style>
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
+  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +34,7 @@
   "headline": "學會 AI，打開新世界：台灣軟體創業的三到五年關鍵窗口",
   "description": "BLAKE 黃大成從連續創業與 metabiz 實戰出發，談 AI 如何改變台灣軟體創業，以及未來三到五年真正值得累積的護城河。",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -157,6 +163,14 @@
 
       <div class="container article-layout content-only">
         <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>我認為，未來三到五年是台灣軟體新創用 AI 累積優勢的關鍵期。</li>
+              <li>開發變便宜了，差距在於誰能選對問題、贏得客戶信任、管好 AI。</li>
+              <li>找三個真實使用者試做，看看哪裡卡住，再問他們願不願意付費。</li>
+            </ul>
+          </aside>
           <p>最近讀到一篇談台灣軟體創業環境的文章。文章裡，前 LINE 台灣總經理陶韻智提出一個很強烈的判斷：當 AI 讓軟體開發成本快速下降，過去軟體公司仰賴技術稀缺、資料綁定與高轉換成本建立的護城河，正在被重新改寫。</p>
           <p>我讀完最大的感受不是「工程師不重要了」，也不是「以後任何人都能輕鬆創業」。</p>
           <p>剛好相反。</p>
@@ -276,7 +290,8 @@
 
       <section class="related-section">
         <div class="container">
-          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p></div>
+          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-taiwan-software-startup-ai-window">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-taiwan-software-startup-ai-window">企業 AI 培訓補助怎麼申請</a>。</p></div>
           <div class="related-grid">
             <a class="related-card" href="/articles/token-economy-ai-pricing/">
               <span>AI 工作流 · 2026.08.24</span>

@@ -36,6 +36,10 @@
       aspect-ratio: auto !important;
       object-fit: contain;
     }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
   </style>
   <script type="application/ld+json">
 {
@@ -44,7 +48,7 @@
   "headline": "Token 不是報價單：我開始看懂 AI 時代的成本與價值",
   "description": "Token 能衡量 AI 的底層使用成本，但客戶真正購買的是任務與成果。BLAKE 黃大成從實際使用經驗，談 AI 時代的成本、定價與價值。",
   "datePublished": "2026-08-24",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "inLanguage": "zh-Hant",
   "author": {
     "@id": "https://blake.mba/#person",
@@ -174,6 +178,14 @@
 
       <div class="container article-layout content-only">
         <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>Token 只反映部分成本，客戶願意付錢買的是成果。</li>
+              <li>任務越複雜、資料越多、來回修改越多，成本就越高。</li>
+              <li>未來軟體可能收基本訂閱費，另按 AI 用量、任務或成果計價。</li>
+            </ul>
+          </aside>
           <p>第一次聽黃仁勳談 AI Factory，說 AI 工廠生產的是 Token，我其實沒有完全聽懂。</p>
           <p>因為我們過去熟悉的軟體，大多是訂閱制：每個月付一筆錢，買帳號、買功能，接下來就盡量用。很像吃到飽，用多用少好像都一樣。</p>
           <p>所以我當時真正的問題是：</p>
@@ -292,7 +304,8 @@
 
       <section class="related-section">
         <div class="container">
-          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p></div>
+          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-token-economy-ai-pricing">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-token-economy-ai-pricing">企業 AI 培訓補助怎麼申請</a>。</p></div>
           <div class="related-grid">
             <a class="related-card" href="/articles/books-grow-old-dreams-dont-rust/">
               <span>創業實戰 · 2026.08.20</span>

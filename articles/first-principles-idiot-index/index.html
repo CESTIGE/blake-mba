@@ -30,6 +30,10 @@
         aspect-ratio: auto !important;
         object-fit: contain;
       }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
     </style>
       <meta property="og:url" content="https://blake.mba/articles/first-principles-idiot-index/">
       <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +47,7 @@
   "headline": "白痴指數：第一性原理不是口號，是把問題拆回材料成本",
   "description": "白痴指數（白癡指數，Idiot Index）就是成品價格除以原料成本的倍數。Blake Huang 黃大成用馬斯克的火箭例子，說明第一性原理的四個步驟，以及怎麼拿它檢查採購、流程與 AI 導入。",
   "datePublished": "2026-06-21",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -172,6 +176,14 @@
 
         <div class="container article-layout content-only">
           <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>白痴指數就是用成品價格除以原料價格，看兩者差多少。</li>
+              <li>價格差距大，值得重新檢查成本，自己做未必比較划算。</li>
+              <li>拆開成本和流程，再決定要買、要做、要合作，還是重組流程。</li>
+            </ul>
+          </aside>
             <p>SpaceX 早期有一個很值得拆解的故事。</p>
             <p>馬斯克原本想買便宜火箭，後來發現市場價格遠超出預算。真正關鍵的轉折，不是談判過程多戲劇化，而是他把問題拆回最基本的材料成本：火箭到底由什麼組成？鋁、鈦、銅、碳纖維、燃料，這些材料在商品市場上值多少錢？</p>
             <p>在 <a href="https://www.wired.com/2012/10/ff-elon-musk-qa/" target="_blank" rel="noopener">WIRED 2012 年訪談</a>裡，馬斯克提到一個很關鍵的數字：火箭材料成本大約只佔典型價格的 2%。他的推論很直接：如果原料成本只佔售價的一小部分，中間一定有大量低效率、風險溢價、外包層級、歷史包袱或流程浪費。</p>
@@ -307,7 +319,8 @@
 
         <section class="related-section">
           <div class="container">
-            <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p></div>
+            <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-first-principles-idiot-index">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-first-principles-idiot-index">企業 AI 培訓補助怎麼申請</a>。</p></div>
             <div class="related-grid">
             <a class="related-card" href="/articles/token-economy-ai-pricing/">
               <span>AI 工作流 · 2026.08.24</span>
