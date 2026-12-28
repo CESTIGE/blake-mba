@@ -1,5 +1,23 @@
 [
   {
+    "title": "企業導入 AI 的第一步：先選一件工作，不是先買工具",
+    "slug": "enterprise-ai-first-step",
+    "url": "/articles/enterprise-ai-first-step/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流"
+    ],
+    "date": "2026-12-28",
+    "readingTime": "6 分鐘",
+    "excerpt": "企業導入 AI 卡住，多半不是工具選錯，而是順序錯了。我會先選一件高頻、可衡量的工作，把流程改完、看到成果，再決定要不要擴大。",
+    "image": "/assets/covers/enterprise-ai-first-step.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "先選一件工作，不是先買工具：企業導入 AI 的第一步",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "我以為這是特斯拉，結果我錯了！400 台機器人一起學洗碗，讓我開始思考我們公司是怎麼學習的",
     "slug": "figure-ai-optimus-company-learning",
     "url": "/articles/figure-ai-optimus-company-learning/",
@@ -15,7 +33,7 @@
     "imageWidth": 1460,
     "imageHeight": 920,
     "alt": "我以為是特斯拉，結果我錯了。Figure AI 與 Tesla Optimus",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {

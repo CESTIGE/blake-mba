@@ -42,6 +42,8 @@
 
 ## 文章列表
 作者皆為 Blake Huang（黃大成）。RSS：https://blake.mba/feed.xml
+* [企業導入 AI 的第一步：先選一件工作，不是先買工具](https://blake.mba/articles/enterprise-ai-first-step/) (2026-12-28，AI 工作流)
+  企業導入 AI 卡住，多半不是工具選錯，而是順序錯了。我會先選一件高頻、可衡量的工作，把流程改完、看到成果，再決定要不要擴大。
 * [我以為這是特斯拉，結果我錯了！400 台機器人一起學洗碗，讓我開始思考我們公司是怎麼學習的](https://blake.mba/articles/figure-ai-optimus-company-learning/) (2026-12-26，AI 工作流)
   如果一台機器人犯了一個錯，其他 399 台有沒有必要再犯一次？我們公司裡一個人學會的事情，能不能變成全公司的能力？
 * [Claude Code 之父的 12 招，不會寫程式的人先學這 4 招](https://blake.mba/articles/claude-code-12-tips/) (2026-12-25，AI 工作流)
