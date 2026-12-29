@@ -21,6 +21,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..800&family=Noto+Serif+TC:wght@600..900&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../../assets/article-editorial.css?v=20261226h">
+  <style>
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
+      .article-follow { margin: 2.5rem 0; padding: 1.4rem 1.5rem; border: 1px solid rgba(18, 48, 63, .18); border-radius: 16px; background: rgba(255, 90, 43, .05); } .article-follow h2 { margin: 0 0 .5rem; font-size: 1.3rem; } .article-follow p:not(.article-follow-note) { margin: 0 0 1rem; } .article-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0 !important; } .article-follow-mail { display: inline-block; padding: .7rem 1.3rem; border-radius: 999px; background: #ff5a2b; color: #fff; font-weight: 700; text-decoration: none; } .article-follow-rss { font-weight: 700; } .article-follow-note { margin: .6rem 0 0; font-size: .85rem; opacity: .75; }
+  </style>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -28,7 +35,7 @@
   "headline": "學會 AI，打開新世界：台灣軟體創業的三到五年關鍵窗口",
   "description": "BLAKE 黃大成從連續創業與 metabiz 實戰出發，談 AI 如何改變台灣軟體創業，以及未來三到五年真正值得累積的護城河。",
   "datePublished": "2026-08-18",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -157,6 +164,14 @@
 
       <div class="container article-layout content-only">
         <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>我認為，未來三到五年是台灣軟體新創用 AI 累積優勢的關鍵期。</li>
+              <li>開發變便宜了，差距在於誰能選對問題、贏得客戶信任、管好 AI。</li>
+              <li>找三個真實使用者試做，看看哪裡卡住，再問他們願不願意付費。</li>
+            </ul>
+          </aside>
           <p>最近讀到一篇談台灣軟體創業環境的文章。文章裡，前 LINE 台灣總經理陶韻智提出一個很強烈的判斷：當 AI 讓軟體開發成本快速下降，過去軟體公司仰賴技術稀缺、資料綁定與高轉換成本建立的護城河，正在被重新改寫。</p>
           <p>我讀完最大的感受不是「工程師不重要了」，也不是「以後任何人都能輕鬆創業」。</p>
           <p>剛好相反。</p>
@@ -262,6 +277,12 @@
               <p>不需要先辭職，也不必先募資，可以從三件事開始：第一，用一個真實問題學 AI；第二，做出一個真的有人使用的成果，找三個真實使用者來驗證；第三，累積工具帶不走的資產，例如客戶理解、產業資料、驗證紀錄、交付流程與品牌信任。</p>
             </div>
           </div>
+          <aside class="article-follow" aria-label="用 Email 訂閱新文章" data-subscribe-slot="article-end">
+            <h2>用 Email 收新文章</h2>
+            <p>想收到新文章或開課消息，寄一封信說一聲，註明想收到的內容，再由回信確認。</p>
+            <p class="article-follow-actions"><a class="article-follow-mail" href="mailto:hi@blake.mba?subject=詢問 BLAKE 實踐筆記訂閱">用 Email 提出訂閱需求</a><a class="article-follow-rss" href="/feed.xml">用 RSS 訂閱新文章</a></p>
+            <p class="article-follow-note">按鈕會開啟郵件程式，請自行寄出；點擊不代表完成訂閱。</p>
+          </aside>
           <aside class="author-card" aria-label="關於作者">
             <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="Blake Huang 黃大成">
             <div>
@@ -276,7 +297,8 @@
 
       <section class="related-section">
         <div class="container">
-          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p></div>
+          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/startup-stories/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">創業故事</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-taiwan-software-startup-ai-window">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-taiwan-software-startup-ai-window">企業 AI 培訓補助怎麼申請</a>。</p></div>
           <div class="related-grid">
             <a class="related-card" href="/articles/token-economy-ai-pricing/">
               <span>AI 工作流 · 2026.08.24</span>
@@ -327,7 +349,7 @@
         <a href="/insights/">看觀點</a><a href="/courses/">選課程</a><a href="/speaking/">邀請演講</a><a href="/contact/">聊更多</a>
       </nav>
     </div>
-  <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">LINE 官方帳號</a></nav></footer>
+  <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a></nav></footer>
   <script src="../../assets/site-menu.js" defer></script>
 </body>
 </html>

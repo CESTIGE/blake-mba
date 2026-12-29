@@ -36,6 +36,11 @@
       aspect-ratio: auto !important;
       object-fit: contain;
     }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
+      .article-follow { margin: 2.5rem 0; padding: 1.4rem 1.5rem; border: 1px solid rgba(18, 48, 63, .18); border-radius: 16px; background: rgba(255, 90, 43, .05); } .article-follow h2 { margin: 0 0 .5rem; font-size: 1.3rem; } .article-follow p:not(.article-follow-note) { margin: 0 0 1rem; } .article-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0 !important; } .article-follow-mail { display: inline-block; padding: .7rem 1.3rem; border-radius: 999px; background: #ff5a2b; color: #fff; font-weight: 700; text-decoration: none; } .article-follow-rss { font-weight: 700; } .article-follow-note { margin: .6rem 0 0; font-size: .85rem; opacity: .75; }
   </style>
   <script type="application/ld+json">
 {
@@ -174,6 +179,14 @@
 
       <div class="container article-layout content-only">
         <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>企業導入 AI，先選一件常做、能衡量、有人負責的工作。</li>
+              <li>重新分配人和 AI 的工作，訂好檢查標準，說清楚哪些資料能用。</li>
+              <li>看時間有沒有縮短、錯誤和主管修改次數有沒有減少，再決定要不要擴大。</li>
+            </ul>
+          </aside>
           <p>企業想導入 AI，最常出現的第一個問題是：「我們公司該買哪一套 AI？」</p>
           <p>我不會先回答這一題。</p>
           <p>因為常見的狀況是：工具買了，課也上了，三個月後大家還是回到原本的做法。最後公司得到一個結論，叫做「AI 沒有用」。</p>
@@ -250,6 +263,12 @@
               <p>第一件工作跑一段時間之後，我只看三個數字：時間有沒有變短、錯誤有沒有變少、主管回頭修正的次數有沒有下降。有，就把同一套方法搬到第二件工作。沒有，就回頭看是工作選錯、流程沒改，還是沒有人在負責。</p>
             </div>
           </div>
+          <aside class="article-follow" aria-label="用 Email 訂閱新文章" data-subscribe-slot="article-end">
+            <h2>用 Email 收新文章</h2>
+            <p>想收到新文章或開課消息，寄一封信說一聲，註明想收到的內容，再由回信確認。</p>
+            <p class="article-follow-actions"><a class="article-follow-mail" href="mailto:hi@blake.mba?subject=詢問 BLAKE 實踐筆記訂閱">用 Email 提出訂閱需求</a><a class="article-follow-rss" href="/feed.xml">用 RSS 訂閱新文章</a></p>
+            <p class="article-follow-note">按鈕會開啟郵件程式，請自行寄出；點擊不代表完成訂閱。</p>
+          </aside>
           <aside class="author-card" aria-label="關於作者">
             <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="Blake Huang 黃大成">
             <div>
@@ -277,7 +296,8 @@
 
       <section class="related-section">
         <div class="container">
-          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a></p></div>
+          <div class="related-heading"><span class="eyebrow">Keep Reading</span><h2>從下一篇，繼續把問題說清楚。</h2><p class="article-topics" style="margin:1.1rem 0 0;font-size:16px;line-height:1.9"><span style="margin-right:.6rem">這篇收在主題</span><a href="/topics/ai-application/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">AI 應用</a><a href="/topics/digital-transformation/" style="display:inline-block;margin:.3rem .5rem 0 0;padding:.4rem .95rem;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:.95em;color:inherit;text-decoration:none">數位轉型</a></p>
+            <p style="margin:1.1rem 0 0;font-size:16px;line-height:1.9">公司想把 AI 帶進日常工作？看<a href="/courses/enterprise-ai-change/?from=article-enterprise-ai-first-step">企業 AI 變革課程</a>，服務業公司可以先看<a href="/ai-enterprise/?from=article-enterprise-ai-first-step">企業 AI 培訓補助怎麼申請</a>。</p></div>
           <div class="related-grid">
             <a class="related-card" href="/articles/first-principles-idiot-index/">
               <span>創業實戰 · 2026.06.21</span>
@@ -315,7 +335,7 @@
         <a href="/insights/">看觀點</a><a href="/courses/">選課程</a><a href="/speaking/">邀請演講</a><a href="/contact/">聊更多</a>
       </nav>
     </div>
-  <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">LINE 官方帳號</a></nav></footer>
+  <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a></nav></footer>
   <script src="../../assets/site-menu.js" defer></script>
 </body>
 </html>
