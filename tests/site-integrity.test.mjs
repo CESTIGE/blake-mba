@@ -19,6 +19,7 @@ const indexedPages = new Map([
   ["https://blake.mba/", "index.html"],
   ["https://blake.mba/agi-levels/", "agi-levels/index.html"],
   ["https://blake.mba/ai-action-lab/", "ai-action-lab/index.html"],
+  ["https://blake.mba/ai-checklist/", "ai-checklist/index.html"],
   ["https://blake.mba/ai-transform/", "ai-transform/index.html"],
   ["https://blake.mba/book/", "book/index.html"],
   ["https://blake.mba/contact/", "contact/index.html"],

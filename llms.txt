@@ -16,6 +16,8 @@
   專題演講、3 到 12 小時實作工作坊與 30 小時企業專班；主題涵蓋企業 AI 應用、AI 導入與數位轉型、業務團隊管理、創業實戰。
 * **企業 AI 導入與轉型顧問 (AI Advisory)**: https://blake.mba/ai-transform/
   企業痛點診斷、流程梳理、資料安全邊界建立與陪跑驗證。
+* **企業導入 AI 檢核表**: https://blake.mba/ai-checklist/
+  24 題自評表，分成選題、角色、流程與資料、風險邊界、共用方法、三十天試行六個部分。
 * **實戰課程總覽 (Academy)**: https://blake.mba/courses/
   包含《跨界 AI 提升職場生產力》、《餐飲體驗分析與優化》、《打造你的 AI 銷售分身》、《選擇重於努力》等 10+ 門實戰課程。
 * **實戰觀點與文章 (Insights)**: https://blake.mba/insights/
