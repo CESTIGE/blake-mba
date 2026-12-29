@@ -22,6 +22,7 @@
   包含《跨界 AI 提升職場生產力》、《餐飲體驗分析與優化》、《打造你的 AI 銷售分身》、《選擇重於努力》等 10+ 門實戰課程。
 * **實戰觀點與文章 (Insights)**: https://blake.mba/insights/
   涵蓋 Token 經濟學、第一性原理、企業 AI 工作流與創業驗證實務。
+* **主題總覽**: https://blake.mba/topics/
 
 ## 四大主題總覽
 * **AI 應用**: https://blake.mba/topics/ai-application/

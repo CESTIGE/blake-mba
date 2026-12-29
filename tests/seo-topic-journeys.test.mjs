@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { read } from "./helpers/site-files.mjs";
 
-function anchors(html) {
-  return [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((match) => ({
-    href: match[1],
-    text: match[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
+function anchors(html, { exactText = false } = {}) {
+  return [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([, href, label]) => ({
+    href,
+    text: exactText ? label.replace(/<[^>]+>/g, "") : label.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
   }));
 }
 
@@ -24,8 +24,7 @@ test("home search and social titles explain the brand's AI value", () => {
     html.match(/<meta property="og:title" content="([^"]+)">/)?.[1],
     html.match(/<meta name="twitter:title" content="([^"]+)"/)?.[1],
   ]) {
-    assert.match(title ?? "", /William Blake Huang 黃大成/);
-    assert.match(title ?? "", /AI 實戰教育與企業導入/);
+    assert.equal(title, "黃大成 Blake Huang｜企業 AI 導入顧問與實戰講師｜BLAKE.MBA");
   }
 });
 
@@ -49,4 +48,98 @@ test("editorial articles offer direct contextual journeys to relevant courses", 
   for (const [page, href, phrase] of expectedJourneys) {
     assertContextualLink(page, href, phrase);
   }
+});
+
+function schema(html, type) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => JSON.parse(json)).filter(block => block["@type"] === type);
+  assert.equal(blocks.length, 1, type);
+  return blocks[0];
+}
+
+function assertVisibleFaq(html, count) {
+  const faq = html.match(/<section[^>]* id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(faq);
+  assert.doesNotMatch(faq, /<details\b/);
+  const visible = [...faq.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([^<]+)<\/p>/g)]
+    .map(([, question, answer]) => [question, answer]);
+  assert.equal(visible.length, count);
+  assert.deepEqual(schema(html, "FAQPage").mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible);
+}
+
+test("企業 AI 培訓補助有六項摘要、直接顯示的問答與麵包屑，保留師資規定摺疊", () => {
+  const html = read("ai-enterprise/index.html");
+  const summary = html.match(/<h2>重點摘要<\/h2>([\s\S]*?)<\/section>/);
+  assert.ok(summary && summary.index > html.indexOf('class="hero"') && summary.index < html.indexOf("01 ／ 申請資格"));
+  assert.equal((summary[1].match(/<li>/g) ?? []).length, 6);
+  assertVisibleFaq(html, 5);
+  assert.deepEqual(schema(html, "BreadcrumbList").itemListElement.map(item => [item.position, item.name, item.item]), [
+    [1, "首頁", "https://blake.mba/"], [2, "企業 AI 培訓補助", "https://blake.mba/ai-enterprise/"],
+  ]);
+  assert.equal((html.match(/<details\b/g) ?? []).length, 1);
+  assert.match(html, /<details><summary>查看師資、出席與工具使用規定<\/summary>/);
+});
+
+test("五個入口各提供一次有來源標示的補助連結", () => {
+  for (const [page, source] of [
+    ["index.html", "home"], ["speaking/index.html", "speaking"], ["insights/index.html", "insights"],
+    ["topics/digital-transformation/index.html", "topic-digital-transformation"],
+    ["topics/ai-application/index.html", "topic-ai-application"],
+  ]) {
+    const text = "服務業公司想讓員工學 AI？看企業 AI 培訓補助怎麼申請 →";
+    const href = `/ai-enterprise/?from=${source}`;
+    assert.deepEqual(anchors(read(page)).filter(a => a.href === href), [{ href, text }], page);
+  }
+});
+
+test("演講與企業內訓四題問答直接顯示，與 FAQPage 逐字一致", () => {
+  const html = read("speaking/index.html");
+  assert.doesNotMatch(html, /<details\b/);
+  assertVisibleFaq(html, 4);
+});
+
+test("主題總覽與四頁的標題、說明、相關文章及麵包屑一致", () => {
+  const html = read("topics/index.html");
+  const origin = "https://blake.mba";
+  const overview = origin + "/topics/";
+  assert.equal(schema(html, "CollectionPage").url, overview);
+  assert.deepEqual(schema(html, "BreadcrumbList").itemListElement.map(item => item.name), ["首頁", "主題總覽"]);
+  assert.ok(html.includes('<meta property="og:image" content="https://blake.mba/topics/og.png">'));
+  assertContextualLink("index.html", "/topics/", "主題總覽");
+  assertContextualLink("insights/index.html", "/topics/", "依主題瀏覽 →");
+
+  const slugs = ["ai-application", "digital-transformation", "sales-team-management", "startup-stories"];
+  const items = schema(html, "ItemList").itemListElement;
+  const cards = html.match(/<article\b[^>]*>[\s\S]*?<\/article>/g) ?? [];
+  assert.equal(items.length, slugs.length);
+  assert.equal(cards.length, slugs.length);
+  slugs.forEach((slug, index) => {
+    const href = "/topics/" + slug + "/";
+    const topic = read(href.slice(1) + "index.html");
+    const text = topic.match(/<h1\b[^>]*>(.*?)<\/h1>/)[1].replace(/<[^>]*>/g, "");
+    const description = topic.match(/<meta name="description" content="([^"]+)">/)[1];
+    const sections = topic.match(/<section[^>]+id="articles"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const links = [...sections.matchAll(/<h3>(<a [^>]+>.*?<\/a>)<\/h3>/g)]
+      .map(([, a]) => anchors(a, { exactText: true })[0]);
+    const [heading] = anchors(cards[index]);
+    const [, ...articles] = anchors(cards[index], { exactText: true });
+    assert.deepEqual(heading, { href, text });
+    assert.equal(articles.length, 2, slug);
+    assert.equal(new Set(articles.map(article => article.href)).size, 2, slug);
+    for (const article of articles) {
+      assert.ok(
+        links.some(link => link.href === article.href && link.text === article.text),
+        `${slug}: no related article matching "${article.text}" at ${article.href}`,
+      );
+    }
+    assert.ok(cards[index].includes("<p>" + description + "</p>"));
+    const item = items[index];
+    assert.deepEqual([item.position, item.name, item.url], [index + 1, text, origin + href]);
+    const crumbs = schema(topic, "BreadcrumbList").itemListElement;
+    assert.deepEqual(crumbs.map(item => [item.position, item.item]), [
+      [1, origin + "/"], [2, origin + "/insights/"], [3, overview], [4, origin + href],
+    ]);
+    const trail = topic.match(/<div class="transform-breadcrumbs"[^>]*>(.*?)<\/div>/)[1];
+    assert.deepEqual(anchors(trail).at(-1), { href: "/topics/", text: "主題總覽" });
+  });
 });

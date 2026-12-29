@@ -55,6 +55,7 @@ const indexedPages = new Map([
   ["https://blake.mba/courses/codex-enterprise/", "courses/codex-enterprise/index.html"],
   ["https://blake.mba/ai-enterprise/", "ai-enterprise/index.html"],
   ["https://blake.mba/speaking/", "speaking/index.html"],
+  ["https://blake.mba/topics/", "topics/index.html"],
   ["https://blake.mba/topics/ai-application/", "topics/ai-application/index.html"],
   ["https://blake.mba/topics/digital-transformation/", "topics/digital-transformation/index.html"],
   ["https://blake.mba/topics/sales-team-management/", "topics/sales-team-management/index.html"],
