@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { attribute, read } from "./helpers/site-files.mjs";
+import { attribute, htmlFiles, read } from "./helpers/site-files.mjs";
 
 const html = read("ai-checklist/index.html");
 const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
@@ -28,6 +28,24 @@ test("checklist ships six static parts with four labeled questions each", () => 
 
 test("checklist contains no forms or Claude preview code", () => {
   assert.doesNotMatch(html, /<form\b|self\.claude|claude:search/i);
+});
+
+test("home and enterprise course paragraphs link to the checklist with the correct source", () => {
+  const hero = read("index.html").match(/<section id="top"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(hero, /href="\/ai-checklist\/\?from=home">企業導入 AI 檢核表：買工具、辦課程之前先確認的 24 件事 →<\/a>/);
+  for (const page of htmlFiles().filter(path => path.startsWith("articles/"))) {
+    const source = read(page);
+    const slug = page.split("/")[1];
+    const course = 'href="/courses/enterprise-ai-change/?from=article-';
+    const paragraphs = (source.match(/<p\b[^>]*>[\s\S]*?<\/p>/g) ?? []).filter(p => p.includes(course));
+    assert.equal(paragraphs.length, source.split(course).length - 1, page);
+    assert.equal((source.match(/href="\/ai-checklist\/\?from=article-/g) ?? []).length, paragraphs.length, page);
+    for (const paragraph of paragraphs) {
+      assert.ok(paragraph.includes(course + slug + '"'), page);
+      assert.ok(paragraph.endsWith('還不確定從哪裡開始？先用<a href="/ai-checklist/?from=article-' +
+        slug + '">企業導入 AI 檢核表</a>花 10 分鐘對一遍。</p>'), page);
+    }
+  }
 });
 
 test("all three checklist next steps use site-relative URLs", () => {

@@ -78,6 +78,15 @@ test("企業 AI 培訓補助有六項摘要、直接顯示的問答與麵包屑�
   ]);
   assert.equal((html.match(/<details\b/g) ?? []).length, 1);
   assert.match(html, /<details><summary>查看師資、出席與工具使用規定<\/summary>/);
+  const groups = [...html.matchAll(/<div class="buttons">([\s\S]*?)<\/div>/g)];
+  assert.equal(groups.length, 2);
+  for (const [, buttons] of groups) {
+    assert.deepEqual(anchors(buttons), [{
+      href: "/contact/?inquiry=ai-enterprise-subsidy#contact-form",
+      text: "填聯絡表單，找 Blake 討論申請 →",
+    }]);
+  }
+  assert.doesNotMatch(html, /class="qr"|\.qr\b|QR Code/);
 });
 
 test("五個入口各提供一次有來源標示的補助連結", () => {
@@ -126,12 +135,7 @@ test("主題總覽與四頁的標題、說明、相關文章及麵包屑一致",
     assert.deepEqual(heading, { href, text });
     assert.equal(articles.length, 2, slug);
     assert.equal(new Set(articles.map(article => article.href)).size, 2, slug);
-    for (const article of articles) {
-      assert.ok(
-        links.some(link => link.href === article.href && link.text === article.text),
-        `${slug}: no related article matching "${article.text}" at ${article.href}`,
-      );
-    }
+    assert.deepEqual(articles, links.slice(0, 2), slug);
     assert.ok(cards[index].includes("<p>" + description + "</p>"));
     const item = items[index];
     assert.deepEqual([item.position, item.name, item.url], [index + 1, text, origin + href]);

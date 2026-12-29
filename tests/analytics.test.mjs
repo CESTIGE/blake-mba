@@ -105,15 +105,15 @@ test("first-time visitors can record events without saving a choice", () => {
   assert.deepEqual(writes, []);
 });
 
-test("first-time visitors record LINE, PDF and CTA clicks after DOM ready", () => {
+test("first-time visitors record email, PDF and CTA clicks after DOM ready, ignoring retired links", () => {
   const { window, click } = loadAnalytics(null, "loading");
   const start = window.dataLayer.length;
-  click("https://line.me/R/ti/p/@512snprg", "加入 LINE");
+  click("https://" + ["line", "me"].join(".") + "/R/ti/p/@example", "舊聯絡入口");
+  click("mailto:hi@blake.mba", "hi@blake.mba");
   click("/files/course.pdf", "下載");
   click("/contact/?from=home", "聯絡", true);
   assert.deepEqual(window.dataLayer.slice(start).map((entry) => ({ ...entry })), [
-    { event: "click_line", content_type: "social_line", item_id: "line_oa", link_text: "加入 LINE", click_url: "https://line.me/R/ti/p/@512snprg" },
-    { event: "select_content", content_type: "cta", item_id: "line.me/R/ti/p/@512snprg", link_text: "加入 LINE" },
+    { event: "select_content", content_type: "email", item_id: "mailto", link_text: "Email" },
     { event: "file_download", content_type: "pdf", file_name: "course.pdf", link_text: "下載" },
     { event: "select_content", content_type: "cta", item_id: "/files/course.pdf", link_text: "下載" },
     { event: "select_content", content_type: "cta", item_id: "/contact/", link_text: "聯絡" },
@@ -171,7 +171,7 @@ test("previously denied visitors record no custom events and never write to stor
   const { window, click, writes } = loadAnalytics("denied");
   const start = window.dataLayer.length;
   window.blakeAnalytics.trackEvent("generate_lead", { form_name: "contact" });
-  click("https://line.me/R/ti/p/@512snprg", "LINE");
+  click("mailto:hi@blake.mba", "Email");
   click("/files/course.pdf", "PDF");
   click("/contact/", "聯絡");
   assert.equal(window.dataLayer.length, start);

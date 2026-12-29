@@ -24,7 +24,7 @@ test("the last slide has the four approved icons, destinations and contact detai
     const [, label, description] = card.match(/<strong>(.+?)<\/strong>\s*<span>(.+?)<\/span>/);
     return [label, description, attribute(tag, "href")];
   }), [
-    ["LINE 官方帳號", "@512snprg<br>問課程、聊合作", "https://line.me/R/ti/p/@512snprg"],
+    ["Email", "hi@blake.mba<br>問課程、聊合作", "mailto:hi@blake.mba"],
     ["聯絡表單", "授課、顧問與合作需求", "/contact/"],
     ["Facebook", "看最新分享", "https://www.facebook.com/williamblakehuang/"],
     ["Instagram", "看上課現場", "https://www.instagram.com/williamblakehuang/"],
@@ -34,9 +34,13 @@ test("the last slide has the four approved icons, destinations and contact detai
     assert.equal(attribute(tag, "target"), "_blank");
     assert.equal(attribute(tag, "rel"), "noreferrer");
   }
-  assert.equal(grid.match(/target="_blank"/g).length, 3);
+  assert.equal(attribute(links[0][1], "class"), "connect-card connect-card-email");
+  assert.equal(attribute(links[0][1], "target"), null);
+  assert.match(links[0][2], /viewBox="0 0 64 64"[\s\S]*fill="none" stroke="currentColor" stroke-width="5"/);
+  assert.equal(grid.match(/target="_blank"/g).length, 2);
   assert.doesNotMatch(html, /href="\/social\//);
   const css = read("assets/home-slides.css");
+  assert.match(css, /\.connect-card-email\s*\{[^}]*--accent: var\(--mint\)/);
   assert.match(css, /\.connect-card\s*\{[^}]*white-space: nowrap/);
   assert.match(css, /@media \(min-width: 901px\) and \(min-height: 480px\)[^]*?\.connect-grid\s*\{[^}]*repeat\(4, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
@@ -46,4 +50,5 @@ test("only the contact slide owns the footer and back-to-top action", () => {
   assert.match(footer, /黃大成 William Blake Huang[\s\S]*class="footer-nav"[\s\S]*href="#top"[\s\S]*<\/footer>\s*$/);
   assert.equal(html.match(/<footer\b/g).length, 1);
   assert.match(html, /<\/footer>\s*<\/section>\s*<\/main>/);
+  assert.doesNotMatch(html, /data-subscribe-slot|<form\b/);
 });

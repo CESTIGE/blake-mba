@@ -154,7 +154,6 @@
       }
       const internal = url?.origin === window.location.origin;
       const isWeb = url && /^https?:$/.test(url.protocol);
-      const isLine = isWeb && /(^|\.)line\.me$/.test(url.hostname);
       const isPdf = isWeb && url.pathname.endsWith(".pdf");
       let contentType = "cta";
       let destination = url && (internal ? url.pathname : url.hostname + url.pathname);
@@ -162,7 +161,7 @@
       if (url?.protocol === "mailto:") {
         if (!cta) contentType = "email";
         destination = "mailto";
-      } else if (!cta && !isLine && !isPdf) {
+      } else if (!cta && !isPdf) {
         if (internal && ["/contact/", "/speaking/"].includes(url.pathname)) {
           contentType = "inquiry_link";
         } else if (isWeb && /(^|\.)(facebook\.com|instagram\.com|threads\.(com|net)|linkedin\.com)$/.test(url.hostname)) {
@@ -178,14 +177,7 @@
         .replace(/\s+/g, " ")
         .trim()
         .slice(0, 80);
-      if (isLine) {
-        trackEvent("click_line", {
-          content_type: "social_line",
-          item_id: "line_oa",
-          link_text: label || "LINE 官方帳號",
-          click_url: href,
-        });
-      } else if (isPdf) {
+      if (isPdf) {
         trackEvent("file_download", {
           content_type: "pdf",
           file_name: href.split("/").pop()?.split("?")[0] || "document.pdf",

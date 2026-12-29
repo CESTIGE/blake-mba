@@ -58,7 +58,7 @@ function setupRegister(withObserver) {
     callbacks.get(target)([{ target, isIntersecting }]);
     return fixed.hidden;
   }
-  return { fixed, hero, links, intersect };
+  return { fixed, hero, links, intersect, callbacks };
 }
 
 test("fixed registration stays out of the tab order by default and without observer support", () => {
@@ -70,9 +70,13 @@ test("fixed registration stays out of the tab order by default and without obser
 });
 
 test("fixed registration appears only past the first link with no inline registration visible", () => {
-  const { fixed, hero, links, intersect } = setupRegister(true);
-  assert.equal(links.length, 3);
-  const [first, panel, final] = links;
+  const { fixed, hero, links, intersect, callbacks } = setupRegister(true);
+  const registrations = links.filter(link => link.href === fixed.href);
+  assert.equal(registrations.length, 3);
+  const contact = links.find(link => link.href === "/contact/");
+  assert.ok(contact);
+  assert.equal(callbacks.has(contact), false, "the contact link is not a registration control");
+  const [first, panel, final] = registrations;
   assert.equal(fixed.hidden, true);
   assert.equal(intersect(first, false), true, "first link below the fold");
   assert.equal(intersect(first, true, 1), true, "first link partially visible");

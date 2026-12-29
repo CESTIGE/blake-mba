@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { buildFeed } from "../scripts/build-feed.mjs";
+import { htmlFiles } from "./helpers/site-files.mjs";
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 
@@ -27,5 +28,15 @@ test("RSS feed is current with published articles and discoverable", () => {
   assert.equal(read("feed.xml"), buildFeed(articles), "run npm run build:feed");
   for (const page of ["index.html", "insights/index.html"]) {
     assert.match(read(page), /<link rel="alternate" type="application\/rss\+xml"[^>]*href="https:\/\/blake\.mba\/feed\.xml">/, page);
+  }
+});
+
+test("social footers end in a single, same-tab RSS link", () => {
+  for (const page of htmlFiles()) {
+    const html = read(page);
+    for (const [, nav] of html.matchAll(/<nav\b[^>]*class="footer-social"[^>]*>([\s\S]*?)<\/nav>/g)) {
+      assert.equal((nav.match(/href="\/feed\.xml"/g) ?? []).length, 1, page);
+      assert.match(nav, /<a href="\/feed\.xml">RSS<\/a>\s*$/, page);
+    }
   }
 });

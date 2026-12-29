@@ -108,7 +108,8 @@ test("reveals keep full-height cover photos and the same fixed lines on phones a
 
 test("home uses its own controller and keeps all image metadata and the click-to-play poster", () => {
   assert.doesNotMatch(html, /paged-sections\.(js|css)|who-is-blake\.js|<iframe\b/);
-  for (const asset of ["home-slides.js", "home-slides.css", "teaching-explorer.js", "teaching-explorer.css"]) {
+  assert.ok(html.includes("/assets/home-slides.css?v=20261229contact1"));
+  for (const asset of ["home-slides.js", "teaching-explorer.js", "teaching-explorer.css"]) {
     assert.ok(html.includes("/assets/" + asset + "?v=20261215slides8"));
   }
   assert.match(content.roles, /src="\/assets\/tvbs-remote-work-blake-interview.jpg"/);
@@ -186,7 +187,7 @@ test("AIEDP ties the patent to the stated sources, core, outputs and dated figur
   assert.deepEqual(lines, [
     "metabiz 團隊研發", "AIEDP，把企業資料接成同一份",
     "新型專利", "M679716", "人工智慧 EDP 企業資料交換系統",
-    "門市 POS", "電商CYBERBIZ・91APP", "LINE 官方帳號", "ERPOdoo", "官網", "預約", "CRM", "Excel 與資料庫",
+    "門市 POS", "電商CYBERBIZ・91APP", "通訊平台", "ERPOdoo", "官網", "預約", "CRM", "Excel 與資料庫",
     "AIEDP", "資料交換", "對成同一位客人", "權限與紀錄",
     "慣用的 AI", "ChatGPT", "Claude", "Gemini", "營運應用", "會員", "預約", "門市", "商城",
     "近 200 個合作品牌", "約 200 萬名會員", "9 個產業", "累計至 2026 年 11 月",
@@ -194,7 +195,7 @@ test("AIEDP ties the patent to the stated sources, core, outputs and dated figur
   const patent = flow.match(/<a\b[^>]+>/)[0];
   assert.equal(decodeURI(attribute(patent, "href")), "https://info.technews.tw/company/90350153-用益網路科技股份有限公司");
   assert.equal(attribute(patent, "aria-label"), "新型專利 M679716，查看專利登記資料");
-  assert.match(flow, /role="img" aria-label="[^"]*門市 POS[^"]*AIEDP[^"]*ChatGPT[^"]*商城/);
+  assert.match(flow, /role="img" aria-label="[^"]*門市 POS[^"]*通訊平台[^"]*AIEDP[^"]*ChatGPT[^"]*商城/);
   assert.deepEqual([...flow.matchAll(/<img src="\/assets\/partners\/(.+?)"/g)].map(m => m[1]),
     ["openai.svg", "claude.svg", "gemini.svg"]);
 });
