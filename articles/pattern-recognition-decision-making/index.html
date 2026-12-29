@@ -31,7 +31,7 @@
         object-fit: contain;
       }
       .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
-      .article-follow { margin: 2.5rem 0; padding: 1.4rem 1.5rem; border: 1px solid rgba(18, 48, 63, .18); border-radius: 16px; background: rgba(255, 90, 43, .05); } .article-follow h2 { margin: 0 0 .5rem; font-size: 1.3rem; } .article-follow p { margin: 0 0 1rem; } .article-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0 !important; } .article-follow-line { display: inline-block; padding: .7rem 1.3rem; border-radius: 999px; background: #06c755; color: #fff; font-weight: 700; text-decoration: none; } .article-follow-rss { font-weight: 700; }
+      .article-follow { margin: 2.5rem 0; padding: 1.4rem 1.5rem; border: 1px solid rgba(18, 48, 63, .18); border-radius: 16px; background: rgba(255, 90, 43, .05); } .article-follow h2 { margin: 0 0 .5rem; font-size: 1.3rem; } .article-follow p:not(.article-follow-note) { margin: 0 0 1rem; } .article-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0 !important; } .article-follow-mail { display: inline-block; padding: .7rem 1.3rem; border-radius: 999px; background: #ff5a2b; color: #fff; font-weight: 700; text-decoration: none; } .article-follow-rss { font-weight: 700; } .article-follow-note { margin: .6rem 0 0; font-size: .85rem; opacity: .75; }
     </style>
       <meta property="og:url" content="https://blake.mba/articles/pattern-recognition-decision-making/">
       <meta name="twitter:card" content="summary_large_image">
@@ -246,10 +246,11 @@
               <p>把儀表板、現場訊號、人的反應與外部變化放在一起看。前線開始出現奇怪的補救動作、會議裡只報進度不講卡點、客戶沒有明講不滿但回覆速度變慢，這些寫不進 KPI 的微小訊號，常常比報表更早揭露真相。報表是結果，現場是前兆。</p>
             </div>
           </div>
-          <aside class="article-follow" aria-label="加入 LINE 官方帳號">
-            <h2>加 LINE，每週四收一則精選</h2>
-            <p>加入 Blake 的 LINE 官方帳號，每週四中午收一則 AI 與管理精選。文章裡的做法、課程或合作，也可以直接留言問。</p>
-            <p class="article-follow-actions"><a class="article-follow-line" href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noopener">加入 LINE 官方帳號</a><a class="article-follow-rss" href="/feed.xml">用 RSS 訂閱新文章</a></p>
+          <aside class="article-follow" aria-label="用 Email 訂閱新文章" data-subscribe-slot="article-end">
+            <h2>用 Email 收新文章</h2>
+            <p>想收到新文章或開課消息，寄一封信說一聲，註明想收到的內容，再由回信確認。</p>
+            <p class="article-follow-actions"><a class="article-follow-mail" href="mailto:hi@blake.mba?subject=詢問 BLAKE 實踐筆記訂閱">用 Email 提出訂閱需求</a><a class="article-follow-rss" href="/feed.xml">用 RSS 訂閱新文章</a></p>
+            <p class="article-follow-note">按鈕會開啟郵件程式，請自行寄出；點擊不代表完成訂閱。</p>
           </aside>
           <aside class="author-card" aria-label="關於作者">
             <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="Blake Huang 黃大成">
@@ -315,7 +316,7 @@
           <a href="/insights/">看觀點</a><a href="/courses/">選課程</a><a href="/speaking/">邀請演講</a><a href="/contact/">聊更多</a>
         </nav>
       </div>
-    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">LINE 官方帳號</a></nav></footer>
+    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a></nav></footer>
     <script src="../../assets/site-menu.js" defer></script>
   </body>
 </html>
