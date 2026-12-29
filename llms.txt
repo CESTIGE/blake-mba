@@ -16,10 +16,13 @@
   專題演講、3 到 12 小時實作工作坊與 30 小時企業專班；主題涵蓋企業 AI 應用、AI 導入與數位轉型、業務團隊管理、創業實戰。
 * **企業 AI 導入與轉型顧問 (AI Advisory)**: https://blake.mba/ai-transform/
   企業痛點診斷、流程梳理、資料安全邊界建立與陪跑驗證。
+* **企業導入 AI 檢核表**: https://blake.mba/ai-checklist/
+  24 題自評表，分成選題、角色、流程與資料、風險邊界、共用方法、三十天試行六個部分。
 * **實戰課程總覽 (Academy)**: https://blake.mba/courses/
   包含《跨界 AI 提升職場生產力》、《餐飲體驗分析與優化》、《打造你的 AI 銷售分身》、《選擇重於努力》等 10+ 門實戰課程。
 * **實戰觀點與文章 (Insights)**: https://blake.mba/insights/
   涵蓋 Token 經濟學、第一性原理、企業 AI 工作流與創業驗證實務。
+* **主題總覽**: https://blake.mba/topics/
 
 ## 四大主題總覽
 * **AI 應用**: https://blake.mba/topics/ai-application/
@@ -34,7 +37,7 @@
 ## 官方聯絡方式
 * 官網：https://blake.mba/
 * 聯絡表單：https://blake.mba/contact/
-* LINE 官方帳號：@512snprg (https://line.me/R/ti/p/@512snprg)
+* Email：hi@blake.mba
 * LinkedIn：https://tw.linkedin.com/in/imblake
 * Threads：https://www.threads.com/@williamblakehuang
 * Instagram：https://www.instagram.com/williamblakehuang/
@@ -42,6 +45,8 @@
 
 ## 文章列表
 作者皆為 Blake Huang（黃大成）。RSS：https://blake.mba/feed.xml
+* [第一次把工作交給 AI 之前，先寫清楚這四件事](https://blake.mba/articles/four-things-before-delegating-to-ai/) (2026-12-29，AI 工作流)
+  AI 做不好，很多時候不是工具的問題，而是交代的人沒有講清楚。動手之前，先寫下任務、背景與資料、限制、驗收標準。
 * [企業導入 AI 的第一步：先選一件工作，不是先買工具](https://blake.mba/articles/enterprise-ai-first-step/) (2026-12-28，AI 工作流)
   企業導入 AI 卡住，多半不是工具選錯，而是順序錯了。我會先選一件高頻、可衡量的工作，把流程改完、看到成果，再決定要不要擴大。
 * [我以為這是特斯拉，結果我錯了！400 台機器人一起學洗碗，讓我開始思考我們公司是怎麼學習的](https://blake.mba/articles/figure-ai-optimus-company-learning/) (2026-12-26，AI 工作流)

@@ -1,7 +1,7 @@
 ﻿<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <script src="/assets/analytics.js?v=20261215nobanner1"></script>
+  <script src="/assets/analytics.js?v=20261229contact1"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -30,6 +30,11 @@
         aspect-ratio: auto !important;
         object-fit: contain;
       }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
+      .article-follow { margin: 2.5rem 0; padding: 1.4rem 1.5rem; border: 1px solid rgba(18, 48, 63, .18); border-radius: 16px; background: rgba(255, 90, 43, .05); } .article-follow h2 { margin: 0 0 .5rem; font-size: 1.3rem; } .article-follow p:not(.article-follow-note) { margin: 0 0 1rem; } .article-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0 !important; } .article-follow-mail { display: inline-block; padding: .7rem 1.3rem; border-radius: 999px; background: #ff5a2b; color: #fff; font-weight: 700; text-decoration: none; } .article-follow-rss { font-weight: 700; } .article-follow-note { margin: .6rem 0 0; font-size: .85rem; opacity: .75; }
     </style>
       <meta property="og:url" content="https://blake.mba/articles/execution-driven-team-building/">
       <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +48,7 @@
   "headline": "執行力驅動的團隊建構：重新定義選、用、育、留",
   "description": "Blake Huang 黃大成談團隊建構與人才管理：如何用技能精準度與文化契合度，重新定義選、用、育、留，建立高執行力團隊。",
   "datePublished": "2026-06-20",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -172,6 +177,14 @@
 
         <div class="container article-layout content-only">
           <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>要帶出有執行力的團隊，我會把選、用、育、留當成一套人才系統。</li>
+              <li>技能決定面試資格，態度決定最終錄用。</li>
+              <li>培訓有沒有效，我會看新人是否更快上手、主管是否更少回頭修改。</li>
+            </ul>
+          </aside>
             <p>建立具備高執行力的團隊，關鍵不在於複雜的管理理論，而是確保每個人都在對的位置上發揮正確的價值。</p>
             <p>我帶團隊時，最重視兩件事：技能精準度與文化契合度。技能決定一個人能不能勝任，文化決定這個人能不能和團隊一起把事情做成。</p>
             <p>所以我看 HR，不會只把它當成招募或行政支援。現代 HR 的核心任務，應該是協助組織建立一套可以被檢查、被複製、被持續優化的人才系統。這套系統落在四個階段：選、用、育、留。</p>
@@ -246,6 +259,12 @@
               <p>我不會只看滿意度問卷，而是看三個結果：新人上手時間是否縮短、主管回頭修正的次數是否下降、團隊是否產生可複製的 SOP、話術、工具或案例。不能產生結果的培訓，只是活動，不是系統。</p>
             </div>
           </div>
+          <aside class="article-follow" aria-label="用 Email 訂閱新文章" data-subscribe-slot="article-end">
+            <h2>用 Email 收新文章</h2>
+            <p>想收到新文章或開課消息，寄一封信說一聲，註明想收到的內容，再由回信確認。</p>
+            <p class="article-follow-actions"><a class="article-follow-mail" href="mailto:hi@blake.mba?subject=詢問 BLAKE 實踐筆記訂閱">用 Email 提出訂閱需求</a><a class="article-follow-rss" href="/feed.xml">用 RSS 訂閱新文章</a></p>
+            <p class="article-follow-note">按鈕會開啟郵件程式，請自行寄出；點擊不代表完成訂閱。</p>
+          </aside>
           <aside class="author-card" aria-label="關於作者">
             <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="Blake Huang 黃大成">
             <div>
@@ -310,7 +329,7 @@
           <a href="/insights/">看觀點</a><a href="/courses/">選課程</a><a href="/speaking/">邀請演講</a><a href="/contact/">聊更多</a>
         </nav>
       </div>
-    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">LINE 官方帳號</a></nav></footer>
+    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="/feed.xml">RSS</a></nav></footer>
     <script src="../../assets/site-menu.js" defer></script>
   </body>
 </html>

@@ -1,5 +1,23 @@
 [
   {
+    "title": "第一次把工作交給 AI 之前，先寫清楚這四件事",
+    "slug": "four-things-before-delegating-to-ai",
+    "url": "/articles/four-things-before-delegating-to-ai/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流"
+    ],
+    "date": "2026-12-29",
+    "readingTime": "2 分鐘",
+    "excerpt": "AI 做不好，很多時候不是工具的問題，而是交代的人沒有講清楚。動手之前，先寫下任務、背景與資料、限制、驗收標準。",
+    "image": "/assets/covers/four-things-before-delegating-to-ai.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "先寫清楚四件事，再把工作交給 AI",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "企業導入 AI 的第一步：先選一件工作，不是先買工具",
     "slug": "enterprise-ai-first-step",
     "url": "/articles/enterprise-ai-first-step/",
@@ -14,7 +32,7 @@
     "imageWidth": 1600,
     "imageHeight": 900,
     "alt": "先選一件工作，不是先買工具：企業導入 AI 的第一步",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {

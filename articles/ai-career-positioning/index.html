@@ -1,7 +1,7 @@
 ﻿<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <script src="/assets/analytics.js?v=20261215nobanner1"></script>
+  <script src="/assets/analytics.js?v=20261229contact1"></script>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -30,6 +30,11 @@
         aspect-ratio: auto !important;
         object-fit: contain;
       }
+      .article-body > .article-summary + p { font-size: 23px; line-height: 1.65; }
+      .article-body > .article-summary + p::first-letter { float: left; margin: 8px 10px 0 0; color: var(--coral-text); font: 700 68px/.75 var(--serif); }
+      @media (max-width: 640px) { .article-body > .article-summary + p { font-size: 20px; } }
+      .article-summary { margin: 0 0 2rem; padding: 1.1rem 1.3rem; border-left: 4px solid #ff5a2b; background: rgba(255, 90, 43, .06); border-radius: 0 12px 12px 0; } .article-summary h2 { margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: .04em; } .article-summary ul { margin: 0; padding-left: 1.2rem; } .article-summary li { margin: .35rem 0; }
+      .article-follow { margin: 2.5rem 0; padding: 1.4rem 1.5rem; border: 1px solid rgba(18, 48, 63, .18); border-radius: 16px; background: rgba(255, 90, 43, .05); } .article-follow h2 { margin: 0 0 .5rem; font-size: 1.3rem; } .article-follow p:not(.article-follow-note) { margin: 0 0 1rem; } .article-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0 !important; } .article-follow-mail { display: inline-block; padding: .7rem 1.3rem; border-radius: 999px; background: #ff5a2b; color: #fff; font-weight: 700; text-decoration: none; } .article-follow-rss { font-weight: 700; } .article-follow-note { margin: .6rem 0 0; font-size: .85rem; opacity: .75; }
     </style>
       <meta property="og:url" content="https://blake.mba/articles/ai-career-positioning/">
       <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +48,7 @@
   "headline": "你不是不努力，你只是還沒用 AI 把選擇變成實驗",
   "description": "Blake Huang 黃大成談 AI 職涯定位：用 AI、OGSM 與小實驗，把選擇從抽象想像變成可驗證的行動。",
   "datePublished": "2026-06-19",
-  "dateModified": "2026-12-25",
+  "dateModified": "2026-12-28",
   "author": {
     "@id": "https://blake.mba/#person",
     "@type": "Person",
@@ -172,6 +177,14 @@
 
         <div class="container article-layout content-only">
           <div class="article-body">
+          <aside class="article-summary" aria-label="重點摘要">
+            <h2>重點摘要</h2>
+            <ul>
+              <li>用 AI 把職涯選擇拆成假設，再用小實驗驗證。</li>
+              <li>我會從天賦、熱情、市場需求和良知四個角度看自己的經歷。</li>
+              <li>想往 AI 教育走，可以先辦一場小型分享，聽聽大家問什麼。</li>
+            </ul>
+          </aside>
             <p>很多人在談職涯定位時，第一個問題都會變成：「我到底喜歡什麼？」</p>
 
             <p>這個問題不是不重要，但它很容易把人卡住。因為喜歡常常會變，能力也會變，市場更會變。如果只靠感覺做決定，很容易花很多力氣，最後才發現自己努力的方向不是最適合的方向。</p>
@@ -249,6 +262,12 @@
               <p>不要想一次選對，而是用小實驗修正：寫一篇文章、做一場小型分享、做一份工作表或 Prompt 模板，看市場回傳什麼訊號。再用 OGSM 把方向拆成目標、策略與衡量數字。如果一個方向無法被拆成 90 天行動計畫，它通常還只是願望，不是策略。</p>
             </div>
           </div>
+          <aside class="article-follow" aria-label="用 Email 訂閱新文章" data-subscribe-slot="article-end">
+            <h2>用 Email 收新文章</h2>
+            <p>想收到新文章或開課消息，寄一封信說一聲，註明想收到的內容，再由回信確認。</p>
+            <p class="article-follow-actions"><a class="article-follow-mail" href="mailto:hi@blake.mba?subject=詢問 BLAKE 實踐筆記訂閱">用 Email 提出訂閱需求</a><a class="article-follow-rss" href="/feed.xml">用 RSS 訂閱新文章</a></p>
+            <p class="article-follow-note">按鈕會開啟郵件程式，請自行寄出；點擊不代表完成訂閱。</p>
+          </aside>
           <aside class="author-card" aria-label="關於作者">
             <img src="/assets/who-is-blake/blake-hero-20261215.jpg" width="631" height="934" loading="lazy" alt="Blake Huang 黃大成">
             <div>
@@ -314,7 +333,7 @@
           <a href="/insights/">看觀點</a><a href="/courses/">選課程</a><a href="/speaking/">邀請演講</a><a href="/contact/">聊更多</a>
         </nav>
       </div>
-    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="https://line.me/R/ti/p/@512snprg" target="_blank" rel="noreferrer">LINE 官方帳號</a></nav></footer>
+    <nav class="footer-social" aria-label="社群連結" style="display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-top:.9rem;font-size:.85em;opacity:.85"><a href="https://tw.linkedin.com/in/imblake" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.threads.com/@williamblakehuang" target="_blank" rel="noreferrer">Threads</a><a href="https://www.instagram.com/williamblakehuang/" target="_blank" rel="noreferrer">Instagram</a><a href="https://www.facebook.com/williamblakehuang/" target="_blank" rel="noreferrer">Facebook</a><a href="/feed.xml">RSS</a></nav></footer>
     <script src="../../assets/site-menu.js" defer></script>
   </body>
 </html>

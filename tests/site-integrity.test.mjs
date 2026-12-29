@@ -19,6 +19,7 @@ const indexedPages = new Map([
   ["https://blake.mba/", "index.html"],
   ["https://blake.mba/agi-levels/", "agi-levels/index.html"],
   ["https://blake.mba/ai-action-lab/", "ai-action-lab/index.html"],
+  ["https://blake.mba/ai-checklist/", "ai-checklist/index.html"],
   ["https://blake.mba/ai-transform/", "ai-transform/index.html"],
   ["https://blake.mba/book/", "book/index.html"],
   ["https://blake.mba/contact/", "contact/index.html"],
@@ -43,6 +44,7 @@ const indexedPages = new Map([
   ["https://blake.mba/articles/claude-code-12-tips/", "articles/claude-code-12-tips/index.html"],
   ["https://blake.mba/articles/figure-ai-optimus-company-learning/", "articles/figure-ai-optimus-company-learning/index.html"],
   ["https://blake.mba/articles/enterprise-ai-first-step/", "articles/enterprise-ai-first-step/index.html"],
+  ["https://blake.mba/articles/four-things-before-delegating-to-ai/", "articles/four-things-before-delegating-to-ai/index.html"],
   ["https://blake.mba/chatgpt/", "chatgpt/index.html"],
   ["https://blake.mba/courses/ai-auto-sales/", "courses/ai-auto-sales/index.html"],
   ["https://blake.mba/courses/ai-content-production/", "courses/ai-content-production/index.html"],
@@ -54,6 +56,7 @@ const indexedPages = new Map([
   ["https://blake.mba/courses/codex-enterprise/", "courses/codex-enterprise/index.html"],
   ["https://blake.mba/ai-enterprise/", "ai-enterprise/index.html"],
   ["https://blake.mba/speaking/", "speaking/index.html"],
+  ["https://blake.mba/topics/", "topics/index.html"],
   ["https://blake.mba/topics/ai-application/", "topics/ai-application/index.html"],
   ["https://blake.mba/topics/digital-transformation/", "topics/digital-transformation/index.html"],
   ["https://blake.mba/topics/sales-team-management/", "topics/sales-team-management/index.html"],
@@ -246,13 +249,37 @@ test("every HTML file uses the shipped favicon", () => {
   }
 });
 
+test("site content omits retired account links and preserves editorial references", () => {
+  const retired = [
+    ["line", "me"].join("."), ["lin", "ee"].join("."), "512" + "snprg",
+    "line" + " 官方", "line" + "-oa-qr", "ai-" + "line-contact",
+  ];
+  for (const page of [...htmlFiles(), "llms.txt"]) {
+    const source = read(page).toLowerCase();
+    for (const token of retired) assert.ok(!source.includes(token), page + " contains " + token);
+  }
+  const learning = read("articles/figure-ai-optimus-company-learning/index.html");
+  assert.match(learning, /LINE 群組/);
+  assert.match(learning, /LINE 訊息/);
+  assert.match(read("articles/taiwan-software-startup-ai-window/index.html"), /前 LINE 台灣總經理陶韻智/);
+});
+
+test("the insights subscription slot keeps the email request and the contact fallback", () => {
+  const html = read("insights/index.html");
+  const slot = html.match(/<section\b[^>]*data-subscribe-slot="insights"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(slot, /href="mailto:hi@blake\.mba\?subject=詢問 BLAKE 實踐筆記訂閱"/);
+  assert.match(slot, /href="\/contact\/"/);
+  assert.match(slot, /點擊不代表完成訂閱/);
+  assert.doesNotMatch(html, /<form\b/);
+});
+
 test("changed frontend assets use current cache keys", () => {
   const cardPages = new Set(["metabiz/index.html", "seedream/index.html"]);
   for (const page of indexedPages.values()) {
     if (cardPages.has(page)) continue;
     assert.match(
       read(page),
-      /<script src="\/assets\/analytics\.js\?v=20261215nobanner1"><\/script>/,
+      /<script src="\/assets\/analytics\.js\?v=20261229contact1"><\/script>/,
       page,
     );
   }
@@ -272,7 +299,7 @@ test("changed frontend assets use current cache keys", () => {
     const html = read(page);
     assert.doesNotMatch(html, /analytics-consent|analytics-settings|analytics\.css|僅使用必要功能/, page);
     for (const match of html.matchAll(/\/assets\/analytics\.js([^"']*)/g)) {
-      assert.equal(match[1], "?v=20261215nobanner1", page);
+      assert.equal(match[1], "?v=20261229contact1", page);
     }
     for (const tag of html.match(/<link\b[^>]*>/gi) ?? []) {
       const href = attribute(tag, "href");
@@ -290,7 +317,10 @@ test("changed frontend assets use current cache keys", () => {
     for (const match of html.matchAll(/\/assets\/who-is-blake\.css([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215slides8", page);
     }
-    for (const match of html.matchAll(/\/assets\/(?:home-slides|teaching-explorer)\.(?:css|js)([^"']*)/g)) {
+    for (const match of html.matchAll(/\/assets\/(?:home-slides|course-ai-visuals)\.css([^"']*)/g)) {
+      assert.equal(match[1], "?v=20261229contact1", page);
+    }
+    for (const match of html.matchAll(/\/assets\/(?:home-slides\.js|teaching-explorer\.(?:css|js))([^"']*)/g)) {
       assert.equal(match[1], "?v=20261215slides8", page);
     }
   }

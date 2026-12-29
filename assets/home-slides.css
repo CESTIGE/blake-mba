@@ -912,7 +912,7 @@ body[data-page="home"] #connect { padding-bottom: 0; }
   white-space: nowrap;
 }
 
-.connect-card-line { --accent: #69df80; }
+.connect-card-email { --accent: var(--mint); }
 .connect-card-facebook { --accent: #8eb3ff; }
 .connect-card-instagram { --accent: #ff9066; }
 .connect-card:hover { border-color: var(--accent); }
