@@ -45,6 +45,10 @@
 
 ## 文章列表
 作者皆為 Blake Huang（黃大成）。RSS：https://blake.mba/feed.xml
+* [AI 企業內訓怎麼規劃：先定一件工作，再排課表](https://blake.mba/articles/how-to-plan-enterprise-ai-training/) (2027-01-05，AI 工作流)
+  規劃 AI 企業內訓，先別急著排課表。照六個步驟走：選一件工作、決定誰來上、定資料邊界、安排講授與實作、約定課後交付、排好三十天追蹤，課才用得回工作裡。
+* [服務業 AI 人才培育企業專班怎麼申請：資格、流程與期限一次看](https://blake.mba/articles/ai-enterprise-class-subsidy-how-to-apply/) (2027-01-04，AI 工作流)
+  服務業公司想申請經濟部商業發展署「AI 職能提升班－企業專班」補助？依 2026 年 6 月版申請須知，整理資格、30 人 30 小時的組班條件、審查配分、兩期撥款與每個期限。
 * [本週整理 第 1 期：先選題，再動手](https://blake.mba/articles/weekly-01/) (2027-01-03，AI 工作流)
   這一週的六篇文章談的是同一件事：不管是導入 AI、帶業務團隊，還是規劃新的一年，順序都比工具重要。
 * [「公司該買哪一套 AI？」我為什麼不先回答這題](https://blake.mba/articles/qa-which-ai-tool-to-buy/) (2027-01-02，AI 工作流)

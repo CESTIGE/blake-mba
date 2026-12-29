@@ -6,7 +6,25 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Sun, 03 Jan 2027 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 05 Jan 2027 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>AI 企業內訓怎麼規劃：先定一件工作，再排課表</title>
+      <link>https://blake.mba/articles/how-to-plan-enterprise-ai-training/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/how-to-plan-enterprise-ai-training/</guid>
+      <pubDate>Tue, 05 Jan 2027 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <description>規劃 AI 企業內訓，先別急著排課表。照六個步驟走：選一件工作、決定誰來上、定資料邊界、安排講授與實作、約定課後交付、排好三十天追蹤，課才用得回工作裡。</description>
+    </item>
+    <item>
+      <title>服務業 AI 人才培育企業專班怎麼申請：資格、流程與期限一次看</title>
+      <link>https://blake.mba/articles/ai-enterprise-class-subsidy-how-to-apply/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/ai-enterprise-class-subsidy-how-to-apply/</guid>
+      <pubDate>Mon, 04 Jan 2027 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <description>服務業公司想申請經濟部商業發展署「AI 職能提升班－企業專班」補助？依 2026 年 6 月版申請須知，整理資格、30 人 30 小時的組班條件、審查配分、兩期撥款與每個期限。</description>
+    </item>
     <item>
       <title>本週整理 第 1 期：先選題，再動手</title>
       <link>https://blake.mba/articles/weekly-01/</link>

@@ -1,5 +1,41 @@
 [
   {
+    "title": "AI 企業內訓怎麼規劃：先定一件工作，再排課表",
+    "slug": "how-to-plan-enterprise-ai-training",
+    "url": "/articles/how-to-plan-enterprise-ai-training/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流"
+    ],
+    "date": "2027-01-05",
+    "readingTime": "4 分鐘",
+    "excerpt": "規劃 AI 企業內訓，先別急著排課表。照六個步驟走：選一件工作、決定誰來上、定資料邊界、安排講授與實作、約定課後交付、排好三十天追蹤，課才用得回工作裡。",
+    "image": "/assets/covers/how-to-plan-enterprise-ai-training.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "AI 企業內訓怎麼規劃：先定一件工作，再排課表",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "title": "服務業 AI 人才培育企業專班怎麼申請：資格、流程與期限一次看",
+    "slug": "ai-enterprise-class-subsidy-how-to-apply",
+    "url": "/articles/ai-enterprise-class-subsidy-how-to-apply/",
+    "category": "AI 工作流",
+    "topics": [
+      "AI 工作流"
+    ],
+    "date": "2027-01-04",
+    "readingTime": "7 分鐘",
+    "excerpt": "服務業公司想申請經濟部商業發展署「AI 職能提升班－企業專班」補助？依 2026 年 6 月版申請須知，整理資格、30 人 30 小時的組班條件、審查配分、兩期撥款與每個期限。",
+    "image": "/assets/covers/ai-enterprise-class-subsidy-how-to-apply.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "服務業 AI 人才培育企業專班怎麼申請",
+    "featured": false,
+    "status": "published"
+  },
+  {
     "title": "本週整理 第 1 期：先選題，再動手",
     "slug": "weekly-01",
     "url": "/articles/weekly-01/",
@@ -16,7 +52,7 @@
     "imageWidth": 1600,
     "imageHeight": 900,
     "alt": "本週整理第 1 期：先選題，再動手",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {
