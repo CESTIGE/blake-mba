@@ -6,7 +6,16 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Mon, 28 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>第一次把工作交給 AI 之前，先寫清楚這四件事</title>
+      <link>https://blake.mba/articles/four-things-before-delegating-to-ai/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/four-things-before-delegating-to-ai/</guid>
+      <pubDate>Tue, 29 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>AI 工作流</category>
+      <description>AI 做不好，很多時候不是工具的問題，而是交代的人沒有講清楚。動手之前，先寫下任務、背景與資料、限制、驗收標準。</description>
+    </item>
     <item>
       <title>企業導入 AI 的第一步：先選一件工作，不是先買工具</title>
       <link>https://blake.mba/articles/enterprise-ai-first-step/</link>
