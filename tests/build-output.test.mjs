@@ -20,7 +20,7 @@ test("the build excludes internal sources and keeps the ChatGPT redirect only", 
 test("public files and the ChatGPT runtime survive build exclusions", () => {
   const excluded = excludedPaths(projectRoot);
   for (const file of [
-    ".nojekyll", "_redirects", "llms.txt", "robots.txt", "sitemap.xml", "content/articles.json",
+    ".nojekyll", "_headers", "_redirects", "llms.txt", "robots.txt", "sitemap.xml", "content/articles.json",
     "tools/chatgpt/index.html", "chatgpt/index.html", "assets/favicon.png",
   ]) {
     assert.ok(!excluded.some(path => file === path || file.startsWith(path + "/")), file);
