@@ -81,7 +81,15 @@ test("analytics creates only the GTM script, without a banner, settings or style
   }
 });
 
-for (const hostname of ["localhost", "127.0.0.1", "preview.pages.dev", "staging.blake.mba"]) {
+for (const hostname of [
+  "localhost",
+  "127.0.0.1",
+  "preview.pages.dev",
+  "staging.blake.mba",
+  "blake-mba-github.pages.dev",
+  "claude-some-branch.blake-mba-github.pages.dev",
+  "a1b2c3d4.blake-mba-github.pages.dev",
+]) {
   test(`analytics skips GTM and events on ${hostname}`, () => {
     const { window, headNodes, created, click } = loadAnalytics(null, "complete", hostname);
     assert.deepEqual(headNodes, []);
