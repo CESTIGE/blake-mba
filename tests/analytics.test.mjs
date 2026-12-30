@@ -6,12 +6,13 @@ import vm from "node:vm";
 
 const source = readFileSync(fileURLToPath(new URL("../assets/analytics.js", import.meta.url)), "utf8");
 
-function loadAnalytics(storedChoice = null, readyState = "complete") {
+function loadAnalytics(storedChoice = null, readyState = "complete", hostname = "blake.mba") {
   const listeners = new Map();
   const created = [];
   const headNodes = [];
   const bodyNodes = [];
   const writes = [];
+  const session = new Map();
   const document = {
     readyState,
     head: { appendChild: (node) => headNodes.push(node) },
@@ -35,7 +36,11 @@ function loadAnalytics(storedChoice = null, readyState = "complete") {
   const window = {
     dataLayer: [],
     document,
-    location: new URL("https://blake.mba/contact/"),
+    location: new URL(`https://${hostname}/contact/`),
+    sessionStorage: {
+      getItem: (key) => session.get(key) ?? null,
+      setItem: (key, value) => session.set(key, value),
+    },
     localStorage: {
       getItem(key) {
         return key === "blake_analytics_consent_v1" ? storedChoice : null;
@@ -74,6 +79,29 @@ test("analytics creates only the GTM script, without a banner, settings or style
       assert.equal(headNodes[0].async, true);
     }
   }
+});
+
+for (const hostname of ["localhost", "127.0.0.1", "preview.pages.dev", "staging.blake.mba"]) {
+  test(`analytics skips GTM and events on ${hostname}`, () => {
+    const { window, headNodes, created, click } = loadAnalytics(null, "complete", hostname);
+    assert.deepEqual(headNodes, []);
+    assert.ok(!created.some((node) => node.tagName === "script"));
+    assert.ok(!window.dataLayer.some((entry) => entry.event === "gtm.js"));
+    assert.equal(window.blakeAnalytics.entrySuffix(), "｜進站 /contact/｜direct");
+
+    window.blakeAnalytics.trackEvent("select_content", { content_type: "cta" });
+    window.gtag("event", "select_content", { content_type: "cta" });
+    click("/contact/", "聯絡", true);
+    assert.ok(!window.dataLayer.some((entry) => Object.hasOwn(entry, "event")));
+    assert.deepEqual(window.dataLayer, []);
+  });
+}
+
+test("analytics inserts the GTM script on www.blake.mba", () => {
+  const { headNodes } = loadAnalytics(null, "complete", "www.blake.mba");
+  assert.equal(headNodes.length, 1);
+  assert.equal(headNodes[0].tagName, "script");
+  assert.equal(headNodes[0].src, "https://www.googletagmanager.com/gtm.js?id=GTM-KLVS6KVH");
 });
 
 test("analytics defaults to granted unless previously denied and always denies ad storage and use", () => {
