@@ -1,6 +1,15 @@
 (function () {
   "use strict";
 
+  const PRODUCTION_HOSTS = new Set(["blake.mba", "www.blake.mba"]);
+  const isProduction = (() => {
+    try {
+      return PRODUCTION_HOSTS.has(window.location.hostname);
+    } catch {
+      return false;
+    }
+  })();
+
   const GTM_ID = "GTM-KLVS6KVH";
   const STORAGE_KEY = "blake_analytics_consent_v1";
   const ENTRY_KEY = "blake_entry_v1";
@@ -23,22 +32,10 @@
 
   window.dataLayer = window.dataLayer || [];
   window.gtag =
-    window.gtag ||
+    (isProduction && window.gtag) ||
     function () {
-      window.dataLayer.push(arguments);
+      if (isProduction) window.dataLayer.push(arguments);
     };
-
-  const currentChoice = readChoice();
-  const initialAnalyticsConsent = currentChoice === DENIED ? DENIED : GRANTED;
-
-  window.gtag("consent", "default", {
-    ad_storage: DENIED,
-    analytics_storage: initialAnalyticsConsent,
-    ad_user_data: DENIED,
-    ad_personalization: DENIED,
-    wait_for_update: 500,
-  });
-  window.gtag("set", "ads_data_redaction", true);
 
   function readChoice() {
     try {
@@ -49,18 +46,31 @@
     }
   }
 
-  if (currentChoice === DENIED) {
-    window.gtag("consent", "update", { analytics_storage: DENIED });
-  } else if (currentChoice === GRANTED) {
-    window.gtag("consent", "update", { analytics_storage: GRANTED });
-  }
+  const currentChoice = readChoice();
+  if (isProduction) {
+    const initialAnalyticsConsent = currentChoice === DENIED ? DENIED : GRANTED;
+    window.gtag("consent", "default", {
+      ad_storage: DENIED,
+      analytics_storage: initialAnalyticsConsent,
+      ad_user_data: DENIED,
+      ad_personalization: DENIED,
+      wait_for_update: 500,
+    });
+    window.gtag("set", "ads_data_redaction", true);
 
-  const gtmScript = document.createElement("script");
-  gtmScript.async = true;
-  gtmScript.dataset.blakeGtm = GTM_ID;
-  gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  document.head.appendChild(gtmScript);
+    if (currentChoice === DENIED) {
+      window.gtag("consent", "update", { analytics_storage: DENIED });
+    } else if (currentChoice === GRANTED) {
+      window.gtag("consent", "update", { analytics_storage: GRANTED });
+    }
+
+    const gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.dataset.blakeGtm = GTM_ID;
+    gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    document.head.appendChild(gtmScript);
+  }
 
   function sanitizeParameters(parameters) {
     return Object.fromEntries(
@@ -77,6 +87,7 @@
   }
 
   function trackEvent(name, parameters) {
+    if (!isProduction) return;
     if (currentChoice === DENIED || readChoice() === DENIED || !EVENT_NAME_PATTERN.test(name)) return;
     window.dataLayer.push({
       event: name,
