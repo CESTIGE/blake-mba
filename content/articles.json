@@ -1,5 +1,23 @@
 [
   {
+    "title": "把頂尖業務的成交方法，變成整個團隊做得到的流程",
+    "slug": "turn-top-sales-method-into-team-process",
+    "url": "/articles/turn-top-sales-method-into-team-process/",
+    "category": "創業實戰",
+    "topics": [
+      "創業實戰"
+    ],
+    "date": "2026-12-31",
+    "readingTime": "3 分鐘",
+    "excerpt": "一個人會成交，不代表團隊會成交。我把個人方法變成團隊流程的做法是四步：拆解、定標準、練到會、每週修正。",
+    "image": "/assets/covers/turn-top-sales-method-into-team-process.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "一個人會成交，不代表團隊會成交",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "業績只靠兩三個人，主管第一件該做的事",
     "slug": "sales-depends-on-few-people",
     "url": "/articles/sales-depends-on-few-people/",
@@ -14,7 +32,7 @@
     "imageWidth": 1600,
     "imageHeight": 900,
     "alt": "業績只靠兩三個人：先去看，再記下來",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {
