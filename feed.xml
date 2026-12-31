@@ -6,7 +6,16 @@
     <atom:link href="https://blake.mba/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Blake Huang（黃大成）的實戰觀點：AI 應用、企業數位轉型、業務團隊管理與創業故事。</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Tue, 29 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 01:00:00 +0000</lastBuildDate>
+    <item>
+      <title>業績只靠兩三個人，主管第一件該做的事</title>
+      <link>https://blake.mba/articles/sales-depends-on-few-people/</link>
+      <guid isPermaLink="true">https://blake.mba/articles/sales-depends-on-few-people/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:00:00 +0000</pubDate>
+      <dc:creator>Blake Huang</dc:creator>
+      <category>創業實戰</category>
+      <description>團隊業績集中在少數人身上時，主管第一件事不是加人，也不是加課，而是把那幾個人實際在做的事記錄下來。</description>
+    </item>
     <item>
       <title>第一次把工作交給 AI 之前，先寫清楚這四件事</title>
       <link>https://blake.mba/articles/four-things-before-delegating-to-ai/</link>

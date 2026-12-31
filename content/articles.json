@@ -1,5 +1,23 @@
 [
   {
+    "title": "業績只靠兩三個人，主管第一件該做的事",
+    "slug": "sales-depends-on-few-people",
+    "url": "/articles/sales-depends-on-few-people/",
+    "category": "創業實戰",
+    "topics": [
+      "創業實戰"
+    ],
+    "date": "2026-12-30",
+    "readingTime": "2 分鐘",
+    "excerpt": "團隊業績集中在少數人身上時，主管第一件事不是加人，也不是加課，而是把那幾個人實際在做的事記錄下來。",
+    "image": "/assets/covers/sales-depends-on-few-people.webp",
+    "imageWidth": 1600,
+    "imageHeight": 900,
+    "alt": "業績只靠兩三個人：先去看，再記下來",
+    "featured": true,
+    "status": "published"
+  },
+  {
     "title": "第一次把工作交給 AI 之前，先寫清楚這四件事",
     "slug": "four-things-before-delegating-to-ai",
     "url": "/articles/four-things-before-delegating-to-ai/",
@@ -14,7 +32,7 @@
     "imageWidth": 1600,
     "imageHeight": 900,
     "alt": "先寫清楚四件事，再把工作交給 AI",
-    "featured": true,
+    "featured": false,
     "status": "published"
   },
   {
